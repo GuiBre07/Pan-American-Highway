@@ -36,7 +36,7 @@ O projeto nasceu com **3 objetivos**:
 | Documento    | Link                             |
 | ------------ | -------------------------------- |
 | Trello | [Trello](https://trello.com/b/uRYfn4g6/pan-american-highway) |
-| Documentação | [Word](https://bandteccom-my.sharepoint.com/:w:/g/personal/guilherme_rosa_sptech_school/cQpBY2K-rOQnT46OtBPuZLA6EgUBCj-44F3xdV43ngcSpJX_Ig) |
+| Documentação | [Word](https://bandteccom-my.sharepoint.com/:w:/g/personal/guilherme_rosa_sptech_school/cQo6P5JuWpjqQ6I5rjWPZcwXEgUBQHgr6kcthxMLkBHKQxkiQQ) |
 | Prompts | [Word](https://bandteccom-my.sharepoint.com/:w:/g/personal/guilherme_rosa_sptech_school/cQpc6D7UZdObRYrIs9NN9P3REgUBykrBomfbd42vHUprkSjCpw) |
 
 <div align="center">

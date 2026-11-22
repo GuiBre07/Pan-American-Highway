@@ -13,9 +13,13 @@
     <link rel="stylesheet" href="./css/estilo.css" />
     <link rel="icon" href="assets/imgs/logo.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" />
-</head>'
+</head>
 
-<body>
+<body class="ini">
+    <div class="ini-brilho ini-brilho-1"></div>
+    <div class="ini-brilho ini-brilho-2"></div>
+    <div class="ini-brilho ini-brilho-3"></div>
+
     <header class="header">
     <div class="container">
 
@@ -34,123 +38,211 @@
 
     </div>
     </header>
-    <section class="banner">
 
-        <video class="banner-video" src=".\assets\Videos\vancouverWestBroadway.mp4" autoplay muted loop></video>
+    <section class="v2-banner">
+        <img class="v2-banner-foto" src="assets/imgs/centralPark-banner.png" alt="Central Park, Nova York, com a palavra Explorar escrita no céu">
+        <div class="v2-banner-sombra"></div>
 
-        <div class="banner-overlay"></div>
+        <p class="v2-banner-chamada">
+            Explore a beleza<br>
+            de cada destino<br>
+            como nunca antes
+        </p>
 
-        <div class="container banner-conteudo">
-            <span class="banner-eyebrow">Pan-American Highway</span>
-            <h1>Viaje pelo continente.<br><span>Conte como foi.</span></h1>
-            <p>Avaliações e comentários locais sobre os lugares por onde eu já passei.</p>
-            <div class="banner-botoes">
-                <a href="login.html" class="botao-banner">Ver meus destinos</a>
-                <a href="cadastro.html" class="botao-banner secundario">Cadastre-se</a>
-            </div>
+        <div class="v2-banner-acoes ini-botoes">
+            <a href="login.html" class="ini-botao">Ver meus destinos</a>
+            <a href="cadastro.html" class="ini-botao ini-botao-contorno">Cadastre-se</a>
         </div>
     </section>
 
-    <section class="sobre">
-        <div class="container">
+    <section class="ini-secao ini-duas-partes">
+        <div class="ini-lado-rotulo">
+            <span class="ini-rotulo">Minha história</span>
+            <span class="ini-manuscrito ini-manuscrito-pequeno">o começo de tudo</span>
+        </div>
 
-            <div class="sobre-texto">
-                <h2 class="titulo-secao">Por que eu criei este site?</h2>
-                <div class="linha-titulo"></div>
+        <div class="ini-lado-conteudo">
+            <p class="ini-frase-grande">
+                Desde [ano], eu venho registrando cada lugar por onde passei — frase de abertura
+                de exemplo que resume o que as viagens significam para você.
+            </p>
+            <hr class="ini-divisor">
+            <div class="ini-colunas">
                 <p>
-                    [Escreva aqui sua motivação.] Toda viagem que fazemos deixa lembranças, seja experiemntar a culinária local, ver uma vista inesquecível, ou até mesmo.
+                    [Escreva aqui sua motivação.] Toda viagem que fazemos deixa lembranças, seja
+                    experimentar a culinária local, ver uma vista inesquecível ou conhecer pessoas novas.
                 </p>
                 <p>
                     Eu queria um lugar para guardar essas memórias e comentários sobre minhas experiências,
-                    para que outras pessoas possam planejar suas viagens com a visão de quem já esteve lá.
+                    para revisitar cada destino com a visão de quem já esteve lá.
                 </p>
             </div>
-
-            <div class="sobre-cards">
-                <div class="card-objetivo">
-                    <h3>⚑ Registro de destinos</h3>
-                    <p>País, cidade e tempo de estadia de cada viagem.</p>
-                </div>
-                <div class="card-objetivo">
-                    <h3>★ Avaliação dos lugares</h3>
-                    <p>Uma nota de 0 a 5 para cada destino.</p>
-                </div>
-                <div class="card-objetivo">
-                    <h3>✎ Comentários e memórias</h3>
-                    <p>O que vale a pena (e o que evitar) em cada lugar.</p>
-                </div>
-            </div>
-
         </div>
     </section>
 
-    <section class="paises" id="paises">
-        <div class="container paises-container">
-            <div class="paises-topo">
-                <div>
-                    <h2 class="titulo-secao">Países que eu já visitei</h2>
-                    <div class="linha-titulo"></div>
-                </div>
-                <p>Clique em um país para ver as avaliações</p>
+    <section class="ini-secao">
+        <div class="ini-galeria-topo">
+            <div>
+                <span class="ini-rotulo">Momentos na estrada</span>
+                <h2 class="ini-titulo-secao">Lugares que mudaram meu caminho</h2>
             </div>
+            <p class="ini-manuscrito ini-manuscrito-medio">fotos reais das minhas viagens ↓</p>
+        </div>
 
-            <div class="grade-paises">
-                <a href="#" class="card-pais">
-                    <div class="card-pais-foto">
-                        <img src="assets/imgs/cerroCatedral.jpeg" alt="Foto de Bariloche, Argentina">
-                    </div>
-                    <div class="card-pais-info">
-                        <h3>Bariloche</h3>
-                        <span class="meta">Argentina · 8 dias</span>
-                        <span class="estrelas">★★★★★</span>
-                        <span class="ver-mais">Ver comentários →</span>
-                    </div>
-                </a>
+        <div class="ini-galeria">
+            <figure class="ini-foto-grande">
+                <img src="assets/imgs/stanleyPark.JPEG" alt="Stanley Park, Vancouver">
+                <figcaption>Stanley Park / Vancouver, Canadá</figcaption>
+            </figure>
 
-                <a href="#" class="card-pais">
-                    <div class="card-pais-foto">
-                        <img src="assets/imgs/stanleyPark.jpeg" alt="Foto do Stanley Park, Canadá">
-                    </div>
-                    <div class="card-pais-info">
-                        <h3>Vancouver</h3>
-                        <span class="meta">Canadá · 2 meses</span>
-                        <span class="estrelas">★★★★★</span>
-                        <span class="ver-mais">Ver comentários →</span>
-                    </div>
-                </a>
+            <div class="ini-galeria-lateral">
+                <figure>
+                    <img src="assets/imgs/tdGarden.JPEG" alt="TD Garden, Boston">
+                    <figcaption>TD Garden / Boston, EUA</figcaption>
+                </figure>
 
-
-                <a href="#" class="card-pais">
-                    <div class="card-pais-foto">
-                        <img src="assets/imgs/tdGarden.jpeg" alt="Foto de Bariloche, Argentina">
-                    </div>
-                    <div class="card-pais-info">
-                        <h3>Boston</h3>
-                        <span class="meta">EUA · 21 dias</span>
-                        <span class="estrelas">★★★★☆</span>
-                        <span class="ver-mais">Ver comentários →</span>
-                    </div>
-                </a>
-
-                <a href="#" class="card-pais">
-                    <div class="card-pais-foto">
-                        <img src="assets/imgs/timesSquare.jpeg" alt="Foto da Times Square, EUA">
-                    </div>
-                    <div class="card-pais-info">
-                        <h3>New York</h3>
-                        <span class="meta">EUA · 4 dias</span>
-                        <span class="estrelas">★★★★☆</span>
-                        <span class="ver-mais">Ver comentários →</span>
-                    </div>
-                </a>
+                <div class="ini-card-memoria ini-vidro">
+                    <span class="ini-aspas">“</span>
+                    <p>
+                        Texto de exemplo para uma lembrança curta: o momento, o cheiro, o som —
+                        algo que só quem esteve lá entenderia.
+                    </p>
+                    <span class="ini-manuscrito ini-manuscrito-pequeno">— nota pessoal</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <h4>Pan-American Highway &copy; 2026 — Trabalho de faculdade</h4>
+    <section class="v2-lugares" id="paises">
+        <div class="v2-lugares-topo">
+            <div>
+                <span class="ini-rotulo">Meus destinos</span>
+                <h2>Países que eu já visitei</h2>
+            </div>
+           
         </div>
-    </footer>
+
+        <div class="v2-cards">
+            <a href="#" class="v2-card ini-vidro">
+                <div class="v2-card-topo">
+                    <div>
+                        <strong>Bariloche</strong>
+                        <span>Argentina</span>
+                    </div>
+                    <span class="v2-nota">★★★★★</span>
+                </div>
+                <div class="v2-card-img">
+                    <img src="assets/imgs/cerroCatedral.JPEG" alt="Cerro Catedral, Bariloche, Argentina">
+                    <div class="v2-card-meta"><span>8 dias</span></div>
+                </div>
+            </a>
+
+            <a href="#" class="v2-card ini-vidro">
+                <div class="v2-card-topo">
+                    <div>
+                        <strong>Vancouver</strong>
+                        <span>Canadá</span>
+                    </div>
+                    <span class="v2-nota">★★★★★</span>
+                </div>
+                <div class="v2-card-img">
+                    <img src="assets/imgs/stanleyPark.JPEG" alt="Stanley Park, Vancouver, Canadá">
+                    <div class="v2-card-meta"><span>2 meses</span></div>
+                </div>
+            </a>
+
+            <a href="#" class="v2-card ini-vidro">
+                <div class="v2-card-topo">
+                    <div>
+                        <strong>Boston</strong>
+                        <span>EUA</span>
+                    </div>
+                    <span class="v2-nota">★★★★☆</span>
+                </div>
+                <div class="v2-card-img">
+                    <img src="assets/imgs/tdGarden.JPEG" alt="TD Garden, Boston, EUA">
+                    <div class="v2-card-meta"><span>21 dias</span></div>
+                </div>
+            </a>
+
+            <a href="#" class="v2-card ini-vidro">
+                <div class="v2-card-topo">
+                    <div>
+                        <strong>New York</strong>
+                        <span>EUA</span>
+                    </div>
+                    <span class="v2-nota">★★★★☆</span>
+                </div>
+                <div class="v2-card-img">
+                    <img src="assets/imgs/timesSquare.JPEG" alt="Times Square, Nova York, EUA">
+                    <div class="v2-card-meta"><span>4 dias</span></div>
+                </div>
+            </a>
+        </div>
+
+        <div></div>
+    </section>
+
+    <section class="ini-secao ini-duas-partes">
+        <div class="ini-lado-rotulo">
+            <span class="ini-rotulo">O projeto</span>
+        </div>
+
+        <div class="ini-lado-conteudo ini-projeto">
+            <div>
+                <p class="ini-frase-media">
+                    Por que este site existe? Um lugar para registrar, avaliar e comentar
+                    cada destino da minha jornada pelo continente.
+                </p>
+                <ol class="ini-lista">
+                    <li><span>01</span> Registro de destinos: país, cidade e tempo de estadia</li>
+                    <li><span>02</span> Avaliação dos lugares com nota de 0 a 5</li>
+                    <li><span>03</span> Comentários e memórias de cada viagem</li>
+                    <li><span>04</span> Minha jornada na timeline e no dashboard</li>
+                </ol>
+            </div>
+            <a href="login.html" class="ini-botao ini-botao-contorno">Ver meus destinos</a>
+        </div>
+    </section>
+
+    <section class="ini-destaque">
+        <img src="assets/imgs/timesSquare.JPEG" alt="Times Square, Nova York">
+        <div class="ini-destaque-texto">
+            <span class="ini-rotulo">A viagem que mais me marcou</span>
+            <blockquote>
+                “Citação de exemplo sobre a viagem mais marcante. Algo que você disse, pensou ou
+                ouviu naquele lugar e que nunca mais esqueceu.”
+            </blockquote>
+            <span class="ini-legenda-pequena">Times Square, Nova York · [ano]</span>
+        </div>
+    </section>
+
+    <section class="ini-secao">
+        <span class="ini-rotulo">Minha jornada em números</span>
+        <p class="ini-manuscrito ini-manuscrito-pequeno">valores de exemplo — virão do banco de dados</p>
+
+        <div class="ini-numeros">
+            <div class="ini-card-numero ini-vidro">
+                <strong>00</strong>
+                <span>países visitados</span>
+            </div>
+            <div class="ini-card-numero ini-vidro">
+                <strong>00</strong>
+                <span>cidades avaliadas</span>
+            </div>
+            <div class="ini-card-numero ini-vidro">
+                <strong>00</strong>
+                <span>comentários escritos</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="ini-cta">
+        <p class="ini-cta-texto">BORA PRA ESTRADA · BORA PRA ESTRADA · BORA PRA ESTRADA</p>
+        <p>Registre as suas viagens e guarde cada memória da estrada.</p>
+        <a href="cadastro.html" class="ini-botao ini-botao-branco">Cadastre-se</a>
+    </section>
+
+    <section class="ini-secao"></section>
 </body>
 </html>
