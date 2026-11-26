@@ -1,9 +1,5 @@
 var database = require("../database/config")
 
-// Os valores digitados pelo usuário vão separados da instrução (nos "?"),
-// assim o MySQL trata cada um como texto e não como parte do comando SQL.
-// Isso impede ataques de SQL injection.
-
 function autenticar(email, senha) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function entrar(): ", email)
     var instrucaoSql = `

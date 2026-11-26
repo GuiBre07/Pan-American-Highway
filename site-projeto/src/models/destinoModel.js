@@ -1,8 +1,5 @@
 var database = require("../database/config");
 
-// Os valores vão nos "?" e são enviados separados da instrução,
-// o que protege contra SQL injection e aceita textos com apóstrofo (ex.: Côte d'Ivoire).
-
 function buscarUsuario(idUsuario) {
     var instrucaoSql = `
         SELECT idCadastro FROM cadastro WHERE idCadastro = ?;
