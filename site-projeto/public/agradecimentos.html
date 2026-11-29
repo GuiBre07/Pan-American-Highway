@@ -3,192 +3,206 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pan-American Highway | Agradecimentos</title>
+    <title>Agradecimentos | Pan-American Highway</title>
+    <meta name="description" content="A quem tornou possíveis as viagens e o site Pan-American Highway, e o que a ciência diz sobre morar fora.">
+    <meta name="theme-color" content="#2C2E39">
 
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="./css/estilo.css" />
-    <link rel="icon" href="assets/imgs/logo.png" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <script>document.documentElement.classList.add('mo-js', 'sb-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+    <link rel="stylesheet" href="./css/estilo.css">
+
+    <link rel="stylesheet" href="./css/sobre.css">
+    <link rel="stylesheet" href="./css/agradecimentos.css">
+    <link rel="icon" href="assets/imgs/logo.png">
 </head>
 
-<body class="ini sobre">
-    <div class="ini-brilho agr-brilho-1"></div>
-    <div class="ini-brilho agr-brilho-2"></div>
+<body class="ini sb agr">
+
+    <a class="sb-pular" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="header">
     <div class="container">
-
         <a href="index.html" class="logo">
-        <img src="assets/imgs/logo.png" alt="Pan American Highway">
+            <img src="assets/imgs/logo.png" alt="Pan American Highway — página inicial" width="1108" height="1218">
         </a>
 
-        <nav>
+        <nav aria-label="Principal">
         <ul class="navbar">
             <li><a href="index.html">Inicio</a></li>
             <li><a href="sobre.html">Sobre</a></li>
-            <li class="agora"><a href="agradecimentos.html">Agradecimentos</a></li>
+            <li class="agora"><a href="agradecimentos.html" aria-current="page">Agradecimentos</a></li>
             <li class="nav-perfil"><a href="cadastro-destino.html">Perfil</a></li>
         </ul>
         </nav>
-
     </div>
     </header>
 
-    <section class="agr-topo">
-        <h1>Agradecimentos</h1>
-    </section>
+    <main id="conteudo">
 
-    <section class="ini-secao agr-pais">
-        <div class="agr-polaroids">
-            <figure class="agr-polaroid">
-                <div class="agr-foto">
-                    <img src="assets/imgs/mae.JPG" alt="Foto com minha mãe">
+        <section class="agr-abertura" aria-labelledby="agr-titulo">
+            <article class="agr-carta agr-papel">
+
+                <div class="agr-selo" aria-hidden="true">
+                    <svg viewBox="0 0 60 44" fill="none">
+                        <path d="M0 44V30l12-14 9 10 11-16 12 14 7-6 9 10v12z" fill="#D8125B"/>
+                        <path d="M0 44V36l14-8 10 6 12-9 10 7 14-4v16z" fill="#2C2E39"/>
+                        <circle cx="46" cy="9" r="4" fill="#D8125B"/>
+                    </svg>
+                    <span>Pan-Am</span>
                 </div>
+                <div class="agr-carimbo" aria-hidden="true"><span>São Paulo · 2026</span></div>
+
+                <p class="agr-carta-local">Correio de bordo · São Paulo, 2026</p>
+                <p class="agr-saudacao">Para quem abriu o caminho,</p>
+                <h1 id="agr-titulo" class="sb-serif">Obrigado.</h1>
+                <p class="agr-carta-lead">
+                    A quem tornou possíveis estas viagens e este site — e o que a ciência diz sobre
+                    o que se aprende morando fora.
+                </p>
+                <a class="agr-abrir" href="#pais">Abrir a carta <span aria-hidden="true">↓</span></a>
+            </article>
+
+            <figure class="agr-polaroid agr-polaroid-capa">
+                <img src="assets/imgs/stanleyPark.JPEG" alt="Árvores e o mar no Stanley Park, em Vancouver" width="2048" height="1536" fetchpriority="high">
             </figure>
+        </section>
 
-            <figure class="agr-polaroid agr-polaroid-2">
-                <div class="agr-foto">
-                    <img src="assets/imgs/pai.JPG" alt="Foto com meu pai">
-                </div>
-            </figure>
-        </div>
+        <section class="agr-secao" id="pais" aria-labelledby="t-pais">
+            <header class="agr-cabeca">
+                <h2 id="t-pais" class="sb-serif">Aos meus pais</h2>
+            </header>
 
-        <div class="agr-pais-texto">
-            <h2 class="ini-titulo-secao">Aos meus pais</h2>
+            <div class="agr-corpo">
+                <p class="agr-corpo-lead">
+                    Agradeço aos meus pais, que sempre me deram a oportunidade de conhecer lugares novos e viver
+                    viagens incríveis ao longo de toda a minha vida.
+                </p>
+                <p>
+                    Mesmo sem terem tido essas mesmas chances na época deles, fizeram questão de abrir esses
+                    caminhos para mim. Tenho certeza de que, se não fosse por eles, eu não estaria aqui hoje.
+                </p>
 
-            <p class="agr-destaque">
-                Agradeço, em primeiro lugar, aos meus pais, que sempre me deram a oportunidade de conhecer lugares novos e viver viagens incríveis ao longo de toda a minha vida. Mesmo sem terem tido essas mesmas chances na época deles, fizeram questão de abrir esses caminhos para mim. Tenho certeza de que, se não fosse por eles, eu não estaria aqui hoje.
-            </p>
-        </div>
-    </section>
-
-    <section class="ini-secao agr-pais-texto agr-professores">
-        <hr class="ini-divisor">
-
-        <h3>Aos professores da SPTech</h3>
-        <p>
-            Agradeço também aos professores da São Paulo Tech School, que me ensinaram a parte
-            técnica necessária para este projeto. Os conhecimentos de programação, banco de
-            dados e desenvolvimento web que eles me passaram foram o que tornou possível
-            transformar essas memórias em um site.
-        </p>
-    </section>
-
-    <div class="sob-serra"></div>
-
-    <section class="ini-secao agr-ciencia-topo">
-        <span class="ini-rotulo">Viajar para se conhecer</span>
-        <h2 class="ini-titulo-secao">O caminho mais curto até você mesmo dá a volta ao mundo</h2>
-        <p class="ini-frase-media">
-            Em 2018, pesquisadores de três universidades americanas mostraram que morar fora do
-            país faz a pessoa entender melhor quem ela é.
-        </p>
-    </section>
-
-    <section class="ini-secao agr-numeros-secao">
-        <div class="ini-numeros">
-            <div class="ini-card-numero ini-vidro">
-                <strong>6</strong>
-                <span>estudos realizados</span>
             </div>
-            <div class="ini-card-numero ini-vidro">
-                <strong>1.874</strong>
-                <span>participantes</span>
-            </div>
-            <div class="ini-card-numero ini-vidro">
-                <strong>3</strong>
-                <span>universidades: Rice, Columbia e UNC</span>
-            </div>
-        </div>
-    </section>
 
-    <section class="ini-secao ini-duas-partes">
-        <div class="ini-lado-rotulo">
-            <span class="ini-rotulo">O que a pesquisa diz</span>
-            <span class="ini-manuscrito ini-manuscrito-pequeno">clareza do autoconceito</span>
-        </div>
+            <div class="agr-postais">
+                <figure class="agr-postal agr-papel">
+                    <img src="assets/imgs/mae.JPG" alt="Foto com minha mãe" width="1024" height="768" loading="lazy">
+                </figure>
+                <figure class="agr-postal agr-papel">
+                    <img src="assets/imgs/pai.JPG" alt="Foto com meu pai" width="1024" height="768" loading="lazy">
+                </figure>
+            </div>
+        </section>
 
-        <div class="ini-lado-conteudo">
-            <ol class="agr-achados">
-                <li>
-                    <span>01</span>
-                    <div>
-                        <h3>Morar fora deixa o "eu" mais claro</h3>
+        <section class="agr-secao agr-mural" id="amigos" aria-labelledby="t-amigos">
+            <div class="agr-bilhete agr-papel">
+                <h2 id="t-amigos" class="sb-serif">Aos meus amigos</h2>
+                <p class="agr-bilhete-lead">
+                    Agradeço aos amigos que sempre me apoiaram durante toda a minha trajetória até aqui. E aos amigos que fiz durante as minhas viagens.
+                <p>
+                    Em especial aos meus amigos deste curso, que fazem cada dia mais especial, e que me ajudaram a terminar este projeto
+                </p>
+
+            </div>
+
+            <div class="agr-polaroides">
+                <figure class="agr-polaroid agr-vazia"><span class="agr-polaroid-vaga"></span></figure>
+                <figure class="agr-polaroid agr-vazia"><span class="agr-polaroid-vaga"></span></figure>
+                <figure class="agr-polaroid agr-vazia"><span class="agr-polaroid-vaga"></span></figure>
+            </div>
+        </section>
+
+        <section class="agr-secao" id="pesquisa" aria-labelledby="t-pesquisa">
+            <article class="agr-recorte agr-papel">
+                <header class="agr-jornal-topo">
+                    <span>Ciência · Comportamento</span>
+                    <span>Viajar para se conhecer</span>
+                    <span>2018</span>
+                </header>
+
+                <h2 id="t-pesquisa" class="sb-serif">O caminho mais curto até você mesmo dá a volta ao mundo</h2>
+                <p class="agr-recorte-lead">
+                    Em 2018, pesquisadores de três universidades americanas mostraram que morar fora do país faz
+                    a pessoa entender melhor quem ela é — o que eles chamam de
+                    <mark>clareza do autoconceito</mark>.
+                </p>
+
+                <dl class="agr-carimbos" aria-label="A pesquisa em números">
+                    <div><dt>estudos</dt><dd>6</dd></div>
+                    <div><dt>participantes</dt><dd>1.874</dd></div>
+                    <div><dt>Rice, Columbia e UNC</dt><dd>3</dd></div>
+                </dl>
+
+                <ol class="agr-achados">
+                    <li>
+                        <h3 class="sb-serif">Morar fora deixa o “eu” mais claro</h3>
                         <p>
-                            Os autores mediram a <strong>clareza do autoconceito</strong>: o quanto as
-                            crenças de uma pessoa sobre si mesma são claras, confiantes, coerentes e
-                            estáveis ao longo do tempo. Quem viveu no exterior apresentou uma visão
-                            mais nítida de si.
+                            Os autores mediram a <strong>clareza do autoconceito</strong>: o quanto as crenças de uma pessoa
+                            sobre si mesma são claras, confiantes, coerentes e estáveis ao longo do tempo. Quem viveu no
+                            exterior apresentou uma visão mais nítida de si.
                         </p>
-                    </div>
-                </li>
-                <li>
-                    <span>02</span>
-                    <div>
-                        <h3>Profundidade vale mais que quantidade</h3>
+                    </li>
+                    <li>
+                        <h3 class="sb-serif">Profundidade vale mais que quantidade</h3>
                         <p>
                             O que aumenta essa clareza é o <strong>tempo</strong> vivido fora, e não o
-                            <strong>número de países</strong>. Ficar mais tempo em um lugar pesa mais
-                            do que passar rápido por vários.
+                            <strong>número de países</strong>. Ficar mais tempo em um lugar pesa mais do que passar rápido
+                            por vários.
                         </p>
-                    </div>
-                </li>
-                <li>
-                    <span>03</span>
-                    <div>
-                        <h3>O choque entre culturas gera reflexão</h3>
+                    </li>
+                    <li>
+                        <h3 class="sb-serif">O choque entre culturas gera reflexão</h3>
                         <p>
-                            Ao comparar os valores e as normas do seu país com os do país onde está,
-                            a pessoa passa a separar o que realmente define quem ela é do que é
-                            apenas reflexo da cultura em que cresceu.
+                            Ao comparar os valores e as normas do seu país com os do país onde está, a pessoa passa a separar
+                            o que realmente define quem ela é do que é apenas reflexo da cultura em que cresceu.
                         </p>
-                    </div>
-                </li>
-                <li>
-                    <span>04</span>
-                    <div>
-                        <h3>Mais clareza para decidir o futuro</h3>
+                    </li>
+                    <li>
+                        <h3 class="sb-serif">Mais clareza para decidir o futuro</h3>
                         <p>
-                            Os participantes que moraram fora também tinham mais clareza nas decisões
-                            de carreira, entendendo melhor quais caminhos combinam com seus valores e
-                            pontos fortes.
+                            Os participantes que moraram fora também tinham mais clareza nas decisões de carreira, entendendo
+                            melhor quais caminhos combinam com seus valores e pontos fortes.
                         </p>
-                    </div>
-                </li>
-            </ol>
-        </div>
-    </section>
+                    </li>
+                </ol>
+            </article>
+        </section>
 
-    <section class="ini-destaque agr-destaque-vancouver">
-        <div class="ini-destaque-texto">
-            <blockquote>
-                “Foi em Vancouver, a viagem mais longa, que eu mais aprendi sobre mim.”
-            </blockquote>
-        </div>
-    </section>
+        <section class="agr-secao agr-fim" id="fontes" aria-labelledby="t-fontes">
+            <div class="botoes agr-fim-botoes">
+                <a href="cadastro.html" class="botao">Começar meu diário</a>
+                <a href="sobre.html" class="botao botao-contorno">Ver a linha do tempo</a>
+            </div>
 
-    <section class="ini-secao agr-fonte">
-        <span class="ini-rotulo">Fontes</span>
-        <p>
-            ADAM, H.; OBODARU, O.; LU, J. G.; MADDUX, W. W.; GALINSKY, A. D. The shortest path to
-            oneself leads around the world: living abroad increases self-concept clarity.
-            <em>Organizational Behavior and Human Decision Processes</em>, 2018.
-        </p>
-        <p>
-            RICE UNIVERSITY. <em>Study: living abroad leads to a clearer sense of self</em>.
-            EurekAlert!, 20 mar. 2018. Disponível em:
-            <a href="https://www.eurekalert.org/news-releases/596417" target="_blank" rel="noopener">eurekalert.org/news-releases/596417</a>.
-        </p>
-    </section>
+            <div class="agr-canhoto">
+                <div class="agr-canhoto-talao">
+                    <span class="agr-etiqueta">Bilhete de volta</span>
+                    <h2 id="t-fontes" class="sb-serif">Fontes</h2>
+                    <span class="agr-canhoto-num">2 referências · ABNT</span>
+                    <span class="agr-codigo" aria-hidden="true"></span>
+                </div>
+                <ol class="agr-canhoto-lista">
+                    <li>
+                        ADAM, H.; OBODARU, O.; LU, J. G.; MADDUX, W. W.; GALINSKY, A. D. The shortest path to oneself leads
+                        around the world: living abroad increases self-concept clarity.
+                        <em>Organizational Behavior and Human Decision Processes</em>, 2018.
+                    </li>
+                    <li>
+                        RICE UNIVERSITY. <em>Study: living abroad leads to a clearer sense of self</em>. EurekAlert!,
+                        20 mar. 2018. Disponível em:
+                        <a href="https://www.eurekalert.org/news-releases/596417" target="_blank" rel="noopener">eurekalert.org/news-releases/596417</a>.
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
 
-    <section class="ini-cta">
-        <p class="ini-cta-texto">EXPLORAR · EXPLORAR · EXPLORAR</p>
-        <p>Cada viagem também é um caminho até você. Registre as suas.</p>
-        <a href="cadastro.html" class="ini-botao ini-botao-branco">Cadastre-se</a>
-    </section>
 </body>
 </html>

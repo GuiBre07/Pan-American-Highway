@@ -20,31 +20,6 @@ function buscarKpis(idUsuario) {
     return database.executar(instrucaoSql, "select", [idUsuario, idUsuario, idUsuario]);
 }
 
-function buscarListaPaises(idUsuario) {
-    var instrucaoSql = `
-        SELECT pais
-          FROM destino
-         WHERE fkCadastro = ?
-         GROUP BY pais
-         ORDER BY pais;
-    `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql, "select", [idUsuario]);
-}
-
-function buscarPaisMaisDias(idUsuario) {
-    var instrucaoSql = `
-        SELECT pais, SUM(tempoEstadia) AS dias
-          FROM destino
-         WHERE fkCadastro = ?
-         GROUP BY pais
-         ORDER BY dias DESC
-         LIMIT 1;
-    `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql, "select", [idUsuario]);
-}
-
 function buscarDistribuicaoNotas(idUsuario) {
     var instrucaoSql = `
         SELECT ROUND(c.nota) AS estrelas, COUNT(*) AS quantidade
@@ -57,14 +32,17 @@ function buscarDistribuicaoNotas(idUsuario) {
     return database.executar(instrucaoSql, "select", [idUsuario]);
 }
 
-function buscarAvaliacoesPorMes(idUsuario) {
+function buscarAvaliacoesMesPais(idUsuario) {
     var instrucaoSql = `
-        SELECT DATE_FORMAT(c.dtAvaliacao, '%Y-%m') AS mes, COUNT(*) AS quantidade
+        SELECT DATE_FORMAT(c.dtAvaliacao, '%Y-%m') AS mes,
+               d.pais,
+               ROUND(c.nota) AS estrelas,
+               COUNT(*) AS quantidade
           FROM comentario AS c
           JOIN destino AS d ON d.idDestino = c.fkDestino
          WHERE d.fkCadastro = ?
-           AND c.dtAvaliacao >= DATE_FORMAT(CURDATE() - INTERVAL 11 MONTH, '%Y-%m-01')
-         GROUP BY mes
+           AND YEAR(c.dtAvaliacao) = YEAR(CURDATE())
+         GROUP BY mes, d.pais, estrelas
          ORDER BY mes;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -88,7 +66,8 @@ function buscarNotaPorPais(idUsuario) {
     var instrucaoSql = `
         SELECT d.pais,
                ROUND(AVG(c.nota), 1) AS media,
-               COUNT(DISTINCT d.idDestino) AS qtdDestinos
+               COUNT(DISTINCT d.idDestino) AS qtdDestinos,
+               COUNT(*) AS avaliacoes
           FROM comentario AS c
           JOIN destino AS d ON d.idDestino = c.fkDestino
          WHERE d.fkCadastro = ?
@@ -99,26 +78,10 @@ function buscarNotaPorPais(idUsuario) {
     return database.executar(instrucaoSql, "select", [idUsuario]);
 }
 
-function buscarCidadesAvaliadas(idUsuario) {
-    var instrucaoSql = `
-        SELECT d.pais, d.cidade
-          FROM comentario AS c
-          JOIN destino AS d ON d.idDestino = c.fkDestino
-         WHERE d.fkCadastro = ?
-         GROUP BY d.pais, d.cidade
-         ORDER BY d.pais, d.cidade;
-    `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql, "select", [idUsuario]);
-}
-
 module.exports = {
     buscarKpis,
-    buscarListaPaises,
-    buscarCidadesAvaliadas,
-    buscarPaisMaisDias,
     buscarDistribuicaoNotas,
-    buscarAvaliacoesPorMes,
+    buscarAvaliacoesMesPais,
     buscarTopPontos,
     buscarNotaPorPais
 };

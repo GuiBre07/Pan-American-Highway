@@ -23,52 +23,6 @@ function buscarKpis(req, res) {
     });
 }
 
-function buscarListaPaises(req, res) {
-    var idUsuario = Number(req.params.idUsuario);
-
-    if (!idValido(idUsuario)) {
-        res.status(400).send("Usuário inválido!");
-        return;
-    }
-
-    console.log(`Recuperando a lista de países do usuário ${idUsuario}`);
-
-    dashboardModel.buscarListaPaises(idUsuario).then(function (resultado) {
-        if (resultado.length > 0) {
-            res.status(200).json(resultado);
-        } else {
-            res.status(204).send("Nenhum resultado encontrado!");
-        }
-    }).catch(function (erro) {
-        console.log(erro);
-        console.log("Houve um erro ao buscar a lista de países.", erro.sqlMessage);
-        res.status(500).json(erro.sqlMessage);
-    });
-}
-
-function buscarPaisMaisDias(req, res) {
-    var idUsuario = Number(req.params.idUsuario);
-
-    if (!idValido(idUsuario)) {
-        res.status(400).send("Usuário inválido!");
-        return;
-    }
-
-    console.log(`Recuperando o país com mais dias do usuário ${idUsuario}`);
-
-    dashboardModel.buscarPaisMaisDias(idUsuario).then(function (resultado) {
-        if (resultado.length > 0) {
-            res.status(200).json(resultado[0]);
-        } else {
-            res.status(204).send("Nenhum resultado encontrado!");
-        }
-    }).catch(function (erro) {
-        console.log(erro);
-        console.log("Houve um erro ao buscar o país com mais dias.", erro.sqlMessage);
-        res.status(500).json(erro.sqlMessage);
-    });
-}
-
 function buscarDistribuicaoNotas(req, res) {
     var idUsuario = Number(req.params.idUsuario);
 
@@ -92,7 +46,7 @@ function buscarDistribuicaoNotas(req, res) {
     });
 }
 
-function buscarAvaliacoesPorMes(req, res) {
+function buscarAvaliacoesMesPais(req, res) {
     var idUsuario = Number(req.params.idUsuario);
 
     if (!idValido(idUsuario)) {
@@ -100,9 +54,9 @@ function buscarAvaliacoesPorMes(req, res) {
         return;
     }
 
-    console.log(`Recuperando as avaliações por mês do usuário ${idUsuario}`);
+    console.log(`Recuperando as avaliações por mês e país do usuário ${idUsuario}`);
 
-    dashboardModel.buscarAvaliacoesPorMes(idUsuario).then(function (resultado) {
+    dashboardModel.buscarAvaliacoesMesPais(idUsuario).then(function (resultado) {
         if (resultado.length > 0) {
             res.status(200).json(resultado);
         } else {
@@ -110,7 +64,7 @@ function buscarAvaliacoesPorMes(req, res) {
         }
     }).catch(function (erro) {
         console.log(erro);
-        console.log("Houve um erro ao buscar as avaliações por mês.", erro.sqlMessage);
+        console.log("Houve um erro ao buscar as avaliações por mês e país.", erro.sqlMessage);
         res.status(500).json(erro.sqlMessage);
     });
 }
@@ -161,36 +115,10 @@ function buscarNotaPorPais(req, res) {
     });
 }
 
-function buscarCidadesAvaliadas(req, res) {
-    var idUsuario = Number(req.params.idUsuario);
-
-    if (!idValido(idUsuario)) {
-        res.status(400).send("Usuário inválido!");
-        return;
-    }
-
-    console.log(`Recuperando as cidades avaliadas do usuário ${idUsuario}`);
-
-    dashboardModel.buscarCidadesAvaliadas(idUsuario).then(function (resultado) {
-        if (resultado.length > 0) {
-            res.status(200).json(resultado);
-        } else {
-            res.status(204).send("Nenhum resultado encontrado!");
-        }
-    }).catch(function (erro) {
-        console.log(erro);
-        console.log("Houve um erro ao buscar as cidades avaliadas.", erro.sqlMessage);
-        res.status(500).json(erro.sqlMessage);
-    });
-}
-
 module.exports = {
     buscarKpis,
-    buscarListaPaises,
-    buscarCidadesAvaliadas,
-    buscarPaisMaisDias,
     buscarDistribuicaoNotas,
-    buscarAvaliacoesPorMes,
+    buscarAvaliacoesMesPais,
     buscarTopPontos,
     buscarNotaPorPais
 };

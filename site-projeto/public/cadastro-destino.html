@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Pan-American Highway | Cadastro de Destino</title>
+    <title>Pan-American Highway | Meus destinos</title>
 
     <script src="./js/sessao.js"></script>
     <script>
@@ -13,11 +13,15 @@
     </script>
 
     <link rel="stylesheet" href="./css/estilo.css" />
+    <link rel="stylesheet" href="./css/destinos.css" />
     <link rel="icon" href="assets/imgs/logo.png" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" />
   </head>
 
-  <body onload="validarSessao(); carregarAvaliacoes().then(listarDestinos)">
+  <body class="dst" onload="iniciarPagina()">
+    <div class="dst-fundo" aria-hidden="true"></div>
+
     <header class="header">
       <div class="container">
         <a href="index.html" class="logo">
@@ -35,81 +39,117 @@
       </div>
     </header>
 
-    <div class="alerta_erro">
-      <div class="card_erro" id="cardErro">
-        <span id="mensagem_erro"></span>
-      </div>
+    <div class="dst-aviso vidro" id="cardErro" role="status" aria-live="polite">
+      <span id="mensagem_erro"></span>
     </div>
 
-    <main class="destinos">
-      <div class="container destinos-container">
-        <section class="coluna-form">
-          <div class="card">
-            <h2>Novo destino</h2>
+    <main class="dst-pagina">
 
-            <div class="formulario">
-              <div class="campo">
-                <label for="ipt_pais">🌎</label>
-                <input id="ipt_pais" type="text" maxlength="45" placeholder="País" />
-                <div id="erroPais" class="msg-erro"></div>
-              </div>
-
-              <div class="campo">
-                <label for="ipt_cidade">🏙️</label>
-                <input id="ipt_cidade" type="text" maxlength="45" placeholder="Cidade" />
-                <div id="erroCidade" class="msg-erro"></div>
-              </div>
-
-              <div class="campo">
-                <label for="ipt_estadia">📅</label>
-                <input id="ipt_estadia" type="number" min="1" placeholder="Tempo de estadia (dias)" />
-                <div id="erroEstadia" class="msg-erro"></div>
-              </div>
-
-              <button class="botao-cadastro" onclick="cadastrarDestino()">Cadastrar destino</button>
-            </div>
-
-            <div id="div_aguardar" class="loading-div">
-              <img src="./assets/circle-loading.gif" id="loading-gif" />
-            </div>
-
-            <div id="div_erros_login"></div>
-          </div>
-        </section>
-
-        <section class="coluna-lista">
-          <div class="lista-topo">
-            <div>
-              <h2 class="titulo-secao">Destinos cadastrados</h2>
-              <div class="linha-titulo"></div>
-            </div>
-            <span class="contador"><b id="qtd_destinos">0</b> destinos</span>
-          </div>
-
-          <ul id="lista_destinos" class="lista-destinos"></ul>
-          <div id="estado_lista" class="estado-lista">Carregando destinos...</div>
-        </section>
-      </div>
-    </main>
-
-    <div id="modal_destino" class="modal-fundo" onclick="fecharAoClicarFora(event)">
-      <div class="modal-card">
-
-        <div class="modal-topo">
-          <div>
-            <p id="modal_pais" class="modal-pais"></p>
-            <h2 id="modal_cidade" class="modal-cidade"></h2>
-            <div class="modal-meta">
-              <span id="modal_estadia" class="modal-estadia"></span>
-              <span id="modal_media" class="chip-media"></span>
-            </div>
-          </div>
-          <button type="button" class="botao-fechar" onclick="fecharDestino()" title="Fechar">✕</button>
+      <section class="dst-topo">
+        <div class="dst-entra">
+          <span class="etiqueta">Diário de bordo</span>
+          <h1 class="dst-titulo">Meus destinos</h1>
+          <p class="manuscrito">cada cidade, um carimbo no passaporte</p>
         </div>
 
-        <div class="modal-divisor"></div>
+        <div class="dst-resumo dst-entra dst-entra-2">
+          <div class="dst-fatos">
+            <div class="dst-fato"><b id="qtd_destinos">0</b><span>Destinos</span></div>
+            <div class="dst-fato"><b id="qtd_avaliacoes">0</b><span>Avaliações</span></div>
+            <div class="dst-fato"><b id="qtd_dias">0</b><span>Dias na estrada</span></div>
+          </div>
+          <a href="dash-geral.html" class="dst-link">
+            Ver relatório
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
 
-        <div class="modal-secao">
+      <div class="dst-passagem-area dst-entra dst-entra-2">
+      <section class="dst-passagem" aria-labelledby="titulo_form"
+               onkeydown="if (event.key == 'Enter' && event.target.tagName == 'INPUT') { cadastrarDestino(); }">
+        <div class="dst-canhoto">
+          <span class="etiqueta">Novo carimbo</span>
+          <h2 id="titulo_form">Novo destino</h2>
+          <span class="dst-canhoto-num">3 campos · 1 minuto</span>
+          <span class="dst-codigo" aria-hidden="true"></span>
+        </div>
+
+        <div class="dst-passagem-campos">
+          <div class="dst-campo">
+            <label for="ipt_pais">País</label>
+            <div class="dst-entrada">
+              <input id="ipt_pais" type="text" maxlength="45" placeholder="Ex.: Peru" autocomplete="off" aria-describedby="erroPais" />
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </div>
+            <div id="erroPais" class="dst-erro"></div>
+          </div>
+
+          <div class="dst-campo">
+            <label for="ipt_cidade">Cidade</label>
+            <div class="dst-entrada">
+              <input id="ipt_cidade" type="text" maxlength="45" placeholder="Ex.: Cusco" autocomplete="off" aria-describedby="erroCidade" />
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </div>
+            <div id="erroCidade" class="dst-erro"></div>
+          </div>
+
+          <div class="dst-campo">
+            <label for="ipt_estadia">Dias de estadia</label>
+            <div class="dst-entrada">
+              <input id="ipt_estadia" type="number" min="1" inputmode="numeric" placeholder="Ex.: 7" aria-describedby="erroEstadia" />
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            </div>
+            <div id="erroEstadia" class="dst-erro"></div>
+          </div>
+
+          <div class="dst-campo dst-campo-acao">
+            <button type="button" class="botao" onclick="cadastrarDestino()">
+              Cadastrar destino
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="div_aguardar" class="dst-carregando" aria-label="Enviando"><span></span></div>
+        <div id="div_erros_login"></div>
+      </section>
+      </div>
+
+      <section class="dst-lista-bloco dst-entra dst-entra-3" aria-labelledby="titulo_lista">
+        <div class="dst-lista-topo">
+          <h2 id="titulo_lista">Destinos cadastrados</h2>
+
+          <div class="dst-busca">
+            <label for="ipt_busca" class="dst-so-leitor">Buscar destino</label>
+            <input id="ipt_busca" type="search" placeholder="Buscar país ou cidade" oninput="filtrarDestinos()" />
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </div>
+        </div>
+
+        <ul id="lista_destinos" class="dst-lista"></ul>
+        <div id="estado_lista" class="dst-estado vidro">Carregando destinos...</div>
+      </section>
+    </main>
+
+    <div id="modal_destino" class="dst-modal" onclick="fecharAoClicarFora(event)">
+      <div class="dst-modal-card vidro" role="dialog" aria-modal="true" aria-labelledby="modal_cidade">
+
+        <div class="dst-modal-topo">
+          <div>
+            <p id="modal_pais" class="dst-pais"></p>
+            <h2 id="modal_cidade" class="dst-modal-cidade"></h2>
+            <div class="dst-modal-meta">
+              <span id="modal_estadia" class="dst-selo vazio"></span>
+              <span id="modal_media" class="dst-selo"></span>
+            </div>
+          </div>
+          <button type="button" class="dst-fechar" onclick="fecharDestino()" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="dst-modal-secao">
           <h3>Minhas avaliações</h3>
           <p>Avalie cada ponto turístico que você visitou nesta cidade.</p>
         </div>
@@ -121,11 +161,24 @@
 </html>
 
 <script>
-  var listaDestinos = [];   
-  var listaAvaliacoes = []; 
-  var destinoAberto = null; 
-  var idEditando = null;    
-  var notaEscolhida = 0;    
+  var listaDestinos = [];
+  var listaAvaliacoes = [];
+  var destinoAberto = null;
+  var idEditando = null;
+  var notaEscolhida = 0;
+
+  var iconeCalendario = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+
+  function iniciarPagina() {
+    validarSessao();
+    carregarAvaliacoes().then(listarDestinos);
+  }
+
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key == "Escape" && destinoAberto != null) {
+      fecharDestino();
+    }
+  });
 
   function carregarAvaliacoes() {
     return fetch(`/avaliacoes/listar/${sessionStorage.ID_USUARIO}`)
@@ -155,7 +208,9 @@
         }
       })
       .then(function (destinos) {
-        renderizarDestinos(destinos);
+        listaDestinos = destinos;
+        atualizarResumo();
+        filtrarDestinos();
       })
       .catch(function (erro) {
         console.log(`#ERRO: ${erro}`);
@@ -177,61 +232,102 @@
     return resultado;
   }
 
-  function textoResumo(quantidade) {
-    if (quantidade == 0) {
-      return "Sem avaliações";
-    } else if (quantidade == 1) {
-      return "1 avaliação";
-    } else {
-      return quantidade + " avaliações";
+  function mediaDoDestino(avaliacoes) {
+    if (avaliacoes.length == 0) {
+      return 0;
     }
+
+    var soma = 0;
+    for (var i = 0; i < avaliacoes.length; i++) {
+      soma += Number(avaliacoes[i].nota);
+    }
+
+    return soma / avaliacoes.length;
+  }
+
+  function textoResumo(avaliacoes) {
+    if (avaliacoes.length == 0) {
+      return "Sem avaliações";
+    }
+
+    var media = mediaDoDestino(avaliacoes).toFixed(1).replace(".", ",");
+    var palavra = avaliacoes.length == 1 ? "avaliação" : "avaliações";
+    return `★ ${media} · ${avaliacoes.length} ${palavra}`;
   }
 
   function textoEstadia(destino) {
     if (!destino.tempoEstadia) {
-      return "📅 Estadia não informada";
+      return "Estadia não informada";
     } else if (destino.tempoEstadia == 1) {
-      return "📅 1 dia";
+      return "1 dia";
     } else {
-      return "📅 " + destino.tempoEstadia + " dias";
+      return destino.tempoEstadia + " dias";
     }
   }
 
-  function renderizarDestinos(destinos) {
-    listaDestinos = destinos;
-    qtd_destinos.innerHTML = destinos.length;
+  function atualizarResumo() {
+    var dias = 0;
+    for (var i = 0; i < listaDestinos.length; i++) {
+      dias += Number(listaDestinos[i].tempoEstadia) || 0;
+    }
 
-    if (destinos.length == 0) {
+    qtd_destinos.innerHTML = listaDestinos.length;
+    qtd_avaliacoes.innerHTML = listaAvaliacoes.length;
+    qtd_dias.innerHTML = dias;
+  }
+
+  function filtrarDestinos() {
+    var termo = ipt_busca.value.trim().toLowerCase();
+    renderizarDestinos(termo);
+  }
+
+  function renderizarDestinos(termo) {
+    if (listaDestinos.length == 0) {
       lista_destinos.innerHTML = "";
       estado_lista.style.display = "block";
-      estado_lista.innerHTML = "Nenhum destino cadastrado ainda. Que tal adicionar o primeiro?";
+      estado_lista.innerHTML = `<p class="manuscrito">o passaporte está vazio</p>Cadastre o primeiro destino na passagem acima.`;
       return;
     }
 
-    estado_lista.style.display = "none";
-
     var html = "";
 
-    for (var i = 0; i < destinos.length; i++) {
-      var destino = destinos[i];
-      var quantidade = avaliacoesDoDestino(destino.idDestino).length;
+    for (var i = 0; i < listaDestinos.length; i++) {
+      var destino = listaDestinos[i];
+      var texto = (destino.pais + " " + destino.cidade).toLowerCase();
 
-      var classeResumo = "resumo-destino";
-      if (quantidade == 0) {
-        classeResumo = "resumo-destino sem-avaliacao";
+      if (termo && texto.indexOf(termo) == -1) {
+        continue;
       }
 
+      var avaliacoes = avaliacoesDoDestino(destino.idDestino);
+      var classeSelo = avaliacoes.length == 0 ? "dst-selo vazio" : "dst-selo";
+
       html += `
-        <li class="item-destino" onclick="abrirDestino(${i})">
-          <p class="pais">${destino.pais}</p>
-          <p class="cidade">${destino.cidade}</p>
-          <p class="estadia">${textoEstadia(destino)}</p>
-          <span class="${classeResumo}">${textoResumo(quantidade)}</span>
+        <li>
+          <button type="button" class="dst-carimbo vidro" onclick="abrirDestino(${i})">
+            <div class="dst-carimbo-topo">
+              <span class="dst-pais">${destino.pais}</span>
+              <span class="dst-num" aria-hidden="true"></span>
+            </div>
+            <p class="dst-cidade">${destino.cidade}</p>
+            <div class="dst-rota" aria-hidden="true"><i></i></div>
+            <div class="dst-rodape-carimbo">
+              <span class="dst-dias">${iconeCalendario}${textoEstadia(destino)}</span>
+              <span class="${classeSelo}">${textoResumo(avaliacoes)}</span>
+            </div>
+          </button>
         </li>
       `;
     }
 
     lista_destinos.innerHTML = html;
+
+    if (html == "") {
+      estado_lista.style.display = "block";
+      estado_lista.innerHTML = "Nenhum destino encontrado para essa busca.";
+    } else {
+      estado_lista.style.display = "none";
+    }
   }
 
   function abrirDestino(indice) {
@@ -266,7 +362,8 @@
     var avaliacaoEditada = null;
     var html = "";
 
-    modal_media.innerHTML = textoResumo(avaliacoes.length);
+    modal_media.innerHTML = textoResumo(avaliacoes);
+    modal_media.className = avaliacoes.length == 0 ? "dst-selo vazio" : "dst-selo";
 
     for (var i = 0; i < avaliacoes.length; i++) {
       if (avaliacoes[i].idComentario == idEditando) {
@@ -299,9 +396,9 @@
 
     for (var i = 1; i <= 5; i++) {
       if (i <= nota) {
-        html += `<span class="estrela-fixa ativa">★</span>`;
+        html += `<span class="ativa">★</span>`;
       } else {
-        html += `<span class="estrela-fixa">★</span>`;
+        html += `<span>★</span>`;
       }
     }
 
@@ -313,58 +410,58 @@
     var comentario = avaliacao.comentario || "Sem comentário.";
 
     return `
-      <div class="linha-avaliacao">
-        <div class="col-info">
-          <p class="rotulo">Ponto turístico</p>
-          <p class="nome-ponto">${avaliacao.pontoTuristico}</p>
-          <p class="data-avaliacao">📅 ${avaliacao.data}</p>
+      <div class="dst-avaliacao">
+        <div>
+          <span class="dst-mini-rotulo">Ponto turístico</span>
+          <p class="dst-ponto">${avaliacao.pontoTuristico}</p>
+          <p class="dst-data">${avaliacao.data}</p>
         </div>
-        <div class="col-avaliacao">
-          <div class="linha-nota">
-            <span class="rotulo-nota">Nota</span>
-            <span class="estrelas-fixas">${htmlEstrelas(nota)}</span>
+        <div>
+          <div class="dst-linha-nota">
+            <span class="dst-mini-rotulo" style="margin:0">Nota</span>
+            <span class="dst-estrelas-fixas" aria-label="${nota} de 5 estrelas">${htmlEstrelas(nota)}</span>
           </div>
-          <p class="comentario-salvo">${comentario}</p>
+          <p class="dst-comentario">${comentario}</p>
         </div>
-        <div class="col-acoes">
-          <button type="button" class="botao-editar" onclick="editarAvaliacao(${avaliacao.idComentario})">✎ Editar</button>
+        <div class="dst-acoes-avaliacao">
+          <button type="button" class="botao botao-contorno" onclick="editarAvaliacao(${avaliacao.idComentario})">Editar</button>
         </div>
       </div>
     `;
   }
 
   function htmlFormulario(editando) {
-    var classe = "linha-avaliacao";
+    var classe = "dst-avaliacao";
     var rotulo = "Novo ponto turístico";
 
     if (editando) {
-      classe = "linha-avaliacao editando";
+      classe = "dst-avaliacao editando";
       rotulo = "Ponto turístico";
+    }
+
+    var estrelas = "";
+    for (var i = 1; i <= 5; i++) {
+      estrelas += `<button type="button" id="estrela_${i}" class="dst-estrela" onclick="escolherNota(${i})" aria-label="${i} de 5 estrelas">★</button>`;
     }
 
     return `
       <div id="div_formulario" class="${classe}" oninput="ativarFormulario()">
-        <div class="col-info">
-          <p class="rotulo">${rotulo}</p>
-          <input id="ipt_ponto" class="ipt-ponto" type="text" maxlength="80" placeholder="Ex.: Machu Picchu" />
+        <div>
+          <label for="ipt_ponto" class="dst-mini-rotulo">${rotulo}</label>
+          <input id="ipt_ponto" class="dst-ipt-ponto" type="text" maxlength="80" placeholder="Ex.: Machu Picchu" />
         </div>
-        <div class="col-avaliacao">
-          <div class="linha-nota">
-            <span class="rotulo-nota">Nota</span>
-            <span>
-              <button type="button" id="estrela_1" class="estrela" onclick="escolherNota(1)">★</button>
-              <button type="button" id="estrela_2" class="estrela" onclick="escolherNota(2)">★</button>
-              <button type="button" id="estrela_3" class="estrela" onclick="escolherNota(3)">★</button>
-              <button type="button" id="estrela_4" class="estrela" onclick="escolherNota(4)">★</button>
-              <button type="button" id="estrela_5" class="estrela" onclick="escolherNota(5)">★</button>
-            </span>
+        <div>
+          <div class="dst-linha-nota">
+            <span class="dst-mini-rotulo" style="margin:0">Nota</span>
+            <span>${estrelas}</span>
           </div>
-          <textarea id="txt_comentario" class="txt-comentario" maxlength="500"
+          <label for="txt_comentario" class="dst-mini-rotulo">Comentário</label>
+          <textarea id="txt_comentario" class="dst-txt-comentario" maxlength="500"
                     placeholder="Conte como foi sua experiência neste lugar..."></textarea>
         </div>
-        <div class="col-acoes">
-          <button type="button" class="botao-salvar" onclick="salvarAvaliacao()">✓ Salvar</button>
-          <button type="button" class="botao-descartar" onclick="descartarEdicao()">Descartar</button>
+        <div class="dst-acoes-avaliacao">
+          <button type="button" class="botao" onclick="salvarAvaliacao()">Salvar</button>
+          <button type="button" class="botao botao-contorno" onclick="descartarEdicao()">Descartar</button>
         </div>
       </div>
     `;
@@ -469,6 +566,14 @@
     return false;
   }
 
+  function marcarErro(campo, divErro, mensagem) {
+    divErro.innerHTML = mensagem;
+    if (mensagem == "") {
+      campo.removeAttribute("aria-invalid");
+    } else {
+      campo.setAttribute("aria-invalid", "true");
+    }
+  }
 
   function cadastrarDestino() {
     if (!verificarLogin()) {
@@ -482,27 +587,27 @@
     var flagError = false;
 
     if (paisVar == "") {
-      erroPais.innerHTML = `Informe o país`;
+      marcarErro(ipt_pais, erroPais, "Informe o país");
       flagError = true;
     } else {
-      erroPais.innerHTML = ``;
+      marcarErro(ipt_pais, erroPais, "");
     }
 
     if (cidadeVar == "") {
-      erroCidade.innerHTML = `Informe a cidade`;
+      marcarErro(ipt_cidade, erroCidade, "Informe a cidade");
       flagError = true;
     } else {
-      erroCidade.innerHTML = ``;
+      marcarErro(ipt_cidade, erroCidade, "");
     }
 
     if (estadiaVar == "") {
-      erroEstadia.innerHTML = `Informe quantos dias ficou`;
+      marcarErro(ipt_estadia, erroEstadia, "Informe quantos dias ficou");
       flagError = true;
     } else if (!Number.isInteger(Number(estadiaVar)) || Number(estadiaVar) < 1) {
-      erroEstadia.innerHTML = `Use um número inteiro maior que 0`;
+      marcarErro(ipt_estadia, erroEstadia, "Use um número inteiro maior que 0");
       flagError = true;
     } else {
-      erroEstadia.innerHTML = ``;
+      marcarErro(ipt_estadia, erroEstadia, "");
     }
 
     if (flagError) {
@@ -551,10 +656,13 @@
     return false;
   }
 
+  var timerMensagem = null;
+
   function mostrarMensagem(texto) {
-    cardErro.style.display = "block";
+    cardErro.style.display = "flex";
     mensagem_erro.innerHTML = texto;
-    setTimeout(sumirMensagem, 3000);
+    clearTimeout(timerMensagem);
+    timerMensagem = setTimeout(sumirMensagem, 3000);
   }
 
   function sumirMensagem() {

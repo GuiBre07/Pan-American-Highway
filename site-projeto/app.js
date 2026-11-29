@@ -12,12 +12,10 @@ var HOST_APP = process.env.APP_HOST;
 
 var app = express();
 
-var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
 var destinosRouter = require("./src/routes/destinos");
 var avaliacoesRouter = require("./src/routes/avaliacoes");  
 var dashboardRouter = require("./src/routes/dashboard");
-var dashboardPaisRouter = require("./src/routes/dashboardPais");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -25,12 +23,10 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use(cors());
 
-app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/destinos", destinosRouter);
 app.use("/avaliacoes", avaliacoesRouter);
 app.use("/dashboard", dashboardRouter);
-app.use("/dashboardPais", dashboardPaisRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`

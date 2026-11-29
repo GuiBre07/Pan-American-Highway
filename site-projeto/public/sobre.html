@@ -3,282 +3,340 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pan-American Highway | Sobre</title>
+    <title>Sobre | Pan-American Highway</title>
+    <meta name="description" content="A história por trás do Pan-American Highway: sete paradas, do Beto Carrero a Nova York, contadas como um diário de viagem.">
+    <meta name="theme-color" content="#2C2E39">
 
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="./css/estilo.css" />
-    <link rel="icon" href="assets/imgs/logo.png" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <script>document.documentElement.classList.add('mo-js', 'sb-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+    <link rel="stylesheet" href="./css/estilo.css">
+    <link rel="stylesheet" href="./css/sobre.css">
+    <link rel="icon" href="assets/imgs/logo.png">
+    <link rel="modulepreload" href="assets/moments/moments.js">
+    <link rel="modulepreload" href="assets/moments/lib.js">
 </head>
 
-<body class="ini sobre">
-    <div class="ini-brilho sob-brilho-1"></div>
-    <div class="ini-brilho sob-brilho-2"></div>
+<body class="ini sb">
+
+    <a class="sb-pular" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="header">
     <div class="container">
-
         <a href="index.html" class="logo">
-        <img src="assets/imgs/logo.png" alt="Pan American Highway">
+            <img src="assets/imgs/logo.png" alt="Pan American Highway — página inicial" width="1108" height="1218">
         </a>
 
-        <nav>
+        <nav aria-label="Principal">
         <ul class="navbar">
             <li><a href="index.html">Inicio</a></li>
-            <li class="agora"><a href="sobre.html">Sobre</a></li>
+            <li class="agora"><a href="sobre.html" aria-current="page">Sobre</a></li>
             <li><a href="agradecimentos.html">Agradecimentos</a></li>
             <li class="nav-perfil"><a href="cadastro-destino.html">Perfil</a></li>
         </ul>
         </nav>
-
     </div>
     </header>
 
-    <section class="sob-hero">
-        <img class="sob-hero-foto" src="assets/imgs/cerroCatedral.JPEG" alt="Montanhas nevadas do Cerro Catedral, em Bariloche">
-        <div class="sob-hero-sombra"></div>
+    <main id="conteudo">
 
-        <div class="sob-hero-texto">
-            <span class="ini-rotulo">Sobre o Pan American Highway</span>
-            <h1>Toda estrada tem<br>uma história</h1>
-            <p class="ini-manuscrito ini-manuscrito-medio">e estas são as minhas ↓</p>
-        </div>
+        <section class="sb-carrossel" id="inicio" aria-roledescription="carrossel" aria-label="As viagens do diário">
+            <h1 class="sb-oculto">Toda estrada tem uma história</h1>
+            <p class="sb-hero-lateral" aria-hidden="true">Diário de viagem</p>
 
-        <div class="sob-montanhas"></div>
-    </section>
+            <div class="sb-car-cards"></div>
+            <div class="sb-car-sombra" aria-hidden="true"></div>
+            <div class="sb-car-texto" aria-live="polite"></div>
 
-    <section class="ini-secao ini-duas-partes">
-        <div class="ini-lado-rotulo">
-            <span class="ini-rotulo">De onde vem a ideia</span>
-            <span class="ini-manuscrito ini-manuscrito-pequeno">um diário de viagem</span>
-        </div>
-
-        <div class="ini-lado-conteudo">
-            <p class="ini-frase-grande">
-                Viajar sempre foi comum na minha família. Com o tempo percebi que as fotos guardam
-                os lugares, mas não guardam o que eu senti em cada um deles.
-            </p>
-            <hr class="ini-divisor">
-            <div class="ini-colunas">
-                <p>
-                    Graças aos meus pais, viajei pelo menos uma vez por ano durante toda a infância.
-                    Em 2025 cruzei a fronteira pela primeira vez e, em 2026, passei meses entre o
-                    Canadá e os Estados Unidos.
-                </p>
-                <p>
-                    O nome faz referência à Rodovia Pan-Americana, que atravessa o continente do
-                    Alasca à Argentina — o mesmo continente que Brasil, Argentina, Canadá e Estados
-                    Unidos desenham na minha trajetória.
-                </p>
+            <div class="sb-car-controles">
+                <button type="button" class="sb-car-ant" aria-label="Parada anterior">‹</button>
+                <button type="button" class="sb-car-prox" aria-label="Próxima parada">›</button>
+                <div class="sb-car-barra" aria-hidden="true"><span></span></div>
+                <span class="sb-car-numero">01</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="ini-secao sob-brasil">
-        <div class="sob-cabecalho">
-            <span class="ini-rotulo">Capítulo 01 · Pelo Brasil</span>
-            <h2 class="ini-titulo-secao">Onde tudo começou</h2>
-        </div>
+        <section class="sb-linha-zz sb-prologo" id="prologo" aria-labelledby="sb-prologo-titulo">
+            <div class="sb-zz-texto">
+                <span class="sb-numero" aria-hidden="true">00</span>
+                <span class="sb-sobrelinha">De onde vem a ideia</span>
+                <h2 id="sb-prologo-titulo" class="sb-serif">As fotos guardam os lugares. Não guardam o que eu senti.</h2>
+                <div class="sb-texto-longo">
+                    <p>
+                        Viajar sempre foi comum na minha família. Graças aos meus pais, viajei pelo menos uma vez por
+                        ano durante toda a infância. Em 2025 cruzei a fronteira pela primeira vez e, em 2026, passei
+                        meses entre o Canadá e os Estados Unidos.
+                    </p>
+                    <p>
+                        O nome faz referência à Rodovia Pan-Americana, que atravessa o continente do Alasca à
+                        Argentina — o mesmo continente que Brasil, Argentina, Canadá e Estados Unidos desenham na
+                        minha trajetória.
+                    </p>
 
-        <div class="sob-brasil-cards">
-            <article class="sob-card-br ini-vidro">
-                <div class="sob-card-fotos">
-                    <figure class="sob-foto"><span>Espaço para foto</span></figure>
-                    <figure class="sob-foto"><span>Espaço para foto</span></figure>
                 </div>
-                <span class="sob-idade">10 anos</span>
-                <h3>Beto Carrero World</h3>
-                <span class="sob-local">Santa Catarina</span>
-                <p>
-                    Montanhas-russas e o show medieval do Rei Arthur. Lembro da empolgação,
-                    mas muitos detalhes já se perderam.
-                </p>
-            </article>
-
-            <article class="sob-card-br ini-vidro">
-                <div class="sob-card-fotos">
-                    <figure class="sob-foto"><span>Espaço para foto</span></figure>
-                    <figure class="sob-foto"><span>Espaço para foto</span></figure>
-                </div>
-                <span class="sob-idade">13 anos</span>
-                <h3>Porto Seguro</h3>
-                <span class="sob-local">Bahia</span>
-                <p>
-                    Meu primeiro contato com uma cultura regional forte: comida, praias e um povo
-                    orgulhoso da própria história. Quero voltar.
-                </p>
-            </article>
-
-            <article class="sob-card-br ini-vidro">
-                <div class="sob-card-fotos">
-                    <figure class="sob-foto"><span>Espaço para foto</span></figure>
-                    <figure class="sob-foto"><span>Espaço para foto</span></figure>
-                </div>
-                <span class="sob-idade">15 anos</span>
-                <h3>Itapará Eco Resort</h3>
-                <span class="sob-local">Atibaia, São Paulo</span>
-                <p>
-                    Formatura do 9º ano: quatro dias com os amigos, sem os meus pais. Ali entendi
-                    que uma viagem vale muito pela companhia.
-                </p>
-            </article>
-        </div>
-    </section>
-
-    <section class="ini-secao sob-exterior-topo">
-        <span class="ini-rotulo">Capítulo 02 · Além da fronteira</span>
-        <h2 class="ini-titulo-secao">As viagens que deram origem ao site</h2>
-        <p class="ini-manuscrito ini-manuscrito-medio">2025 — 2026</p>
-    </section>
-
-    <section class="sob-viagem">
-        <div class="sob-viagem-fotos">
-            <figure class="sob-foto sob-foto-principal">
-                <img src="assets/imgs/cerroCatedral.JPEG" alt="Cerro Catedral, Bariloche, Argentina">
-            </figure>
-            <figure class="sob-foto sob-foto-secundaria">
-                <span>Espaço para a 2ª foto</span>
-            </figure>
-        </div>
-
-        <div class="sob-viagem-texto">
-            <span class="sob-numero">01</span>
-            <span class="ini-rotulo">Argentina · 2025 · 18 anos</span>
-            <h2>Bariloche e a primeira neve</h2>
-            <p>
-                A viagem de formatura do ensino médio foi também a minha primeira vez fora do
-                Brasil. A experiência começou ainda no voo, vendo a Cordilheira dos Andes coberta
-                de neve, e continuou com a sensação inédita de uma temperatura negativa.
-            </p>
-            <p>
-                Foram dias de programação cheia — trilha de quadriciclo, festas todas as noites —
-                mas o momento mais marcante foi o dia no Cerro Catedral: esquiar pela primeira vez
-                e fazer guerra de bolas de neve com os amigos.
-            </p>
-            <ul class="sob-fatos">
-                <li><strong>8 dias</strong> de estadia</li>
-                <li><strong>Cerro Catedral</strong> ponto turístico</li>
-            </ul>
-        </div>
-    </section>
-
-    <div class="sob-serra"></div>
-
-    <section class="sob-viagem sob-invertido">
-        <div class="sob-viagem-fotos">
-            <figure class="sob-foto sob-foto-principal">
-                <img src="assets/imgs/stanleyPark.JPEG" alt="Stanley Park, Vancouver, Canadá">
-            </figure>
-            <figure class="sob-foto sob-foto-secundaria">
-                <span>Espaço para a 2ª foto</span>
-            </figure>
-        </div>
-
-        <div class="sob-viagem-texto">
-            <span class="sob-numero">02</span>
-            <span class="ini-rotulo">Canadá · 2026 · 18 anos</span>
-            <h2>Intercâmbio em Vancouver</h2>
-            <p>
-                Cheguei em 19 de fevereiro para morar com uma host family e estudar conversação e
-                gramática. Foi a primeira vez morando sozinho e vivendo uma cidade como morador,
-                não como turista.
-            </p>
-            <p>
-                No começo a vergonha de errar no inglês me travava, mas resolver o dia a dia por
-                conta própria me obrigou a falar. Fiz amigos de vários países — principalmente
-                coreanos — e dois mineiros que viraram meus melhores amigos por lá.
-            </p>
-            <ul class="sob-fatos">
-                <li><strong>2 meses</strong> de estadia</li>
-                <li><strong>Stanley Park</strong> ponto turístico</li>
-            </ul>
-        </div>
-    </section>
-
-    <div class="sob-serra sob-serra-invertida"></div>
-
-    <section class="sob-viagem">
-        <div class="sob-viagem-fotos">
-            <figure class="sob-foto sob-foto-principal">
-                <img src="assets/imgs/tdGarden.JPEG" alt="TD Garden, Boston, EUA">
-            </figure>
-            <figure class="sob-foto sob-foto-secundaria">
-                <span>Espaço para a 2ª foto</span>
-            </figure>
-        </div>
-
-        <div class="sob-viagem-texto">
-            <span class="sob-numero">03</span>
-            <span class="ini-rotulo">Estados Unidos · 2026 · 19 anos</span>
-            <h2>Reencontro em Boston</h2>
-            <p>
-                Terminei o intercâmbio em 19 de abril, um dia antes do meu aniversário, e segui para
-                a casa da minha tia. Fazia 12 anos que eu não via meus tios e primos.
-            </p>
-            <p>
-                Além do afeto do reencontro, realizei o sonho de assistir a um jogo da NBA: Boston
-                Celtics no TD Garden, com os jogadores de perto, os shows do intervalo e a torcida
-                que antes eu só via pela televisão.
-            </p>
-            <ul class="sob-fatos">
-                <li><strong>21 dias</strong> de estadia</li>
-                <li><strong>TD Garden</strong> ponto turístico</li>
-            </ul>
-        </div>
-    </section>
-
-    <div class="sob-serra"></div>
-
-    <section class="sob-viagem sob-invertido">
-        <div class="sob-viagem-fotos">
-            <figure class="sob-foto sob-foto-principal">
-                <img src="assets/imgs/timesSquare.JPEG" alt="Times Square, Nova York, EUA">
-            </figure>
-            <figure class="sob-foto sob-foto-secundaria">
-                <span>Espaço para a 2ª foto</span>
-            </figure>
-        </div>
-
-        <div class="sob-viagem-texto">
-            <span class="sob-numero">04</span>
-            <span class="ini-rotulo">Estados Unidos · 2026 · 19 anos</span>
-            <h2>Nova York, um sonho de cinema</h2>
-            <p>
-                Meu primo me levou de carro de Boston até Nova York, a cidade que eu conhecia desde
-                criança pelos filmes do Homem-Aranha. Andar pela Times Square e ver aqueles lugares
-                com os próprios olhos fechou essa sequência de viagens.
-            </p>
-            <p>
-                Depois, ao trocar de celular, perdi parte das fotos. Foi aí que decidi que essas
-                histórias não podiam ficar soltas na galeria — e nasceu o Pan American Highway.
-            </p>
-            <ul class="sob-fatos">
-                <li><strong>4 dias</strong> de estadia</li>
-                <li><strong>Times Square</strong> ponto turístico</li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="ini-secao ini-duas-partes sob-fechamento">
-        <div class="ini-lado-rotulo">
-            <span class="ini-rotulo">Por que este site existe</span>
-        </div>
-
-        <div class="ini-lado-conteudo ini-projeto">
-            <p class="ini-frase-media">
-                Um diário pessoal, sem comparação com ninguém: cada destino registrado com país,
-                cidade, tempo de estadia, nota de 1 a 5 estrelas e um comentário com as memórias
-                que uma foto não guarda.
-            </p>
-            <div class="ini-botoes">
-                <a href="agradecimentos.html" class="ini-botao ini-botao-contorno">Agradecimentos</a>
-                <a href="cadastro.html" class="ini-botao">Cadastre-se</a>
             </div>
-        </div>
-    </section>
+
+            <aside class="sb-ficha" aria-label="A jornada em números">
+                <dl>
+                    <div><dt>Paradas</dt><dd>07</dd></div>
+                    <div><dt>Países</dt><dd>04</dd></div>
+                    <div><dt>Do primeiro parque à Times Square</dt><dd>9 anos</dd></div>
+                </dl>
+                <p class="manuscrito sb-ficha-nota">um diário de viagem, não um álbum</p>
+            </aside>
+        </section>
+
+        <section class="sb-capitulo" aria-labelledby="sb-cap1">
+            <header class="sb-capitulo-topo">
+                <span class="sb-sobrelinha">Capítulo 01 · Pelo Brasil</span>
+                <h2 id="sb-cap1" class="sb-serif">Onde tudo começou</h2>
+                <p class="manuscrito sb-capitulo-nota">antes do passaporte</p>
+            </header>
+
+            <article class="sb-linha-zz" id="beto-carrero" aria-labelledby="t-beto">
+                <div class="sb-zz-texto">
+                    <span class="sb-numero" aria-hidden="true">01</span>
+                    <span class="sb-sobrelinha">Santa Catarina</span>
+                    <h3 id="t-beto" class="sb-serif">Beto Carrero World</h3>
+                    <div class="sb-texto-longo">
+                        <p class="sb-lead">Montanhas-russas e o show medieval do Rei Arthur.</p>
+                        <p>
+                            Lembro da empolgação de entrar no parque, mas muitos detalhes já se perderam — o tipo de
+                            memória que este site existe para guardar.
+                        </p>
+
+                    </div>
+                </div>
+                <figure class="sb-zz-midia sb-vaga sb-vaga-unica"><span class="sb-vaga-nota">o Beto Carrero World</span></figure>
+            </article>
+
+            <article class="sb-linha-zz sb-invertida" id="porto-seguro" aria-labelledby="t-porto">
+                <div class="sb-zz-texto">
+                    <span class="sb-numero" aria-hidden="true">02</span>
+                    <span class="sb-sobrelinha">Bahia</span>
+                    <h3 id="t-porto" class="sb-serif">Porto Seguro</h3>
+                    <div class="sb-texto-longo">
+                        <p class="sb-lead">Meu primeiro contato com uma cultura regional forte.</p>
+                        <p>
+                            Comida, praias e um povo orgulhoso da própria história. Foi a primeira viagem em que percebi
+                            que um lugar também se conhece pelo que se come e pelo jeito de quem mora lá.
+                        </p>
+                        <blockquote class="manuscrito sb-citacao">“Quero voltar.”</blockquote>
+                    </div>
+                </div>
+                <figure class="sb-zz-midia sb-vaga sb-vaga-unica"><span class="sb-vaga-nota">Porto Seguro</span></figure>
+            </article>
+
+            <article class="sb-linha-zz" id="itapara" aria-labelledby="t-itapara">
+                <div class="sb-zz-texto">
+                    <span class="sb-numero" aria-hidden="true">03</span>
+                    <span class="sb-sobrelinha">Atibaia, São Paulo</span>
+                    <h3 id="t-itapara" class="sb-serif">Itapará Eco Resort</h3>
+                    <div class="sb-texto-longo">
+                        <p class="sb-lead">Formatura do 9º ano: quatro dias com os amigos, sem os meus pais.</p>
+                        <p>
+                            A primeira viagem sem a família por perto. Ali entendi que o destino importa, mas quem está
+                            do lado importa tanto quanto.
+                        </p>
+                        <blockquote class="manuscrito sb-citacao">“Uma viagem vale muito pela companhia.”</blockquote>
+                    </div>
+                </div>
+                <figure class="sb-zz-midia sb-vaga sb-vaga-unica"><span class="sb-vaga-nota">a formatura no Itapará</span></figure>
+            </article>
+        </section>
+
+        <section class="sb-capitulo" aria-labelledby="sb-cap2">
+            <header class="sb-capitulo-topo">
+                <span class="sb-sobrelinha">Capítulo 02 · Além da fronteira</span>
+                <h2 id="sb-cap2" class="sb-serif">As viagens que deram origem ao site</h2>
+                <p class="manuscrito sb-capitulo-nota">2025 — 2026</p>
+            </header>
+
+            <article class="sb-viagem" id="bariloche" aria-labelledby="t-bariloche">
+                <div class="sb-linha-zz">
+                    <div class="sb-zz-texto">
+                        <span class="sb-numero" aria-hidden="true">04</span>
+                        <span class="sb-sobrelinha">Argentina · 2025</span>
+                        <h3 id="t-bariloche" class="sb-serif">Bariloche e a primeira neve</h3>
+                        <div class="sb-texto-longo">
+                            <p class="sb-lead">A viagem de formatura do ensino médio foi também a minha primeira vez fora do Brasil.</p>
+                            <p>
+                                A experiência começou ainda no voo, vendo a Cordilheira dos Andes coberta de neve, e
+                                continuou com a sensação inédita de uma temperatura negativa.
+                            </p>
+                            <p>
+                                Foram dias de programação cheia — trilha de quadriciclo, festas todas as noites — mas o
+                                momento mais marcante foi o dia no Cerro Catedral: esquiar pela primeira vez e fazer
+                                guerra de bolas de neve com os amigos.
+                            </p>
+
+                        </div>
+                        <dl class="sb-diario">
+                            <div><dt>Estadia</dt><dd>8 dias</dd></div>
+                            <div><dt>Ponto turístico</dt><dd>Cerro Catedral</dd></div>
+                            <div><dt>Coordenadas</dt><dd class="sb-num">41°08′S · 71°18′W</dd></div>
+                        </dl>
+                    </div>
+                    <figure class="sb-zz-midia sb-foto">
+                        <img src="assets/imgs/cerroCatedral.JPEG" alt="Pistas do Cerro Catedral cobertas de neve, em Bariloche" width="960" height="1280" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="sb-album" aria-label="Mais fotos de Bariloche">
+                    <figure class="sb-vaga sb-album-grande"><span class="sb-vaga-nota">esquiando pela primeira vez</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">a trilha de quadriciclo</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">a guerra de neve</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">as festas à noite</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">a turma da formatura</span></figure>
+                    <figure class="sb-vaga sb-album-panorama"><span class="sb-vaga-nota">os Andes vistos do avião</span></figure>
+                </div>
+                <p class="manuscrito sb-album-nota">primeira vez abaixo de zero</p>
+            </article>
+
+            <article class="sb-viagem sb-invertida" id="vancouver" aria-labelledby="t-vancouver">
+                <div class="sb-linha-zz sb-invertida">
+                    <div class="sb-zz-texto">
+                        <span class="sb-numero" aria-hidden="true">05</span>
+                        <span class="sb-sobrelinha">Canadá · 2026</span>
+                        <h3 id="t-vancouver" class="sb-serif">Intercâmbio em Vancouver</h3>
+                        <div class="sb-texto-longo">
+                            <p class="sb-lead">A primeira vez morando sozinho e vivendo uma cidade como morador, não como turista.</p>
+                            <p>
+                                Cheguei em 19 de fevereiro para morar com uma host family e estudar conversação e
+                                gramática.
+                            </p>
+                            <p>
+                                No começo a vergonha de errar no inglês me travava, mas resolver o dia a dia por conta
+                                própria me obrigou a falar. Fiz amigos de vários países — principalmente coreanos — e dois
+                                mineiros que viraram meus melhores amigos por lá.
+                            </p>
+
+                        </div>
+                        <dl class="sb-diario">
+                            <div><dt>Estadia</dt><dd>2 meses</dd></div>
+                            <div><dt>Ponto turístico</dt><dd>Stanley Park</dd></div>
+                            <div><dt>Coordenadas</dt><dd class="sb-num">49°17′N · 123°07′W</dd></div>
+                        </dl>
+                    </div>
+                    <figure class="sb-zz-midia sb-foto">
+                        <img src="assets/imgs/stanleyPark.JPEG" alt="Árvores e o mar no Stanley Park, em Vancouver" width="2048" height="1536" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="sb-album" aria-label="Mais fotos de Vancouver">
+                    <figure class="sb-vaga sb-album-grande"><span class="sb-vaga-nota">a host family</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">a escola de inglês</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">os amigos coreanos</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">os dois mineiros</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">a cidade como morador</span></figure>
+                    <figure class="sb-vaga sb-album-panorama"><span class="sb-vaga-nota">um dia comum em Vancouver</span></figure>
+                </div>
+                <p class="manuscrito sb-album-nota">errar no inglês faz parte</p>
+            </article>
+
+            <article class="sb-viagem" id="boston" aria-labelledby="t-boston">
+                <div class="sb-linha-zz">
+                    <div class="sb-zz-texto">
+                        <span class="sb-numero" aria-hidden="true">06</span>
+                        <span class="sb-sobrelinha">Estados Unidos · 2026</span>
+                        <h3 id="t-boston" class="sb-serif">Reencontro em Boston</h3>
+                        <div class="sb-texto-longo">
+                            <p class="sb-lead">Fazia 12 anos que eu não via meus tios e primos.</p>
+                            <p>
+                                Terminei o intercâmbio em 19 de abril, um dia antes do meu aniversário, e segui para a
+                                casa da minha tia.
+                            </p>
+                            <p>
+                                Além do afeto do reencontro, realizei o sonho de assistir a um jogo da NBA: Boston Celtics
+                                no TD Garden, com os jogadores de perto, os shows do intervalo e a torcida que antes eu só
+                                via pela televisão.
+                            </p>
+
+                        </div>
+                        <dl class="sb-diario">
+                            <div><dt>Estadia</dt><dd>21 dias</dd></div>
+                            <div><dt>Ponto turístico</dt><dd>TD Garden</dd></div>
+                            <div><dt>Coordenadas</dt><dd class="sb-num">42°21′N · 71°03′W</dd></div>
+                        </dl>
+                    </div>
+                    <figure class="sb-zz-midia sb-foto">
+                        <img src="assets/imgs/tdGarden.JPEG" alt="Quadra do TD Garden em dia de jogo do Boston Celtics" width="1383" height="1200" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="sb-album" aria-label="Mais fotos de Boston">
+                    <figure class="sb-vaga sb-album-grande"><span class="sb-vaga-nota">o reencontro com a família</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">os tios e primos</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">o aniversário</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">o TD Garden lotado</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">os shows do intervalo</span></figure>
+                    <figure class="sb-vaga sb-album-panorama"><span class="sb-vaga-nota">a quadra dos Celtics</span></figure>
+                </div>
+                <p class="manuscrito sb-album-nota">longe de casa e em família</p>
+            </article>
+
+            <article class="sb-viagem sb-invertida" id="nova-york" aria-labelledby="t-ny">
+                <div class="sb-linha-zz sb-invertida">
+                    <div class="sb-zz-texto">
+                        <span class="sb-numero" aria-hidden="true">07</span>
+                        <span class="sb-sobrelinha">Estados Unidos · 2026</span>
+                        <h3 id="t-ny" class="sb-serif">Nova York, um sonho de cinema</h3>
+                        <div class="sb-texto-longo">
+                            <p class="sb-lead">A cidade que eu conhecia desde criança pelos filmes do Homem-Aranha.</p>
+                            <p>
+                                Meu primo me levou de carro de Boston até Nova York. Andar pela Times Square e ver aqueles
+                                lugares com os próprios olhos fechou essa sequência de viagens.
+                            </p>
+                            <p>
+                                Foram só quatro dias, mas suficientes para reconhecer em cada esquina um cenário que eu já
+                                tinha visto na tela.
+                            </p>
+
+                        </div>
+                        <dl class="sb-diario">
+                            <div><dt>Estadia</dt><dd>4 dias</dd></div>
+                            <div><dt>Ponto turístico</dt><dd>Times Square</dd></div>
+                            <div><dt>Coordenadas</dt><dd class="sb-num">40°45′N · 73°59′W</dd></div>
+                        </dl>
+                    </div>
+                    <figure class="sb-zz-midia sb-foto">
+                        <img src="assets/imgs/centralPark-banner.png" alt="Gramado e prédios ao redor do Central Park, em Nova York" width="1672" height="941" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="sb-album" aria-label="Mais fotos de Nova York">
+                    <figure class="sb-vaga sb-album-grande"><span class="sb-vaga-nota">a Times Square à noite</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">um cenário do Homem-Aranha</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">o Central Park</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">as ruas de Manhattan</span></figure>
+                    <figure class="sb-vaga"><span class="sb-vaga-nota">o primo que me levou</span></figure>
+                    <figure class="sb-vaga sb-album-panorama"><span class="sb-vaga-nota">a estrada Boston → Nova York</span></figure>
+                </div>
+                <p class="manuscrito sb-album-nota">a última parada (por enquanto)</p>
+            </article>
+        </section>
+
+        <section class="sb-declaracao" data-moment="word-highlight" aria-labelledby="sb-decl">
+            <h2 id="sb-decl" class="sb-sobrelinha">Por que este site existe</h2>
+            <p class="mo-wh__text">
+                Ao trocar de celular, perdi parte das fotos. Foi aí que decidi que essas histórias não podiam ficar
+                soltas na galeria — e nasceu o <strong translate="no">Pan American Highway</strong>.
+            </p>
+            <div class="botoes">
+                <a href="cadastro.html" class="botao">Começar meu diário</a>
+                <a href="agradecimentos.html" class="botao botao-contorno">Ver agradecimentos</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="./js/carrossel.js"></script>
+
+    <script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>

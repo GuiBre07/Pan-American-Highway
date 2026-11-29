@@ -7,24 +7,12 @@ router.get("/kpis/:idUsuario", function (req, res) {
     dashboardController.buscarKpis(req, res);
 });
 
-router.get("/lista-paises/:idUsuario", function (req, res) {
-    dashboardController.buscarListaPaises(req, res);
-});
-
-router.get("/cidades-avaliadas/:idUsuario", function (req, res) {
-    dashboardController.buscarCidadesAvaliadas(req, res);
-});
-
-router.get("/pais-mais-dias/:idUsuario", function (req, res) {
-    dashboardController.buscarPaisMaisDias(req, res);
-});
-
 router.get("/distribuicao-notas/:idUsuario", function (req, res) {
     dashboardController.buscarDistribuicaoNotas(req, res);
 });
 
-router.get("/avaliacoes-mes/:idUsuario", function (req, res) {
-    dashboardController.buscarAvaliacoesPorMes(req, res);
+router.get("/avaliacoes-mes-pais/:idUsuario", function (req, res) {
+    dashboardController.buscarAvaliacoesMesPais(req, res);
 });
 
 router.get("/top-pontos/:idUsuario", function (req, res) {

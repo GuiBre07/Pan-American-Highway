@@ -3,548 +3,453 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Pan-American Highway | Painel por país</title>
-
-    <link rel="stylesheet" href="./css/estilo.css">
+    <meta name="description" content="Painel por país das minhas viagens pela Pan-American Highway.">
+    <meta name="theme-color" content="#2C2E39">
     <link rel="icon" href="./assets/icon/favicon2.ico">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/painel.css">
+    
+    <style>
+        
+        .faixa {
+            display: flex;
+            gap: 3px;
+            height: 14px;
+            margin: 4px 0 14px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .faixa span {
+            height: 100%;
+        }
+
+        .dias-lista {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-evenly;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .dias-lista li {
+            display: grid;
+            grid-template-columns: 10px minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 0;
+            font-size: 14.5px;
+            color: var(--texto-suave);
+        }
+
+        .dias-lista li + li {
+            border-top: 1px solid var(--linha);
+        }
+
+        .dias-lista i {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        .dias-lista b {
+            font-family: var(--mono);
+            font-weight: 600;
+            color: var(--texto);
+        }
+
+        .dias-lista small {
+            min-width: 40px;
+            font-family: var(--mono);
+            font-size: 12px;
+            text-align: right;
+            color: var(--texto-mudo);
+        }
+    </style>
 </head>
 
 <body>
-    <main class="painel">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-        <div class="painel-topo com-filtro">
-            <a href="index.html" aria-label="Voltar para o início">
-                <img src="assets/imgs/logo.png" alt="Pan American Highway">
-            </a>
-            <div>
-                <span class="painel-eyebrow">sua estrada por país…</span>
-                <h1>Minhas viagens: <span id="tituloPais"></span></h1>
+    <div class="app">
+
+
+        
+        <main class="conteudo" id="conteudo">
+
+            <div class="barra-topo">
+                <a class="botao" href="cadastro-destino.html">← Voltar aos destinos</a>
+                <ol class="trilha">
+                    <li><a href="dash-geral.html">Painéis</a></li>
+                    <li><a href="dashboard-pais.html">Por país</a></li>
+                    <li><span aria-current="page" id="trilhaPais"></span></li>
+                </ol>
+                <span class="selo" id="selo">Carregando…</span>
             </div>
 
-            <div class="filtro">
-                <label for="filtroPais">País</label>
-                <select id="filtroPais"></select>
-                <a class="link-geral" href="dash-geral.html">← Painel geral</a>
+            <div class="titulo entra">
+                <div>
+                    <span class="eyebrow">sua estrada por país…</span>
+                    <h1>Minhas viagens: <span id="tituloPais"></span></h1>
+                </div>
+                <div class="titulo-acoes">
+                    <span class="campo campo-select">
+                        <label for="filtroPais">País</label>
+                        <select id="filtroPais"></select>
+                    </span>
+                    <a class="botao botao-fantasma" href="dash-geral.html">
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Painel geral
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <div class="painel-grade">
-
-            <section class="db-card db-kpi a-destinos">
-                <p class="db-rotulo">Cidades visitadas</p>
-                <p class="db-valor"><span id="kpiCidades">0</span> <small id="kpiCidadesUn">cidades</small></p>
-                <p class="db-desc" id="kpiCidadesLista"></p>
-            </section>
-
-            <section class="db-card db-kpi a-paises">
-                <p class="db-rotulo">Pontos turísticos</p>
-                <p class="db-valor"><span id="kpiPontos">0</span> <small>avaliados</small></p>
-                <p class="db-desc" id="kpiPontosDesc"></p>
-            </section>
-
-            <section class="db-card db-kpi a-nota">
-                <p class="db-rotulo">Nota média no país</p>
-                <p class="db-valor"><span id="kpiNota">–</span> <small>★</small></p>
-                <p class="db-desc" id="kpiNotaDesc"></p>
-            </section>
-
-            <section class="db-card a-dias">
-                <p class="db-rotulo">Dias no país</p>
-                <p class="db-valor"><span id="kpiDias">0</span> <small>dias</small></p>
-                <p class="db-desc" id="kpiDiasDesc"></p>
-                <div class="dias-pais">
-                    <span>Cidade com mais dias</span>
-                    <b><span id="diasCidadeNome"></span> <em id="diasCidadeQtd"></em> dias</b>
-                </div>
-            </section>
-
-            <section class="db-card a-dist">
-                <p class="db-rotulo">Distribuição das notas</p>
-                <p class="db-valor"><span id="distTotal">0</span> <small>avaliações</small></p>
-                <p class="db-desc">Quantas avaliações de cada estrela</p>
-                <div class="dist-area">
-                    <canvas id="graficoNotas" role="img" aria-label="Distribuição das notas de 1 a 5 estrelas"></canvas>
-                </div>
-            </section>
-
-            <section class="db-card a-grafico">
-                <div class="db-cabecalho">
-                    <h2 class="db-titulo">Avaliações por mês</h2>
-                    <span>Últimos 12 meses</span>
-                </div>
-                <div class="grafico-area">
-                    <canvas id="graficoMeses" role="img" aria-label="Avaliações por mês nos últimos 12 meses"></canvas>
-                </div>
-            </section>
-
-            <section class="db-card a-top">
-                <div class="db-cabecalho">
-                    <h2 class="db-titulo">Top 3 pontos turísticos</h2>
-                    <span>Pela maior nota</span>
-                </div>
-                <div id="listaTop"></div>
-            </section>
-
-            <section class="db-card a-ranking">
-                <div class="db-cabecalho">
-                    <h2 class="db-titulo">Cidades por nota média</h2>
-                    <span>AVG(nota) agrupado por cidade</span>
-                </div>
-                <div class="ranking-colunas">
-                    <div class="ranking-col mais">
-                        <p class="ranking-sub">▲ Mais bem avaliados</p>
-                        <div id="listaMais"></div>
+            
+            <div class="kpis">
+                <section class="kpi entra" style="--i:1" aria-labelledby="k1">
+                    <div class="kpi-corpo">
+                        <div>
+                            <p class="kpi-rotulo" id="k1">Cidades visitadas</p>
+                            <p class="kpi-valor"><span id="kpiCidades">0</span><small>cidades</small></p>
+                        </div>
                     </div>
-                    <div class="ranking-col menos">
-                        <p class="ranking-sub">▼ Menos bem avaliados</p>
-                        <div id="listaMenos"></div>
-                    </div>
-                </div>
-            </section>
+                </section>
 
-        </div>
-    </main>
+                <section class="kpi entra" style="--i:2" aria-labelledby="k2">
+                    <div class="kpi-corpo">
+                        <div>
+                            <p class="kpi-rotulo" id="k2">Pontos turísticos</p>
+                            <p class="kpi-valor"><span id="kpiPontos">0</span><small>avaliados</small></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="kpi entra" style="--i:3" aria-labelledby="k3">
+                    <div class="kpi-corpo">
+                        <div>
+                            <p class="kpi-rotulo" id="k3">Dias no país</p>
+                            <p class="kpi-valor"><span id="kpiDias">0</span><small>dias</small></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="kpi destaque entra" style="--i:4" aria-labelledby="k4">
+                    <div class="kpi-corpo">
+                        <div>
+                            <p class="kpi-rotulo" id="k4">Nota média no país</p>
+                            <p class="kpi-valor"><span id="kpiNota">–</span><small>de 5</small></p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            
+            <div class="grade">
+
+                <section class="bloco entra" style="--i:5" aria-labelledby="t-mes">
+                    <div class="bloco-cab">
+                        <h2 id="t-mes">Avaliações por mês</h2>
+                    </div>
+                    <div class="bloco-corpo">
+                        <div class="resumo">
+                            <p class="resumo-num" style="margin:0"><span id="resumoMesRotulo"></span><b id="resumoMesValor"></b></p>
+                            <div class="legenda" id="legendaMes"></div>
+                        </div>
+                        <div class="grafico-mes">
+                            <canvas id="graficoMes" role="img" aria-label="Gráfico de quadradinhos por mês: cada quadrado é 1 avaliação"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bloco entra" style="--i:6" aria-labelledby="t-nota">
+                    <div class="bloco-cab">
+                        <h2 id="t-nota">Nota por cidade</h2>
+                        <span>Média de 0 a 5</span>
+                    </div>
+                    <div class="bloco-corpo">
+                        <p class="dica-insight" id="insightCidade"></p>
+                        <div class="colunas-nota" id="colunasCidade"></div>
+                    </div>
+                </section>
+
+                <section class="bloco entra" style="--i:7" aria-labelledby="t-tab">
+                    <div class="bloco-cab">
+                        <h2 id="t-tab">Pontos turísticos avaliados</h2>
+                        <span>Maior nota primeiro</span>
+                    </div>
+                    <div class="bloco-corpo tabela-corpo">
+                        <table class="tabela">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Ponto turístico</th>
+                                    <th scope="col">Cidade</th>
+                                    <th scope="col">Avaliado em</th>
+                                    <th scope="col">Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaPontos"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="bloco entra" style="--i:8" aria-labelledby="t-dias">
+                    <div class="bloco-cab">
+                        <h2 id="t-dias">Dias por cidade</h2>
+                        <span id="diasCidadeTotal"></span>
+                    </div>
+                    <div class="bloco-corpo">
+                        <div class="faixa" id="faixaDias" role="img" aria-label="Proporção de dias em cada cidade"></div>
+                        <ul class="dias-lista" id="listaDias"></ul>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="./js/painel.js"></script>
     <script>
-        Chart.defaults.color = '#D7D8E0';
-        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
-
+        
         var idUsuario = sessionStorage.ID_USUARIO;
+        var NOMES_MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-        let graficoMeses = new Chart(document.getElementById('graficoMeses'), {
-            type: 'line',
-            data: {
-                labels: [],
-                datasets: [{
-                    label: 'Avaliações',
-                    data: [],
-                    borderColor: '#D8125B',
-                    backgroundColor: '#D8125B',
-                    borderWidth: 3,
-                    tension: 0.3
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-            }
-        });
+        var paises = [];
+        var ranking = [];
+        var paisAtual = null;
 
-        let graficoNotas = new Chart(document.getElementById('graficoNotas'), {
-            type: 'bar',
-            data: {
-                labels: ['5★', '4★', '3★', '2★', '1★'],
-                datasets: [{
-                    label: 'Avaliações',
-                    data: [],
-                    backgroundColor: '#D8125B',
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-            }
-        });
-
-        function obterPaises() {
-            fetch(`/dashboardPais/paises/${idUsuario}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirPaises(resposta);
-                    });
-                } else if (response.status == 204) {
-                    exibirPaises([]);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção dos países: ${error.message}`);
-                });
+        
+        function buscar(rota) {
+            return fetch(rota + idUsuario, { cache: 'no-store' }).then(function (resposta) {
+                if (resposta.status == 204) return [];
+                if (!resposta.ok) throw new Error('Erro ' + resposta.status + ' em ' + rota);
+                return resposta.json();
+            });
         }
 
-        function obterKpis(pais) {
-            fetch(`/dashboardPais/kpis/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.ok) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirKpis(resposta, pais);
-                    });
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção dos KPIs: ${error.message}`);
-                });
-        }
+        function carregarDoBanco() {
+            return Promise.all([
+                buscar('/destinos/listar/'),
+                buscar('/avaliacoes/listar/')
+            ]).then(function (r) {
+                var chaves = mesesDoAno().map(function (m) { return m.chave; });
+                var porPais = {};
+                var porDestino = {};
+                var lista = [];
 
-        function obterCidades(pais) {
-            fetch(`/dashboardPais/cidades/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirCidades(resposta);
-                    });
-                } else if (response.status == 204) {
-                    exibirCidades([]);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção das cidades: ${error.message}`);
-                });
-        }
 
-        function obterPosicao(pais) {
-            fetch(`/dashboardPais/posicao/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.ok) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirPosicao(resposta);
-                    });
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção da posição do país: ${error.message}`);
-                });
-        }
-
-        function obterCidadeMaisDias(pais) {
-            fetch(`/dashboardPais/cidade-mais-dias/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirCidadeMaisDias(resposta);
-                    });
-                } else if (response.status == 204) {
-                    exibirCidadeMaisDias(null);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção da cidade com mais dias: ${error.message}`);
-                });
-        }
-
-        function obterDadosGraficoMeses(pais) {
-            fetch(`/dashboardPais/avaliacoes-mes/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        plotarGraficoMeses(resposta);
-                    });
-                } else if (response.status == 204) {
-                    plotarGraficoMeses([]);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção dos dados p/ gráfico de meses: ${error.message}`);
-                });
-        }
-
-        function obterDadosGraficoNotas(pais) {
-            fetch(`/dashboardPais/distribuicao-notas/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        plotarGraficoNotas(resposta);
-                    });
-                } else if (response.status == 204) {
-                    plotarGraficoNotas([]);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção dos dados p/ gráfico de notas: ${error.message}`);
-                });
-        }
-
-        function obterTopPontos(pais) {
-            fetch(`/dashboardPais/top-pontos/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirTopPontos(resposta);
-                    });
-                } else if (response.status == 204) {
-                    exibirTopPontos([]);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção dos pontos turísticos: ${error.message}`);
-                });
-        }
-
-        function obterNotaPorCidade(pais) {
-            fetch(`/dashboardPais/nota-cidade/${idUsuario}/${encodeURIComponent(pais)}`, { cache: 'no-store' }).then(function (response) {
-                if (response.status == 200) {
-                    response.json().then(function (resposta) {
-                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                        exibirRankingCidades(resposta);
-                    });
-                } else if (response.status == 204) {
-                    exibirRankingCidades([]);
-                } else {
-                    console.error('Nenhum dado encontrado ou erro na API');
-                }
-            })
-                .catch(function (error) {
-                    console.error(`Erro na obtenção da nota por cidade: ${error.message}`);
-                });
-        }
-
-        function exibirPaises(resposta) {
-            var select = document.getElementById('filtroPais');
-            var opcoes = '';
-            var paisDaUrl = new URLSearchParams(window.location.search).get('pais');
-            var existeNaUrl = false;
-
-            for (var i = 0; i < resposta.length; i++) {
-                opcoes += `<option value="${seguro(resposta[i].pais)}">${seguro(resposta[i].pais)} (${plural(resposta[i].qtdCidades, 'cidade', 'cidades')})</option>`;
-                if (resposta[i].pais == paisDaUrl) {
-                    existeNaUrl = true;
-                }
-            }
-            select.innerHTML = opcoes;
-
-            if (existeNaUrl) {
-                select.value = paisDaUrl;
-            }
-
-            if (resposta.length > 0) {
-                exibirPais(select.value);
-            }
-        }
-
-        function trocarPais() {
-            var pais = document.getElementById('filtroPais').value;
-            window.history.replaceState(null, '', '?pais=' + encodeURIComponent(pais));
-            exibirPais(pais);
-        }
-
-        function exibirPais(pais) {
-            obterKpis(pais);
-            obterCidades(pais);
-            obterCidadeMaisDias(pais);
-            obterDadosGraficoMeses(pais);
-            obterDadosGraficoNotas(pais);
-            obterTopPontos(pais);
-            obterNotaPorCidade(pais);
-        }
-
-        function exibirCidades(resposta) {
-            var cidades = [];
-            for (var i = 0; i < resposta.length; i++) {
-                cidades.push(resposta[i].cidade);
-            }
-
-            document.getElementById('kpiCidades').innerHTML = cidades.length;
-            document.getElementById('kpiCidadesUn').innerHTML = cidades.length == 1 ? 'cidade' : 'cidades';
-            document.getElementById('kpiCidadesLista').textContent = listaTexto(cidades);
-        }
-
-        function exibirKpis(resposta, pais) {
-            var pontos = Number(resposta.pontos);
-            var diasPais = Number(resposta.diasPais);
-            var diasTotal = Number(resposta.diasTotal);
-
-            document.getElementById('tituloPais').textContent = pais;
-
-            document.getElementById('kpiPontos').innerHTML = pontos;
-            if (pontos > 0) {
-                document.getElementById('kpiPontosDesc').innerHTML = 'Espalhados por ' + plural(resposta.cidadesAvaliadas, 'cidade', 'cidades');
-            } else {
-                document.getElementById('kpiPontosDesc').innerHTML = 'Nenhum ponto avaliado ainda';
-            }
-
-            document.getElementById('kpiDias').innerHTML = diasPais;
-            if (diasTotal > 0) {
-                document.getElementById('kpiDiasDesc').innerHTML = percentual(diasPais / diasTotal * 100) + ' de todos os seus ' + diasTotal + ' dias viajando';
-            } else {
-                document.getElementById('kpiDiasDesc').innerHTML = '';
-            }
-
-            if (resposta.notaMedia == null) {
-                document.getElementById('kpiNota').innerHTML = '–';
-                document.getElementById('kpiNotaDesc').innerHTML = 'Sem avaliações neste país';
-            } else {
-                document.getElementById('kpiNota').innerHTML = decimal(Number(resposta.notaMedia));
-                document.getElementById('kpiNotaDesc').innerHTML = 'Média de ' + plural(resposta.avaliacoes, 'avaliação', 'avaliações');
-                obterPosicao(pais);
-            }
-        }
-
-        function exibirPosicao(resposta) {
-            document.getElementById('kpiNotaDesc').innerHTML += ' · ' + resposta.posicao + 'º de ' + plural(resposta.totalPaises, 'país', 'países');
-        }
-
-        function exibirCidadeMaisDias(resposta) {
-            if (resposta == null) {
-                document.getElementById('diasCidadeNome').innerHTML = '–';
-                document.getElementById('diasCidadeQtd').innerHTML = 0;
-            } else {
-                document.getElementById('diasCidadeNome').textContent = resposta.cidade;
-                document.getElementById('diasCidadeQtd').innerHTML = Number(resposta.dias);
-            }
-        }
-
-        function plotarGraficoMeses(resposta) {
-            var nomesMeses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-            var labels = [];
-            var valores = [];
-            var hoje = new Date();
-
-            for (var i = 11; i >= 0; i--) {
-                var data = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1);
-                var mes = data.getFullYear() + '-' + String(data.getMonth() + 1).padStart(2, '0');
-                var quantidade = 0;
-
-                for (var j = 0; j < resposta.length; j++) {
-                    if (resposta[j].mes == mes) {
-                        quantidade = resposta[j].quantidade;
+                r[0].forEach(function (d) {
+                    if (!porPais[d.pais]) {
+                        porPais[d.pais] = { pais: d.pais, cidades: [], avaliacoes: [] };
+                        lista.push(porPais[d.pais]);
                     }
-                }
+                    porPais[d.pais].cidades.push({ nome: d.cidade, dias: Number(d.tempoEstadia) || 0 });
+                    porDestino[d.idDestino] = d;
+                });
 
-                labels.push(nomesMeses[data.getMonth()]);
-                valores.push(quantidade);
-            }
 
-            graficoMeses.data.labels = labels;
-            graficoMeses.data.datasets[0].data = valores;
-            graficoMeses.update();
+                r[1].forEach(function (a) {
+                    var d = porDestino[a.fkDestino];
+                    if (!d) return;
+                    var partes = String(a.data).split('/');
+                    porPais[d.pais].avaliacoes.push({
+                        ponto: a.pontoTuristico || 'Avaliação em ' + d.cidade,
+                        cidade: d.cidade,
+                        nota: Math.min(5, Math.max(1, Math.round(Number(a.nota)))),
+                        mes: chaves.indexOf(partes[2] + '-' + partes[1]),
+                        quando: NOMES_MES[Number(partes[1]) - 1] + ' ' + partes[2]
+                    });
+                });
+
+                return lista;
+            });
         }
 
-        function plotarGraficoNotas(resposta) {
-            var quantidades = [0, 0, 0, 0, 0];
-            var total = 0;
+        function prepararDados(lista) {
+            paises = lista;
 
-            for (var i = 0; i < resposta.length; i++) {
-                var nota = Number(resposta[i].estrelas);
-                quantidades[5 - nota] += resposta[i].quantidade;
-                total += resposta[i].quantidade;
-            }
+            ranking = paises.map(function (p) {
+                return { pais: p.pais, media: mediaNotas(p.avaliacoes) };
+            }).filter(function (r) { return r.media != null; })
+              .sort(function (a, b) { return b.media - a.media; });
 
-            document.getElementById('distTotal').innerHTML = total;
 
-            graficoNotas.data.datasets[0].data = quantidades;
-            graficoNotas.update();
+            var maior = 0;
+            paises.forEach(function (p) {
+                var porMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+                p.avaliacoes.forEach(function (a) { if (a.mes >= 0) porMes[a.mes]++; });
+                maior = Math.max(maior, Math.max.apply(null, porMes));
+            });
+            PIXEL_LINHAS = Math.max(8, Math.ceil(maior / PIXEL_COLUNAS));
         }
 
-        function exibirTopPontos(resposta) {
-            if (resposta.length == 0) {
-                document.getElementById('listaTop').innerHTML = '<p class="vazio">Nenhum ponto turístico avaliado neste país.</p>';
+        
+        function exibirPaises() {
+            var select = document.getElementById('filtroPais');
+            var paisDaUrl = new URLSearchParams(window.location.search).get('pais');
+
+
+            var ordem = ranking.map(function (r) { return r.pais; });
+            paises.forEach(function (p) { if (ordem.indexOf(p.pais) < 0) ordem.push(p.pais); });
+
+            select.innerHTML = ordem.map(function (nome) {
+                return '<option value="' + seguro(nome) + '">' + seguro(nome) + '</option>';
+            }).join('');
+
+            if (ordem.indexOf(paisDaUrl) >= 0) select.value = paisDaUrl;
+
+            select.addEventListener('change', function () {
+                window.history.replaceState(null, '', '?pais=' + encodeURIComponent(select.value));
+                exibirPais(select.value);
+            });
+
+            exibirPais(select.value);
+        }
+
+        function exibirPais(nome) {
+            paisAtual = paises.find(function (p) { return p.pais == nome; });
+            document.getElementById('tituloPais').textContent = nome;
+            document.getElementById('trilhaPais').textContent = nome;
+            document.title = 'Pan-American Highway | ' + nome;
+
+            exibirKpis(paisAtual);
+            exibirGraficoMes();
+            exibirNotaPorCidade(paisAtual);
+            exibirTabela(paisAtual);
+            exibirDiasPorCidade(paisAtual);
+            animarBarras();
+        }
+
+        
+        function exibirKpis(p) {
+            document.getElementById('kpiCidades').textContent = p.cidades.length;
+            document.getElementById('kpiPontos').textContent = p.avaliacoes.length;
+            document.getElementById('kpiDias').textContent = somar(p.cidades.map(function (c) { return c.dias; }));
+
+            var media = mediaNotas(p.avaliacoes);
+            document.getElementById('kpiNota').textContent = media == null ? '–' : decimal(media);
+        }
+
+        
+        function exibirGraficoMes() {
+            var recentes = paisAtual.avaliacoes.filter(function (a) { return a.mes >= 0; });
+            var series = [5, 4, 3, 2, 1].map(function (estrela) {
+                var valores = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+                recentes.forEach(function (a) { if (a.nota == estrela) valores[a.mes]++; });
+                return { nome: estrela + '★', cor: CORES_NOTAS[estrela], valores: valores };
+            });
+
+            document.getElementById('resumoMesRotulo').textContent = 'Avaliações em ' + new Date().getFullYear();
+            document.getElementById('resumoMesValor').textContent = recentes.length;
+
+            legenda('legendaMes', series);
+            desenharGraficoMes('graficoMes', series, 'avaliações');
+        }
+
+        
+        function exibirNotaPorCidade(p) {
+
+            var porCidade = p.cidades.map(function (c) {
+                var avs = p.avaliacoes.filter(function (a) { return a.cidade == c.nome; });
+                return { nome: c.nome, curto: c.nome, media: mediaNotas(avs) };
+            }).filter(function (c) { return c.media != null; })
+              .sort(function (a, b) { return b.media - a.media; });
+
+            if (porCidade.length == 0) {
+                document.getElementById('insightCidade').innerHTML = '<span>Nenhuma cidade avaliada neste país ainda.</span>';
+                document.getElementById('colunasCidade').innerHTML = '';
+                return;
+            }
+
+            var lider = porCidade[0];
+            var texto = porCidade.length == 1
+                ? '<b>' + seguro(lider.nome) + '</b> é a única cidade avaliada, com média ' + decimal(lider.media) + '.'
+                : '<b>' + seguro(lider.nome) + '</b> é a cidade mais bem avaliada, com ' + decimal(lider.media) + '.';
+
+            document.getElementById('insightCidade').innerHTML =
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>'
+                + '<span>' + texto + '</span>';
+
+            barrasNota('colunasCidade', porCidade);
+        }
+
+        
+        function exibirTabela(p) {
+            if (p.avaliacoes.length == 0) {
+                document.getElementById('tabelaPontos').innerHTML =
+                    '<tr><td colspan="5" class="sub">Nenhum ponto turístico avaliado neste país ainda.</td></tr>';
                 return;
             }
 
             var html = '';
-            for (var i = 0; i < resposta.length; i++) {
-                var ponto = resposta[i];
-                html += `
-                    <div class="item">
-                        <span class="posicao">#${i + 1}</span>
-                        <div><h3>${seguro(ponto.pontoTuristico)}</h3><p>${seguro(ponto.cidade)}</p></div>
-                        ${estrelas(Number(ponto.nota))}
-                    </div>`;
-            }
-            document.getElementById('listaTop').innerHTML = html;
+            topPontos(p.avaliacoes, p.avaliacoes.length).forEach(function (a, i) {
+                html += '<tr>'
+                    + '<td class="num" style="text-align:left">' + (i + 1) + '</td>'
+                    + '<td class="nome encolhe" title="' + seguro(a.ponto) + '">' + seguro(a.ponto) + '</td>'
+                    + '<td>' + seguro(a.cidade) + '</td>'
+                    + '<td><span class="sub">' + a.quando + '</span></td>'
+                    + '<td>' + estrelas(a.nota) + '</td>'
+                    + '</tr>';
+            });
+            document.getElementById('tabelaPontos').innerHTML = html;
         }
 
-        function linhaCidade(cidade, posicao) {
-            return `
-                <div class="item">
-                    <span class="posicao">#${posicao}</span>
-                    <div><h3>${seguro(cidade.cidade)}</h3><p>${plural(cidade.avaliacoes, 'avaliação', 'avaliações')} · ${plural(Number(cidade.dias), 'dia', 'dias')}</p></div>
-                    <span class="nota-num">${decimal(Number(cidade.media))}</span>
-                    ${estrelas(Number(cidade.media))}
-                </div>`;
+        
+        function exibirDiasPorCidade(p) {
+            var cidades = p.cidades.slice().sort(function (a, b) { return b.dias - a.dias; });
+            var total = somar(cidades.map(function (c) { return c.dias; }));
+            var faixa = '';
+            var lista = '';
+
+            cidades.forEach(function (c, i) {
+                var cor = CORES_CATEGORIAS[i % CORES_CATEGORIAS.length];
+                var porcentagem = total > 0 ? Math.round(c.dias / total * 100) : 0;
+                faixa += '<span style="flex:' + c.dias + ';background:' + cor + '" title="' + seguro(c.nome) + ': ' + c.dias + ' dias"></span>';
+                lista += '<li><i style="background:' + cor + '"></i>' + seguro(c.nome)
+                    + '<b>' + c.dias + '</b><small>' + porcentagem + '%</small></li>';
+            });
+
+            document.getElementById('diasCidadeTotal').textContent = total + ' dias no total';
+            document.getElementById('faixaDias').innerHTML = faixa;
+            document.getElementById('listaDias').innerHTML = lista;
         }
 
-        function exibirRankingCidades(resposta) {
-            var corte = Math.min(3, Math.ceil(resposta.length / 2));
-            var htmlMais = '';
-            var htmlMenos = '';
-
-            for (var i = 0; i < corte; i++) {
-                htmlMais += linhaCidade(resposta[i], i + 1);
-            }
-
-            var posicao = 1;
-            for (var i = resposta.length - 1; i >= corte && posicao <= 3; i--) {
-                htmlMenos += linhaCidade(resposta[i], posicao);
-                posicao++;
-            }
-
-            if (htmlMais == '') {
-                htmlMais = '<p class="vazio">Sem avaliações neste país.</p>';
-            }
-            if (htmlMenos == '') {
-                htmlMenos = '<p class="vazio">Avalie mais cidades deste país para comparar.</p>';
-            }
-
-            document.getElementById('listaMais').innerHTML = htmlMais;
-            document.getElementById('listaMenos').innerHTML = htmlMenos;
-        }
-
-        function seguro(valor) {
-            var div = document.createElement('div');
-            div.textContent = valor;
-            return div.innerHTML;
-        }
-
-        function decimal(numero) {
-            return numero.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-        }
-
-        function percentual(numero) {
-            return numero.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
-        }
-
-        function plural(quantidade, singular, varios) {
-            return quantidade + ' ' + (quantidade == 1 ? singular : varios);
-        }
-
-        function listaTexto(itens) {
-            if (itens.length < 2) {
-                return itens.join('');
-            }
-            return itens.slice(0, -1).join(', ') + ' e ' + itens[itens.length - 1];
-        }
-
-        function estrelas(nota) {
-            var arredondada = Math.round(nota);
-            var html = '';
-            for (var i = 1; i <= 5; i++) {
-                html += `<span class="${i <= arredondada ? 'on' : ''}">★</span>`;
-            }
-            return `<span class="estrelas" role="img" aria-label="${arredondada} de 5 estrelas">${html}</span>`;
-        }
-
-        document.getElementById('filtroPais').addEventListener('change', trocarPais);
+        
+        var selo = document.getElementById('selo');
 
         if (idUsuario == undefined) {
-            // window.location = './login.html';
-        } else {
-            obterPaises();
-        }
+
+            selo.textContent = 'Sem login';
+            document.getElementById('tituloPais').textContent = 'entre para ver seus países';
+            document.getElementById('tabelaPontos').innerHTML =
+                '<tr><td colspan="6" class="sub"><a href="./login.html">Entre na sua conta</a> para ver o painel por país.</td></tr>';
+        } else carregarDoBanco()
+            .then(function (lista) {
+                selo.textContent = 'Dados do banco';
+
+                if (lista.length == 0) {
+                    document.getElementById('tituloPais').textContent = 'nenhum país ainda';
+                    document.getElementById('tabelaPontos').innerHTML =
+                        '<tr><td colspan="6" class="sub">Cadastre um destino para ver o painel por país.</td></tr>';
+                    return;
+                }
+
+                prepararDados(lista);
+                exibirPaises();
+            })
+            .catch(function (erro) {
+                console.error('Erro ao carregar a dashboard:', erro);
+                selo.textContent = 'Erro ao carregar';
+                document.getElementById('tabelaPontos').innerHTML =
+                    '<tr><td colspan="6" class="sub">Não foi possível buscar os dados. Veja se a API está rodando.</td></tr>';
+            });
     </script>
 </body>
 
