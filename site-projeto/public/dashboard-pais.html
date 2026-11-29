@@ -3,29 +3,51 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pan-American Highway | Painel por país</title>
+    <script>
+        if (sessionStorage.ID_USUARIO == undefined || sessionStorage.EMAIL_USUARIO == undefined) {
+            window.location.replace('./login.html');
+        }
+    </script>
     <meta name="description" content="Painel por país das minhas viagens pela Pan-American Highway.">
     <meta name="theme-color" content="#2C2E39">
     <link rel="icon" href="./assets/icon/favicon2.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/painel.css">
     
     <style>
         
         .faixa {
+            position: relative;
             display: flex;
             gap: 3px;
-            height: 14px;
+            height: 18px;
             margin: 4px 0 14px;
-            border-radius: 5px;
+            border-radius: 999px;
             overflow: hidden;
+        }
+
+        .faixa::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            top: 50%;
+            height: 2px;
+            margin-top: -1px;
+            background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.75) 0 10px, transparent 10px 20px);
+            pointer-events: none;
         }
 
         .faixa span {
             height: 100%;
+            transition: filter .15s ease;
+        }
+
+        .faixa span:hover {
+            filter: brightness(1.15);
         }
 
         .dias-lista {
@@ -49,18 +71,20 @@
         }
 
         .dias-lista li + li {
-            border-top: 1px solid var(--linha);
+            border-top: 1px dashed var(--linha);
         }
 
         .dias-lista i {
             width: 10px;
             height: 10px;
-            border-radius: 3px;
+            border-radius: 50%;
         }
 
         .dias-lista b {
-            font-family: var(--mono);
-            font-weight: 600;
+            font-family: var(--placa);
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1;
             color: var(--texto);
         }
 
@@ -84,7 +108,8 @@
         <main class="conteudo" id="conteudo">
 
             <div class="barra-topo">
-                <a class="botao" href="cadastro-destino.html">← Voltar aos destinos</a>
+                <a class="marca-mini" href="index.html" aria-label="Pan-American Highway, página inicial"><img src="./assets/imgs/logo.png" alt=""></a>
+                <a class="botao botao-fantasma" href="cadastro-destino.html">← Voltar aos destinos</a>
                 <ol class="trilha">
                     <li><a href="dash-geral.html">Painéis</a></li>
                     <li><a href="dashboard-pais.html">Por país</a></li>
@@ -98,6 +123,7 @@
                     <span class="eyebrow">sua estrada por país…</span>
                     <h1>Minhas viagens: <span id="tituloPais"></span></h1>
                 </div>
+                <ul class="carimbos" id="carimbos" aria-label="Trocar de país pelo passaporte"></ul>
                 <div class="titulo-acoes">
                     <span class="campo campo-select">
                         <label for="filtroPais">País</label>
@@ -152,7 +178,7 @@
             
             <div class="grade">
 
-                <section class="bloco entra" style="--i:5" aria-labelledby="t-mes">
+                <section class="bloco pagina entra" style="--i:5" aria-labelledby="t-mes">
                     <div class="bloco-cab">
                         <h2 id="t-mes">Avaliações por mês</h2>
                     </div>
@@ -247,7 +273,7 @@
 
                 r[0].forEach(function (d) {
                     if (!porPais[d.pais]) {
-                        porPais[d.pais] = { pais: d.pais, cidades: [], avaliacoes: [] };
+                        porPais[d.pais] = { pais: d.pais, sigla: d.sigla, cidades: [], avaliacoes: [] };
                         lista.push(porPais[d.pais]);
                     }
                     porPais[d.pais].cidades.push({ nome: d.cidade, dias: Number(d.tempoEstadia) || 0 });
@@ -310,6 +336,20 @@
                 exibirPais(select.value);
             });
 
+            var carimbos = document.getElementById('carimbos');
+            carimbos.innerHTML = ordem.map(function (nome) {
+                var p = paises.find(function (x) { return x.pais == nome; });
+                return '<li><button type="button" class="carimbo" data-pais="' + seguro(nome) + '" title="' + seguro(nome) + '"'
+                    + ' aria-label="Ver ' + seguro(nome) + '" aria-pressed="false">' + seguro(p.sigla) + '</button></li>';
+            }).join('');
+
+            carimbos.querySelectorAll('.carimbo').forEach(function (botao) {
+                botao.addEventListener('click', function () {
+                    select.value = botao.dataset.pais;
+                    select.dispatchEvent(new Event('change'));
+                });
+            });
+
             exibirPais(select.value);
         }
 
@@ -318,6 +358,10 @@
             document.getElementById('tituloPais').textContent = nome;
             document.getElementById('trilhaPais').textContent = nome;
             document.title = 'Pan-American Highway | ' + nome;
+
+            document.querySelectorAll('#carimbos .carimbo').forEach(function (botao) {
+                botao.setAttribute('aria-pressed', botao.dataset.pais == nome ? 'true' : 'false');
+            });
 
             exibirKpis(paisAtual);
             exibirGraficoMes();
@@ -424,13 +468,7 @@
         
         var selo = document.getElementById('selo');
 
-        if (idUsuario == undefined) {
-
-            selo.textContent = 'Sem login';
-            document.getElementById('tituloPais').textContent = 'entre para ver seus países';
-            document.getElementById('tabelaPontos').innerHTML =
-                '<tr><td colspan="6" class="sub"><a href="./login.html">Entre na sua conta</a> para ver o painel por país.</td></tr>';
-        } else carregarDoBanco()
+        carregarDoBanco()
             .then(function (lista) {
                 selo.textContent = 'Dados do banco';
 

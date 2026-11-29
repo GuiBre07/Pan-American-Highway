@@ -35,6 +35,7 @@ fkCadastro int not null unique,
 create table destino (
 idDestino int primary key auto_increment,
 pais varchar(45) not null,
+sigla char(3) not null,
 cidade varchar(45) not null,
 tempoEstadia int,
 fkCadastro int not null ,

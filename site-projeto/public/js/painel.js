@@ -29,19 +29,6 @@ function mesesDoAno() {
     return meses;
 }
 
-var SIGLAS_PAISES = {
-    'argentina': 'AR', 'bolivia': 'BO', 'brasil': 'BR', 'canada': 'CA', 'chile': 'CL',
-    'colombia': 'CO', 'costa rica': 'CR', 'cuba': 'CU', 'equador': 'EC', 'el salvador': 'SV',
-    'estados unidos': 'US', 'eua': 'US', 'guatemala': 'GT', 'honduras': 'HN', 'jamaica': 'JM',
-    'mexico': 'MX', 'nicaragua': 'NI', 'panama': 'PA', 'paraguai': 'PY', 'peru': 'PE',
-    'republica dominicana': 'DO', 'uruguai': 'UY', 'venezuela': 'VE'
-};
-
-function siglaPais(pais) {
-    var chave = String(pais).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-    return SIGLAS_PAISES[chave] || chave.replace(/[^a-z]/g, '').slice(0, 2).toUpperCase();
-}
-
 function topPontos(avaliacoes, quantidade) {
     return avaliacoes.slice().sort(function (a, b) {
         return b.nota - a.nota || b.mes - a.mes;
@@ -133,7 +120,7 @@ function desenharGraficoMes(canvasId, series, unidade) {
     }
 
     var meses = mesesDoAno();
-    var corMudo = '#9C9DAB';
+    var corMudo = '#6E6F7C';
     var fonteMono = { family: "'IBM Plex Mono', monospace", size: 11 };
 
     graficoMes = new Chart(document.getElementById(canvasId), {
@@ -159,8 +146,8 @@ function desenharGraficoMes(canvasId, series, unidade) {
                     pointHoverRadius: raioDoQuadrado,
                     pointBorderWidth: 0,
                     pointHoverBorderWidth: 0,
-                    pointBackgroundColor: 'rgba(255, 255, 255, 0.045)',
-                    pointHoverBackgroundColor: 'rgba(255, 255, 255, 0.10)'
+                    pointBackgroundColor: 'rgba(44, 46, 57, 0.07)',
+                    pointHoverBackgroundColor: 'rgba(44, 46, 57, 0.16)'
                 }
             ]
         },
@@ -208,7 +195,7 @@ function desenharGraficoMes(canvasId, series, unidade) {
                     },
                     ticks: {
                         font: fonteMono,
-                        color: function (c) { return c.tick.value === new Date().getMonth() ? '#FFFFFF' : corMudo; },
+                        color: function (c) { return c.tick.value === new Date().getMonth() ? '#D8125B' : corMudo; },
                         callback: function (valor) { return meses[valor].rotulo.toUpperCase(); }
                     }
                 },

@@ -3,14 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pan-American Highway | Painel geral</title>
+    <script>
+        if (sessionStorage.ID_USUARIO == undefined || sessionStorage.EMAIL_USUARIO == undefined) {
+            window.location.replace('./login.html');
+        }
+    </script>
     <meta name="description" content="Painel geral das minhas viagens pela Pan-American Highway.">
     <meta name="theme-color" content="#2C2E39">
     <link rel="icon" href="./assets/icon/favicon2.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/painel.css">
     
 </head>
@@ -25,7 +29,8 @@
         <main class="conteudo" id="conteudo">
 
             <div class="barra-topo">
-                <a class="botao" href="cadastro-destino.html">← Voltar aos destinos</a>
+                <a class="marca-mini" href="index.html" aria-label="Pan-American Highway, página inicial"><img src="./assets/imgs/logo.png" alt=""></a>
+                <a class="botao botao-fantasma" href="cadastro-destino.html">← Voltar aos destinos</a>
                 <ol class="trilha">
                     <li><a href="dash-geral.html">Painéis</a></li>
                     <li><span aria-current="page">Visão geral</span></li>
@@ -38,6 +43,7 @@
                     <span class="eyebrow">sua estrada em números…</span>
                     <h1>Visão geral das minhas viagens</h1>
                 </div>
+                <ul class="carimbos" id="carimbos" aria-label="Países carimbados no passaporte"></ul>
                 <div class="titulo-acoes">
                     <span class="campo">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
@@ -89,7 +95,7 @@
             
             <div class="grade grade-geral">
 
-                <section class="bloco area-grafico entra" style="--i:5" aria-labelledby="t-mes">
+                <section class="bloco pagina area-grafico entra" style="--i:5" aria-labelledby="t-mes">
                     <div class="bloco-cab">
                         <h2 id="t-mes">Avaliações por mês</h2>
                     </div>
@@ -193,7 +199,7 @@
                         avaliacoes: Number(kpis.avaliacoes)
                     },
                     destinos: r[1].map(function (d) {
-                        return { pais: d.pais, cidade: d.cidade, dias: Number(d.tempoEstadia) || 0 };
+                        return { pais: d.pais, sigla: d.sigla, cidade: d.cidade, dias: Number(d.tempoEstadia) || 0 };
                     }),
                     distribuicao: distribuicao,
                     avaliacoesMes: avaliacoesMes,
@@ -216,7 +222,7 @@
         function paisesDosDestinos() {
             var mapa = {};
             dados.destinos.forEach(function (d) {
-                if (!mapa[d.pais]) mapa[d.pais] = { pais: d.pais, cidades: [], dias: 0 };
+                if (!mapa[d.pais]) mapa[d.pais] = { pais: d.pais, sigla: d.sigla, cidades: [], dias: 0 };
                 mapa[d.pais].cidades.push(d.cidade);
                 mapa[d.pais].dias += d.dias;
             });
@@ -263,12 +269,12 @@
         function linhasDaTabela() {
             var paises = paisesDosDestinos();
             var linhas = dados.notaPais.map(function (n, i) {
-                var p = paises.find(function (x) { return x.pais == n.pais; }) || { cidades: [], dias: 0 };
-                return { pais: n.pais, cidades: p.cidades, dias: p.dias, avaliacoes: n.avaliacoes, media: n.media, posicao: i };
+                var p = paises.find(function (x) { return x.pais == n.pais; }) || { sigla: "", cidades: [], dias: 0 };
+                return { pais: n.pais, sigla: p.sigla, cidades: p.cidades, dias: p.dias, avaliacoes: n.avaliacoes, media: n.media, posicao: i };
             });
             paises.forEach(function (p) {
                 var jaTem = linhas.some(function (l) { return l.pais == p.pais; });
-                if (!jaTem) linhas.push({ pais: p.pais, cidades: p.cidades, dias: p.dias, avaliacoes: 0, media: null, posicao: null });
+                if (!jaTem) linhas.push({ pais: p.pais, sigla: p.sigla, cidades: p.cidades, dias: p.dias, avaliacoes: 0, media: null, posicao: null });
             });
             return linhas;
         }
@@ -296,7 +302,7 @@
 
                 html += '<tr class="clicavel" data-link="' + link + '">'
                     + '<td class="num" style="text-align:left">' + (i + 1) + '</td>'
-                    + '<td class="nome encolhe" title="' + seguro(l.cidades.join(', ')) + '"><span class="sigla">' + siglaPais(l.pais) + '</span><a href="' + link + '">' + seguro(l.pais) + '</a></td>'
+                    + '<td class="nome encolhe" title="' + seguro(l.cidades.join(', ')) + '"><span class="sigla">' + seguro(l.sigla) + '</span><a href="' + link + '">' + seguro(l.pais) + '</a></td>'
                     + '<td class="num">' + l.dias + '</td>'
                     + '<td class="num">' + l.avaliacoes + '</td>'
                     + '<td class="num">' + nota + '</td>'
@@ -331,35 +337,29 @@
             lista.innerHTML = html;
         }
 
-        
+        function exibirCarimbos() {
+            var html = '';
+            paisesDosDestinos().forEach(function (p) {
+                html += '<li><a class="carimbo" href="' + linkDoPais(p.pais) + '" title="' + seguro(p.pais) + '"'
+                    + ' aria-label="Abrir painel de ' + seguro(p.pais) + '">' + seguro(p.sigla) + '</a></li>';
+            });
+            document.getElementById('carimbos').innerHTML = html;
+        }
+
         var selo = document.getElementById('selo');
 
 
-        var DADOS_VAZIOS = {
-            kpis: { destinos: 0, paises: 0, dias: 0, notaMedia: null, avaliacoes: 0 },
-            destinos: [],
-            distribuicao: [0, 0, 0, 0, 0],
-            avaliacoesMes: [],
-            top: [],
-            notaPais: []
-        };
-        var logado = idUsuario != undefined;
-
-        (logado ? carregarDoBanco() : Promise.resolve(DADOS_VAZIOS))
+        carregarDoBanco()
             .then(function (resultado) {
                 dados = resultado;
-                selo.textContent = logado ? 'Dados do banco' : 'Sem login';
+                selo.textContent = 'Dados do banco';
 
                 exibirKpis();
+                exibirCarimbos();
                 ajustarLinhasDoGrafico();
                 exibirGraficoMes();
                 exibirTabela();
                 exibirTop();
-
-                if (!logado) {
-                    document.getElementById('tabelaPaises').innerHTML =
-                        '<tr><td colspan="6" class="sub"><a href="./login.html">Entre na sua conta</a> para ver os países que você visitou.</td></tr>';
-                }
             })
             .catch(function (erro) {
                 console.error('Erro ao carregar a dashboard:', erro);

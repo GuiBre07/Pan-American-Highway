@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Pan-American Highway | Meus destinos</title>
 
@@ -58,8 +57,8 @@
             <div class="dst-fato"><b id="qtd_avaliacoes">0</b><span>Avaliações</span></div>
             <div class="dst-fato"><b id="qtd_dias">0</b><span>Dias na estrada</span></div>
           </div>
-          <a href="dash-geral.html" class="dst-link">
-            Ver relatório
+          <a href="dash-geral.html" class="botao botao-contorno">
+            Mostrar relatório
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -71,7 +70,7 @@
         <div class="dst-canhoto">
           <span class="etiqueta">Novo carimbo</span>
           <h2 id="titulo_form">Novo destino</h2>
-          <span class="dst-canhoto-num">3 campos · 1 minuto</span>
+          <span class="dst-canhoto-num">4 campos · 1 minuto</span>
           <span class="dst-codigo" aria-hidden="true"></span>
         </div>
 
@@ -83,6 +82,15 @@
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             </div>
             <div id="erroPais" class="dst-erro"></div>
+          </div>
+
+          <div class="dst-campo dst-campo-sigla">
+            <label for="ipt_sigla">Sigla</label>
+            <div class="dst-entrada">
+              <input id="ipt_sigla" type="text" placeholder="PER" autocomplete="off"
+                     autocapitalize="characters" spellcheck="false" aria-describedby="erroSigla" />
+            </div>
+            <div id="erroSigla" class="dst-erro" aria-live="polite"></div>
           </div>
 
           <div class="dst-campo">
@@ -550,7 +558,6 @@
           });
         } else if (resposta.status == 401) {
           sessionStorage.clear();
-          alert("Sua sessão expirou. Faça login novamente.");
           window.location.replace("/login.html");
         } else {
           resposta.text().then(function (texto) {
@@ -566,7 +573,57 @@
     return false;
   }
 
+
+  function chavePais(nome) {
+    return String(nome).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  }
+
+  function siglaJaCadastrada(pais) {
+    var chave = chavePais(pais);
+    for (var i = 0; i < listaDestinos.length; i++) {
+      if (chavePais(listaDestinos[i].pais) == chave && listaDestinos[i].sigla) {
+        return listaDestinos[i].sigla;
+      }
+    }
+    return null;
+  }
+
+  function atualizarSigla() {
+    var sigla = siglaJaCadastrada(ipt_pais.value);
+
+    if (sigla != null) {
+      ipt_sigla.value = sigla;
+      ipt_sigla.readOnly = true;
+      ipt_sigla.dataset.auto = "true";
+      erroSigla.className = "dst-erro dst-dica";
+      erroSigla.innerHTML = "Já registrada";
+      ipt_sigla.removeAttribute("aria-invalid");
+    } else if (ipt_sigla.dataset.auto == "true") {
+      ipt_sigla.value = "";
+      ipt_sigla.readOnly = false;
+      delete ipt_sigla.dataset.auto;
+      erroSigla.className = "dst-erro";
+      erroSigla.innerHTML = "";
+    }
+  }
+
+  function formatarSigla() {
+    ipt_sigla.value = ipt_sigla.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3);
+  }
+
+  ipt_pais.addEventListener("input", atualizarSigla);
+  ipt_sigla.addEventListener("input", formatarSigla);
+
+  function limparSigla() {
+    ipt_sigla.value = "";
+    ipt_sigla.readOnly = false;
+    delete ipt_sigla.dataset.auto;
+    erroSigla.className = "dst-erro";
+    erroSigla.innerHTML = "";
+  }
+
   function marcarErro(campo, divErro, mensagem) {
+    divErro.className = "dst-erro";
     divErro.innerHTML = mensagem;
     if (mensagem == "") {
       campo.removeAttribute("aria-invalid");
@@ -581,6 +638,7 @@
     }
 
     var paisVar = ipt_pais.value.trim();
+    var siglaVar = ipt_sigla.value.trim().toUpperCase();
     var cidadeVar = ipt_cidade.value.trim();
     var estadiaVar = ipt_estadia.value.trim();
     var idUsuarioVar = sessionStorage.ID_USUARIO;
@@ -591,6 +649,13 @@
       flagError = true;
     } else {
       marcarErro(ipt_pais, erroPais, "");
+    }
+
+    if (!/^[A-Z]{3}$/.test(siglaVar)) {
+      marcarErro(ipt_sigla, erroSigla, "Use 3 letras");
+      flagError = true;
+    } else if (ipt_sigla.dataset.auto != "true") {
+      marcarErro(ipt_sigla, erroSigla, "");
     }
 
     if (cidadeVar == "") {
@@ -623,6 +688,7 @@
       },
       body: JSON.stringify({
         paisServer: paisVar,
+        siglaServer: siglaVar,
         cidadeServer: cidadeVar,
         tempoEstadiaServer: Number(estadiaVar),
         idUsuarioServer: idUsuarioVar,
@@ -634,12 +700,12 @@
         if (resposta.ok) {
           mostrarMensagem("Destino cadastrado com sucesso!");
           ipt_pais.value = "";
+          limparSigla();
           ipt_cidade.value = "";
           ipt_estadia.value = "";
           listarDestinos();
         } else if (resposta.status == 401) {
           sessionStorage.clear();
-          alert("Sua sessão expirou. Faça login novamente.");
           window.location.replace("/login.html");
         } else {
           resposta.text().then(function (texto) {

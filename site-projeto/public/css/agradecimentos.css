@@ -116,9 +116,7 @@ body.agr {
   text-decoration: none;
 }
 .agr-abrir span { display: inline-block; transition: transform 0.25s var(--suave); }
-@media (hover: hover) and (pointer: fine) {
-  .agr-abrir:hover span { transform: translateY(4px); }
-}
+.agr-abrir:hover span { transform: translateY(4px); }
 
 .agr-selo {
   position: absolute;
@@ -308,10 +306,8 @@ body.agr {
   object-fit: cover;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .agr-postal:hover { transform: rotate(0deg) translateY(-6px); }
-  .agr-postal:nth-child(2):hover { transform: rotate(0deg) translateY(34px); }
-}
+.agr-postal:hover { transform: rotate(0deg) translateY(-6px); }
+.agr-postal:nth-child(2):hover { transform: rotate(0deg) translateY(34px); }
 
 .agr-mural {
   display: grid;
@@ -601,44 +597,4 @@ body.agr {
   .agr-abrir span, .agr-postal { transition: none; }
   .agr-postal:hover { transform: rotate(-2deg); }
   .agr-postal:nth-child(2):hover { transform: rotate(1.8deg) translateY(40px); }
-}
-
-@media (max-width: 900px) {
-  .agr-abertura {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding-top: 130px;
-  }
-  .agr-polaroid-capa { width: min(78%, 320px); justify-self: end; margin-top: calc(var(--s-7) * -1); }
-
-  .agr-postais { grid-template-columns: 1fr; max-width: 560px; }
-  .agr-postal:nth-child(2) { transform: rotate(1.8deg); }
-
-  .agr-mural { grid-template-columns: 1fr; padding-top: var(--s-9); }
-  .agr-polaroides .agr-polaroid:nth-child(2) { transform: rotate(3deg) translateY(32px); }
-
-  .agr-achados { columns: 1; }
-
-  .agr-canhoto {
-    grid-template-columns: 1fr;
-    -webkit-mask: none;
-            mask: none;
-  }
-  .agr-canhoto-talao { border-right: 0; border-bottom: 2px dashed rgba(255, 255, 255, 0.2); }
-}
-
-@media (max-width: 560px) {
-  .agr-selo { top: 22px; right: 18px; width: 62px; }
-  .agr-carimbo { top: 40px; right: 56px; width: 76px; height: 76px; }
-  .agr-carimbo span { font-size: 8px; max-width: 50px; }
-  .agr-carimbo::after { display: none; }
-  .agr-carta { padding-top: 120px; }
-
-  .agr-jornal-topo span:nth-child(2) { display: none; }
-  .agr-carimbos { gap: var(--s-4); justify-content: center; }
-  .agr-carimbos > div { width: 116px; height: 116px; }
-  .agr-carimbos dd { font-size: 32px; }
-  .agr-canhoto-lista { padding: var(--s-4) var(--s-5); }
-
-  .botoes .botao { width: 100%; text-align: center; }
 }

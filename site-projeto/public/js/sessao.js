@@ -3,7 +3,6 @@ function verificarLogin() {
     var email = sessionStorage.EMAIL_USUARIO;
 
     if (id == undefined || email == undefined) {
-        alert("Você precisa fazer login para acessar esta página.");
         window.location.replace("/login.html");
         return false;
     }

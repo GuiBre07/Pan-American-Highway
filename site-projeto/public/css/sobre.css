@@ -106,9 +106,7 @@ body.sb a:focus-visible {
   text-decoration: none;
 }
 .sb-link-seta span { display: inline-block; transition: transform 0.25s var(--suave); }
-@media (hover: hover) and (pointer: fine) {
-  .sb-link-seta:hover span { transform: translateY(4px); }
-}
+.sb-link-seta:hover span { transform: translateY(4px); }
 
 .sb-hero-lateral {
   position: absolute;
@@ -187,9 +185,7 @@ body.sb a:focus-visible {
   display: block;
   transition: transform 0.6s var(--suave);
 }
-@media (hover: hover) and (pointer: fine) {
-  .sb-foto:hover img { transform: scale(1.03); }
-}
+.sb-foto:hover img { transform: scale(1.03); }
 
 .sb-prologo { padding-top: var(--s-8); padding-bottom: var(--s-10); align-items: start; }
 .sb-prologo h2 { max-width: 16ch; }
@@ -342,9 +338,7 @@ body.sb a:focus-visible {
   color: var(--texto-secundario);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .sb-vaga:hover { transform: translateY(-2px); border-color: rgba(216, 18, 91, 0.45); }
-}
+.sb-vaga:hover { transform: translateY(-2px); border-color: rgba(216, 18, 91, 0.45); }
 
 .sb-vaga:has(img) { padding: 0; }
 .sb-vaga:has(img)::before,
@@ -382,38 +376,6 @@ body.sb a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .sb-foto img, .sb-vaga, .sb-link-seta span { transition: none; }
   .sb-vaga:hover { transform: none; }
-}
-
-@media (max-width: 1100px) {
-  .sb-diario { grid-template-columns: repeat(2, auto); }
-}
-
-@media (max-width: 900px) {
-  body.sb { --s-10: 112px; --lado: 6vw; }
-
-  .sb-hero-lateral { display: none; }
-
-  .sb-linha-zz { grid-template-columns: 1fr; gap: var(--s-7); }
-  .sb-invertida.sb-linha-zz > .sb-zz-midia,
-  .sb-invertida .sb-linha-zz > .sb-zz-midia { order: 0; }
-  .sb-zz-texto { padding-left: 0; }
-  .sb-numero { top: -0.45em; }
-  .sb-foto, .sb-vaga-unica { aspect-ratio: 4 / 3; }
-
-  .sb-album { grid-template-columns: 1fr 1fr; }
-  .sb-album .sb-album-grande,
-  .sb-invertida .sb-album .sb-album-grande { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
-  .sb-album .sb-album-panorama { aspect-ratio: 16 / 9; }
-  .sb-album-nota, .sb-invertida .sb-album-nota { text-align: left; margin-top: 0; }
-}
-
-@media (max-width: 560px) {
-  .sb-diario { grid-template-columns: 1fr; gap: var(--s-4); }
-  .sb-sobrelinha { letter-spacing: 3px; gap: var(--s-4); }
-  .sb-sobrelinha::before { flex-basis: 36px; }
-  .sb-texto-longo p:not(.sb-lead) { font-size: 17px; }
-  .sb-vaga-nota { font-size: 21px; }
-  .botoes .botao { width: 100%; text-align: center; }
 }
 
 .sb-carrossel {
@@ -601,20 +563,4 @@ body.sb a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .sb-car-card, .sb-car-texto { transition-duration: 0.01s; }
   .sb-car-barra.rodando span { animation-play-state: paused; }
-}
-
-@media (max-width: 900px) {
-  .sb-carrossel { --card-l: 120px; --card-a: 170px; --gap: 14px; }
-  .sb-car-card {
-    left: calc(var(--lado) + (var(--pos) - 1) * (var(--card-l) + var(--gap)));
-    bottom: 100px;
-  }
-  .sb-car-texto {
-    top: 22%;
-    translate: none;
-    right: var(--lado);
-    max-width: none;
-  }
-  .sb-car-controles { left: var(--lado); bottom: 28px; }
-  .sb-car-numero { font-size: 28px; }
 }
