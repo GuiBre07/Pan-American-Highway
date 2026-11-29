@@ -168,30 +168,51 @@
         .slide.visible .desenha { stroke-dashoffset: 0; }
 
         /* ===========================================
-           01 · CAPA — foto em duotone + placa de rodovia
+           01 · CAPA — papel + foto, com a montanha passando na frente da logo
+           Camadas (de trás para frente): papel | foto inteira | logo | montanha recortada (sem céu) | textos
            =========================================== */
-        .capa-foto { position: absolute !important; inset: 0; }
-        .capa-foto img { width: 100%; height: 100%; object-fit: cover; max-height: none; filter: grayscale(1) contrast(1.15) brightness(0.85); transform: scale(1.06); transition: transform 8s linear; }
-        .slide.visible .capa-foto img { transform: scale(1); }
-        .capa-foto::after {
-            content: ''; position: absolute; inset: 0;
+        .capa { --corte: 900px; }                       /* onde o papel termina e a foto começa */
+        .capa-papel {
+            position: absolute !important; left: 0; top: 0; bottom: 0; width: var(--corte);
             background:
-                linear-gradient(90deg, rgba(31, 32, 38, 0.97) 0%, rgba(44, 46, 57, 0.86) 42%, rgba(44, 46, 57, 0.35) 72%, rgba(216, 18, 91, 0.25) 100%),
-                linear-gradient(0deg, rgba(31, 32, 38, 0.9), transparent 45%);
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+                radial-gradient(90% 70% at 0% 110%, rgba(216, 18, 91, 0.16), transparent 65%),
+                radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.04), transparent 60%),
+                var(--fundo);   /* cinza escuro do site (#2C2E39) */
         }
-        .capa-foto::before { content: ''; position: absolute; inset: 0; background: var(--fucsia); mix-blend-mode: multiply; opacity: 0.45; z-index: 1; }
-        .capa-texto { position: absolute !important; left: var(--margem); top: 170px; z-index: 2; }
-        .capa-titulo { font: 900 250px/0.8 var(--font-titulo); text-transform: uppercase; margin-top: 34px; letter-spacing: -0.005em; }
-        .capa-titulo span { display: block; }
-        .capa-titulo .vazado { -webkit-text-stroke: 3px var(--fucsia); }
-        .capa-frase { font-size: 64px; margin-top: 34px; }
-        .capa-pe { position: absolute !important; left: var(--margem); right: var(--margem); bottom: 64px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; border-top: 1px solid var(--linha); padding-top: 28px; }
-        .capa-pe dl { display: flex; gap: 70px; }
-        .capa-pe dt { font: 700 15px/1 var(--font-texto); letter-spacing: 0.24em; text-transform: uppercase; color: var(--texto-mudo); margin-bottom: 10px; }
-        .capa-pe dd { font: 800 36px/1 var(--font-titulo); text-transform: uppercase; }
-        .capa-dica { font: 600 18px/1 var(--font-texto); letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-mudo); display: flex; align-items: center; gap: 14px; }
-        .capa-dica kbd { font: 600 16px/1 var(--font-codigo); border: 1px solid var(--linha); border-radius: 6px; padding: 8px 10px; color: var(--texto); }
-        .placa { position: absolute !important; right: 100px; top: 120px; width: 260px; z-index: 2; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5)); }
+        .capa-foto { position: absolute !important; left: var(--corte); top: 0; right: 0; bottom: 0; overflow: hidden; }
+        .capa-foto > * { position: absolute; left: 0; width: 1020px; max-width: none; max-height: none; }
+        .capa-foto .fundo { top: 0; }
+        .capa-foto > img.fundo, .capa-foto > img.frente { filter: saturate(0.78) contrast(1.06) brightness(0.9); }
+        .capa-foto .tom { top: 0; height: 100%; z-index: 0; background: linear-gradient(180deg, rgba(44, 46, 57, 0.45), rgba(44, 46, 57, 0.12) 55%, transparent); }
+        .capa-foto .frente { top: 510px; z-index: 2; }  /* recorte começa na linha 480 da foto original (480 × 1,0625) */
+        .capa-foto::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+            background: linear-gradient(0deg, rgba(31, 32, 38, 0.35), transparent 30%), linear-gradient(90deg, rgba(31, 32, 38, 0.25), transparent 18%); }
+
+        /* A logo aparece duas vezes, cortada no mesmo ponto: cores originais sobre o papel, creme sobre a foto */
+        .capa-logo { position: absolute; top: 268px; width: 1240px; max-width: none; max-height: none; }
+        .logo-papel { position: absolute !important; left: 0; top: 0; bottom: 0; width: var(--corte); overflow: hidden; }
+        .logo-papel .capa-logo { left: 100px; }
+        .capa-foto .capa-logo { left: calc(100px - var(--corte)); width: 1240px; z-index: 1; filter: brightness(0) invert(0.96) sepia(0.12); }
+
+        .capa-sobre { position: absolute !important; left: 110px; top: 118px; display: flex; align-items: center; gap: 14px;
+            font: 700 18px/1 var(--font-texto); letter-spacing: 0.28em; text-transform: uppercase; color: #7A7C8A; }
+        .capa-sobre::before { content: ''; width: 44px; height: 3px; background: var(--fucsia); }
+        .capa-frase { position: absolute !important; left: 110px; top: 742px; font: 700 46px/1 var(--font-mao); color: var(--fucsia-claro); }
+        .capa-linha { position: absolute !important; left: 0; top: 818px; width: 820px; height: 2px; background: rgba(244, 241, 234, 0.35); transform-origin: left; }
+        .capa-texto { position: absolute !important; left: 110px; top: 846px; width: 740px; font: 400 27px/1.42 var(--font-texto); color: var(--texto-secundario); }
+        .capa-texto b { color: var(--texto); font-weight: 700; }
+        .capa-assina { position: absolute !important; left: 110px; bottom: 64px; font: 700 18px/1 var(--font-texto); letter-spacing: 0.24em; text-transform: uppercase; color: var(--texto-mudo); }
+        .capa-assina b { color: var(--texto); }
+        .capa-dica { position: absolute !important; right: 64px; bottom: 56px; z-index: 4; display: flex; align-items: center; gap: 14px;
+            font: 600 17px/1 var(--font-texto); letter-spacing: 0.22em; text-transform: uppercase; color: var(--papel); }
+        .capa-dica kbd { font: 600 16px/1 var(--font-codigo); border: 1px solid rgba(244, 241, 234, 0.5); border-radius: 6px; padding: 8px 10px; }
+
+        /* Entrada: a linha se desenha, a logo sobe por trás da montanha */
+        .linha-entra { transform: scaleX(0); transition: transform 1.1s var(--ease) 0.5s; }
+        .slide.visible .linha-entra { transform: scaleX(1); }
+        .sobe { opacity: 0; transform: translateY(70px); transition: opacity 0.9s var(--ease) 0.2s, transform 1.2s var(--ease) 0.2s; }
+        .slide.visible .sobe { opacity: 1; transform: none; }
 
         /* ===========================================
            02 · QUEM SOU EU — mapa com paradas em foto
@@ -527,36 +548,29 @@
             </div>
             <div class="grao" aria-hidden="true"></div>
 
-            <!-- ================= 01 · CAPA ================= -->
-            <section class="slide active" data-secao="Capa" data-sem-cromo>
-                <div class="capa-foto"><img src="assets/stanleyPark.jpg" alt=""></div>
+            <!-- ================= 01 · CAPA =================
+                 A foto é o Cerro Catedral (Bariloche). "cerroCatedral-montanha.png" é a mesma foto
+                 sem o céu: ela fica por cima da logo, e por isso a montanha passa na frente das letras. -->
+            <section class="slide capa active" data-secao="Capa" data-sem-cromo>
+                <div class="capa-papel" aria-hidden="true"></div>
 
-                <div class="capa-texto">
-                    <span class="etiqueta reveal d1">Projeto Individual · SPTech · ADS</span>
-                    <h1 class="capa-titulo">
-                        <span class="reveal d2">Pan-American</span>
-                        <span class="vazado reveal d3">Highway</span>
-                    </h1>
-                    <p class="mao capa-frase reveal d4">toda estrada tem uma história para contar</p>
+                <div class="logo-papel">
+                    <img class="capa-logo sobe" src="assets/logoEscrita.png" alt="Pan-American Highway">
                 </div>
 
-                <!-- Placa de rodovia (escudo) -->
-                <svg class="placa pop d5" style="--r:6deg" viewBox="0 0 260 300" role="img" aria-label="Placa da rodovia Pan-American, 2026">
-                    <path d="M130 8 C 170 26, 214 28, 250 20 C 258 120, 236 230, 130 292 C 24 230, 2 120, 10 20 C 46 28, 90 26, 130 8 Z" fill="#F4F1EA"/>
-                    <path d="M130 24 C 166 40, 204 42, 236 36 C 242 124, 222 220, 130 274 C 38 220, 18 124, 24 36 C 56 42, 94 40, 130 24 Z" fill="#D8125B"/>
-                    <rect x="24" y="36" width="212" height="54" fill="#2C2E39"/>
-                    <text x="130" y="74" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="30" letter-spacing="4" fill="#F4F1EA">PAN-AM</text>
-                    <text x="130" y="200" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-size="104" fill="#fff">26</text>
-                </svg>
-
-                <div class="capa-pe reveal d6">
-                    <dl>
-                        <div><dt>Viajante</dt><dd>Guilherme Breda Rosa</dd></div>
-                        <div><dt>Curso</dt><dd>ADS · SPTech</dd></div>
-                        <div><dt>Trecho</dt><dd>Argentina → EUA</dd></div>
-                    </dl>
-                    <span class="capa-dica"><kbd>→</kbd> para seguir viagem</span>
+                <div class="capa-foto" aria-hidden="true">
+                    <img class="fundo" src="assets/cerroCatedral.jpg" alt="">
+                    <div class="tom"></div>
+                    <img class="capa-logo sobe" src="assets/logoEscrita.png" alt="">
+                    <img class="frente" src="assets/cerroCatedral-montanha.png" alt="">
                 </div>
+
+                <span class="capa-sobre reveal d1">Projeto Individual · 2026</span>
+                <p class="capa-frase reveal d3">toda estrada tem uma história para contar</p>
+                <div class="capa-linha linha-entra" aria-hidden="true"></div>
+                <p class="capa-texto reveal d4">Um diário de viagens para <b>registrar, avaliar e guardar</b> cada lugar por onde passei, da primeira neve em Bariloche às luzes de Nova York.</p>
+                <p class="capa-assina reveal d5"><b>Guilherme Breda Rosa</b> · ADS · SPTech</p>
+                <span class="capa-dica reveal d6"><kbd>→</kbd> para seguir viagem</span>
             </section>
 
             <!-- ================= 02 · QUEM SOU EU ================= -->
