@@ -257,6 +257,49 @@
         .ctx-nota { position: absolute !important; right: 40px; top: 760px; font-size: 46px; transform: rotate(-3deg); }
 
         /* ===========================================
+           04 · DESAFIOS PESSOAIS — a voz ganhando volume
+           =========================================== */
+        .voz-texto { position: absolute !important; left: 0; top: 0; width: 780px; }
+        .volume { margin-top: 56px; width: 560px; }
+        .volume-barras { display: flex; align-items: flex-end; gap: 12px; height: 110px; }
+        .volume-barras i {
+            flex: 1; height: var(--h); border-radius: 6px;
+            background: color-mix(in srgb, var(--fucsia) calc(var(--i) * 9%), #5A5C6B);
+            transform: scaleY(0.15); transform-origin: bottom;
+            transition: transform 0.6s var(--mola) calc(0.9s + var(--i) * 0.07s);
+        }
+        .slide.visible .volume-barras i { transform: none; }
+        .volume-rotulos { display: flex; justify-content: space-between; margin-top: 14px; font: 700 16px/1 var(--font-texto); letter-spacing: 0.24em; text-transform: uppercase; color: var(--texto-mudo); }
+        .volume-rotulos span:last-child { color: var(--fucsia-claro); }
+
+
+        .balao { position: absolute !important; z-index: 2; border-radius: 26px; font-family: var(--font-texto); }
+        .balao small { display: block; margin-bottom: 10px; font: 700 15px/1 var(--font-texto); letter-spacing: 0.24em; text-transform: uppercase; }
+        .balao::after { content: ''; position: absolute; left: 44px; bottom: -22px; border: 12px solid transparent; border-top: 12px solid; border-top-color: inherit; }
+        .balao.b1 {
+            left: 870px; top: 40px; max-width: 380px; padding: 18px 24px;
+            font-size: 22px; font-style: italic; line-height: 1.35; color: var(--texto-mudo);
+            background: var(--fundo-profundo); border: 2px dashed rgba(244, 241, 234, 0.22);
+        }
+        .balao.b1 small { color: var(--texto-mudo); }
+        .balao.b1::after { border-top-color: var(--fundo-profundo); }
+        .balao.b2 {
+            left: 1010px; top: 250px; max-width: 520px; padding: 24px 32px;
+            font-size: 32px; font-weight: 600; line-height: 1.25; color: var(--tinta);
+            background: var(--papel); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+        }
+        .balao.b2 small { color: var(--fucsia); }
+        .balao.b2::after { border-top-color: var(--papel); }
+        .balao.b3 {
+            left: 900px; top: 500px; width: 760px; padding: 32px 42px;
+            font: 800 58px/1 var(--font-titulo); text-transform: uppercase; color: #fff;
+            background: var(--fucsia); box-shadow: 0 30px 60px rgba(216, 18, 91, 0.35), 0 24px 50px rgba(0, 0, 0, 0.4);
+        }
+        .balao.b3 small { color: rgba(255, 255, 255, 0.8); font-family: var(--font-texto); }
+        .balao.b3::after { border-top-color: var(--fucsia); }
+        .voz-nota { position: absolute !important; right: 30px; top: 735px; font-size: 44px; transform: rotate(-3deg); color: var(--texto); z-index: 2; }
+
+        /* ===========================================
            04 · OBJETIVO — carimbos no passaporte
            =========================================== */
         .obj { display: grid; grid-template-columns: 560px 1fr; gap: 70px; height: 100%; }
@@ -338,7 +381,7 @@
         /* ===========================================
            08 · ARQUITETURA — placas de estrada
            =========================================== */
-        .placas { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 70px; }
+        .placas { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 150px; }
         .placa-estrada { position: relative; z-index: 2; }
         .placa-quadro { border-radius: 18px; padding: 10px; background: var(--fundo-profundo); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
         .placa-quadro > div { border: 3px solid rgba(244, 241, 234, 0.85); border-radius: 12px; padding: 30px 32px; min-height: 280px; display: flex; flex-direction: column; gap: 14px; }
@@ -355,9 +398,6 @@
         .asfalto { position: absolute; left: -120px; right: -120px; top: 380px; height: 60px; background: #1A1B20; z-index: 1; overflow: hidden; }
         .asfalto::after { content: ''; position: absolute; left: 0; width: 200%; top: 28px; height: 5px; background: repeating-linear-gradient(90deg, #F5C26B 0 50px, transparent 50px 100px); animation: faixa 3s linear infinite; }
         @keyframes faixa { to { transform: translateX(-100px); } }
-        .terminal { margin-top: 70px; background: #0F1013; border-radius: 14px; padding: 22px 30px; font: 400 20px/1.6 var(--font-codigo); color: #C9CAD3; border: 1px solid var(--linha); display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; }
-        .terminal .p { color: var(--fucsia-claro); }
-        .terminal .ok { color: #7BD88F; }
 
         /* ===========================================
            09 · O SITE — placa de saída clicável
@@ -624,6 +664,33 @@
                 </div>
             </section>
 
+            <!-- ================= 04 · DESAFIOS PESSOAIS ================= -->
+            <section class="slide" data-secao="Desafios pessoais">
+                <div class="conteudo">
+                    <div class="voz-texto">
+                        <span class="etiqueta reveal d1">Desafios pessoais</span>
+                        <h2 class="titulo reveal d2">Perder a vergonha de falar <em>inglês</em></h2>
+                        <p class="texto reveal d3" style="margin-top:34px;">No exterior, o inglês deixou de ser matéria e virou necessidade: pedir comida, perguntar o caminho, conversar com quem eu conhecia.</p>
+                        <p class="texto reveal d4" style="margin-top:20px;"><strong>O medo de errar travava mais do que a falta de vocabulário.</strong> Cada conversa tirou um pouco dessa vergonha.</p>
+
+                        <!-- Medidor de volume: a voz ganhando força -->
+                        <div class="volume reveal d5" aria-hidden="true">
+                            <div class="volume-barras">
+                                <i style="--h:10%;--i:0"></i><i style="--h:14%;--i:1"></i><i style="--h:12%;--i:2"></i><i style="--h:22%;--i:3"></i>
+                                <i style="--h:30%;--i:4"></i><i style="--h:26%;--i:5"></i><i style="--h:42%;--i:6"></i><i style="--h:52%;--i:7"></i>
+                                <i style="--h:48%;--i:8"></i><i style="--h:66%;--i:9"></i><i style="--h:80%;--i:10"></i><i style="--h:100%;--i:11"></i>
+                            </div>
+                            <div class="volume-rotulos"><span>sussurro</span><span>em voz alta</span></div>
+                        </div>
+                    </div>
+
+                    <div class="balao b1 pop d4" style="--r:-2deg"><small>antes</small>s-sorry… my english is not very good…</div>
+                    <div class="balao b2 pop d6" style="--r:1.5deg"><small>durante</small>Hi! Could you take a picture of us?</div>
+                    <div class="balao b3 pop d8" style="--r:-1deg"><small>depois</small>Excuse me, which way to the subway?</div>
+                    <p class="mao voz-nota reveal d8">errar faz parte da viagem ↑</p>
+                </div>
+            </section>
+
             <!-- ================= 04 · OBJETIVO ================= -->
             <section class="slide" data-secao="Objetivo">
                 <div class="conteudo">
@@ -665,7 +732,7 @@
 
             <!-- ================= 05 · ODS ================= -->
             <section class="slide" data-secao="ODS · ONU">
-                <div class="num-fundo" aria-hidden="true">05</div>
+                <div class="num-fundo" aria-hidden="true">06</div>
                 <div class="conteudo">
                     <span class="etiqueta reveal d1">ODS · ONU</span>
                     <h2 class="titulo reveal d2">Onde o projeto <em>se conecta</em></h2>
@@ -907,17 +974,6 @@
                                 <p>O banco <code>PanAmerican</code> roda sozinho numa máquina virtual Linux.</p>
                             </div></div>
                             <div class="postes"><i></i><i></i></div>
-                        </div>
-                    </div>
-
-                    <div class="terminal reveal d6">
-                        <div>
-                            <div><span class="p">$</span> sudo systemctl status mysql</div>
-                            <div class="ok">● mysql.service · active (running)</div>
-                        </div>
-                        <div>
-                            <div><span class="p">mysql&gt;</span> USE PanAmerican; SHOW TABLES;</div>
-                            <div>cadastro · login · destino · comentario <span class="ok">(4 rows)</span></div>
                         </div>
                     </div>
                 </div>

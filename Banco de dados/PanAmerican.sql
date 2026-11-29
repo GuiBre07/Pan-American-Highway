@@ -1,4 +1,4 @@
-drop database PanAmerican;
+drop database if exists PanAmerican;
 
 create database PanAmerican;
 
