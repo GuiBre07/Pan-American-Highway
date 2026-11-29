@@ -155,36 +155,6 @@ body.dst {
 }
 
 
-.dst-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #fff;
-}
-
-.dst-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 26px;
-  bottom: 8px;
-  height: 2px;
-  background: var(--fucsia);
-  transform: scaleX(0.35);
-  transform-origin: left;
-  transition: transform 0.3s var(--ease);
-}
-
-.dst-link:hover::after { transform: scaleX(1); }
-.dst-link svg { width: 18px; height: 18px; stroke: var(--fucsia-claro); transition: transform 0.25s var(--ease); }
-.dst-link:hover svg { transform: translateX(4px); }
 
 
 
@@ -444,7 +414,6 @@ body.dst {
 }
 
 .botao:focus-visible,
-.dst-link:focus-visible,
 .dst-carimbo:focus-visible,
 .dst-fechar:focus-visible,
 .dst-estrela:focus-visible,
