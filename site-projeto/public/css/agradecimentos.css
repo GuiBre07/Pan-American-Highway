@@ -350,7 +350,6 @@ body.agr {
 }
 .agr-polaroides .agr-polaroid:nth-child(1) { grid-column: 1 / 4; transform: rotate(-4deg); }
 .agr-polaroides .agr-polaroid:nth-child(2) { grid-column: 4 / 7; transform: rotate(3deg) translateY(48px); }
-.agr-polaroides .agr-polaroid:nth-child(3) { grid-column: 2 / 5; transform: rotate(-1.5deg); margin-top: -8px; }
 .agr-polaroides .agr-polaroid:nth-child(2)::before { transform: translateX(-50%) rotate(6deg); }
 
 .agr-polaroid-vaga {

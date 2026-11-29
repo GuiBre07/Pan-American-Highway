@@ -5,21 +5,21 @@ const paradas = [
     local: 'Argentina · 2025',
     titulo: 'Bariloche e a primeira neve',
     resumo: 'A primeira vez fora do Brasil, e a primeira vez abaixo de zero.',
-    imagem: 'assets/imgs/cerroCatedral.JPEG',
+    imagem: 'assets/imgs/montanha.JPEG',
     ancora: '#bariloche'
   },
   {
     local: 'Canadá · 2026',
     titulo: 'Intercâmbio em Vancouver',
     resumo: 'Dois meses morando sozinho e vivendo a cidade como morador.',
-    imagem: 'assets/imgs/stanleyPark.JPEG',
+    imagem: 'assets/imgs/publicLib.JPEG',
     ancora: '#vancouver'
   },
   {
     local: 'Estados Unidos · 2026',
     titulo: 'Reencontro em Boston',
     resumo: 'Doze anos depois, a família de novo, e um jogo dos Celtics.',
-    imagem: 'assets/imgs/tdGarden.JPEG',
+    imagem: 'assets/imgs/prudentialCenter.JPEG',
     ancora: '#boston'
   },
   {

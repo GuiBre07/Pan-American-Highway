@@ -332,6 +332,14 @@ body.sb a:focus-visible {
   opacity: 0.85;
 }
 
+.sb-vaga-nota {
+  position: relative;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--texto-secundario);
+}
+
 .sb-vaga:hover { transform: translateY(-2px); border-color: rgba(216, 18, 91, 0.45); }
 
 .sb-vaga:has(img) { padding: 0; }
