@@ -1,38 +1,43 @@
 
 
-var CORES_CATEGORIAS = ['#D8125B', '#F0588E', '#F9A8C6', '#8E1543', '#8A8C9C', '#D5D6DE'];
 var CORES_NOTAS = { 5: '#D8125B', 4: '#F0588E', 3: '#F9A8C6', 2: '#8A8C9C', 1: '#5A5C6B' };
+
+var idUsuario = sessionStorage.ID_USUARIO;
+
+// Busca uma rota da API para o usuário logado. 204 (sem conteúdo) vira lista vazia.
+function buscar(rota) {
+    return fetch(rota + idUsuario, { cache: 'no-store' }).then(function (resposta) {
+        if (resposta.status == 204) {
+            return [];
+        }
+        if (!resposta.ok) {
+            throw new Error('Erro ' + resposta.status + ' em ' + rota);
+        }
+        return resposta.json();
+    });
+}
 
 function somar(lista) {
     var total = 0;
-    for (var i = 0; i < lista.length; i++) total += lista[i];
+    for (var i = 0; i < lista.length; i++) {
+        total += lista[i];
+    }
     return total;
 }
 
 function mediaNotas(avaliacoes) {
-    if (avaliacoes.length == 0) return null;
+    if (avaliacoes.length == 0) {
+        return null;
+    }
     return somar(avaliacoes.map(function (a) { return a.nota; })) / avaliacoes.length;
 }
 
 function mesesDoAno() {
     var nomes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
     var ano = new Date().getFullYear();
-    var meses = [];
-    for (var i = 0; i < 12; i++) {
-        meses.push({
-            rotulo: nomes[i],
-            ano: ano,
-
-            chave: ano + '-' + String(i + 1).padStart(2, '0')
-        });
-    }
-    return meses;
-}
-
-function topPontos(avaliacoes, quantidade) {
-    return avaliacoes.slice().sort(function (a, b) {
-        return b.nota - a.nota || b.mes - a.mes;
-    }).slice(0, quantidade);
+    return nomes.map(function (nome) {
+        return { rotulo: nome, ano: ano };
+    });
 }
 
 function seguro(valor) {
@@ -54,179 +59,120 @@ function estrelas(nota) {
     return '<span class="estrelas" role="img" aria-label="' + arredondada + ' de 5 estrelas">' + html + '</span>';
 }
 
-var PIXEL_COLUNAS = 3;
-var PIXEL_LINHAS = 8;
-var DESLOCAMENTO = 0.27;
-var graficoMes = null;
+// Visual comum a todos os gráficos, configurado uma vez só.
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#6E6F7C';
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.plugins.legend.display = false;
+Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(31, 32, 40, 0.96)';
+Chart.defaults.plugins.tooltip.borderColor = 'rgba(255, 255, 255, 0.1)';
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.padding = 12;
+Chart.defaults.plugins.tooltip.displayColors = false;
+Chart.defaults.plugins.tooltip.titleColor = '#6E6F7C';
+Chart.defaults.plugins.tooltip.titleFont = { weight: 'normal' };
+Chart.defaults.plugins.tooltip.bodyFont = { family: "'Barlow', sans-serif", size: 13 };
 
-function montarPontos(series, unidade) {
-    var meses = mesesDoAno();
-    var capacidade = PIXEL_COLUNAS * PIXEL_LINHAS;
-    var cheios = [];
-    var cores = [];
-    var fundo = [];
-    var resumo = [];
+var EIXO_X = { grid: { display: false }, border: { display: false } };
+var EIXO_Y = {
+    beginAtZero: true,
+    border: { display: false },
+    grid: { color: 'rgba(110, 111, 124, 0.15)' },
+    ticks: { precision: 0 }
+};
 
-    for (var m = 0; m < 12; m++) {
-
-        var pilha = [];
-        var partes = [];
-        series.forEach(function (s) {
-            var v = s.valores[m];
-            for (var k = 0; k < v; k++) pilha.push(s.cor);
-            if (v > 0) partes.push(s.nome + ': ' + v);
-        });
-
-        resumo.push({
-            titulo: meses[m].rotulo + ' ' + meses[m].ano,
-            total: pilha.length + ' ' + unidade,
-            partes: partes
-        });
-
-        for (var k = 0; k < capacidade; k++) {
-            var coluna = k % PIXEL_COLUNAS;
-            var linha = Math.floor(k / PIXEL_COLUNAS);
-            var ponto = { x: m + (coluna - 1) * DESLOCAMENTO, y: linha, mes: m };
-
-            fundo.push(ponto);
-            if (k < pilha.length) {
-                cheios.push(ponto);
-                cores.push(pilha[k]);
-            }
-        }
-    }
-
-    return { cheios: cheios, cores: cores, fundo: fundo, resumo: resumo };
+function textoAvaliacoes(quantidade) {
+    return quantidade == 1 ? '1 avaliação' : quantidade + ' avaliações';
 }
 
-function raioDoQuadrado(contexto) {
-    var area = contexto.chart.chartArea;
-    if (!area) return 4;
-    var largura = (area.width / 12) * DESLOCAMENTO;
-    var altura = area.height / PIXEL_LINHAS;
-    return Math.max(2, Math.min(largura, altura) * 0.5);
-}
-
-function desenharGraficoMes(canvasId, series, unidade) {
-    var dados = montarPontos(series, unidade);
-
-    if (graficoMes) {
-        graficoMes.data.datasets[0].data = dados.cheios;
-        graficoMes.data.datasets[0].pointBackgroundColor = dados.cores;
-        graficoMes.data.datasets[0].pointHoverBackgroundColor = dados.cores;
-        graficoMes.$resumo = dados.resumo;
-        graficoMes.update();
-        return;
-    }
-
+// DASHBOARD GERAL: gráfico de linhas com a quantidade de avaliações em cada mês.
+// valores = 12 números, um por mês (jan até dez).
+function desenharGraficoLinhaMes(canvasId, valores) {
     var meses = mesesDoAno();
-    var corMudo = '#6E6F7C';
-    var fonteMono = { family: "'IBM Plex Mono', monospace", size: 11 };
 
-    graficoMes = new Chart(document.getElementById(canvasId), {
-        type: 'scatter',
+    new Chart(document.getElementById(canvasId), {
+        type: 'line',
         data: {
-            datasets: [
-                {
-                    label: 'Preenchidos',
-                    data: dados.cheios,
-                    pointStyle: 'rectRounded',
-                    pointRadius: raioDoQuadrado,
-                    pointHoverRadius: raioDoQuadrado,
-                    pointBorderWidth: 0,
-                    pointHoverBorderWidth: 0,
-                    pointBackgroundColor: dados.cores,
-                    pointHoverBackgroundColor: dados.cores
-                },
-                {
-                    label: 'Fundo',
-                    data: dados.fundo,
-                    pointStyle: 'rectRounded',
-                    pointRadius: raioDoQuadrado,
-                    pointHoverRadius: raioDoQuadrado,
-                    pointBorderWidth: 0,
-                    pointHoverBorderWidth: 0,
-                    pointBackgroundColor: 'rgba(44, 46, 57, 0.07)',
-                    pointHoverBackgroundColor: 'rgba(44, 46, 57, 0.16)'
-                }
-            ]
+            labels: meses.map(function (m) { return m.rotulo.toUpperCase(); }),
+            datasets: [{
+                data: valores,
+                borderColor: '#D8125B',
+                backgroundColor: 'rgba(216, 18, 91, 0.12)',
+                borderWidth: 3,
+                // 'monotone' suaviza a linha sem ela passar acima/abaixo dos valores reais.
+                cubicInterpolationMode: 'monotone',
+                fill: true,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#D8125B'
+            }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: { duration: 500 },
-            interaction: { mode: 'nearest', axis: 'x', intersect: false },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
-                legend: { display: false },
                 tooltip: {
-                    backgroundColor: 'rgba(31, 32, 40, 0.96)',
-                    borderColor: 'rgba(255, 255, 255, 0.1)',
-                    borderWidth: 1,
-                    padding: 12,
-                    displayColors: false,
-                    titleFont: fonteMono,
-                    titleColor: corMudo,
-                    bodyFont: { family: "'Barlow', sans-serif", size: 13 },
-
-                    filter: function (item, indice) {
-                        return indice === 0;
-                    },
                     callbacks: {
                         title: function (itens) {
-                            return graficoMes.$resumo[itens[0].raw.mes].titulo;
+                            var m = meses[itens[0].dataIndex];
+                            return m.rotulo + ' ' + m.ano;
                         },
-                        label: function (item) {
-                            var r = graficoMes.$resumo[item.raw.mes];
-                            return [r.total].concat(r.partes);
-                        }
+                        label: function (item) { return textoAvaliacoes(item.raw); }
                     }
                 }
             },
             scales: {
-                x: {
-                    type: 'linear',
-                    min: -0.6,
-                    max: 11.6,
-                    grid: { display: false },
-                    border: { display: false },
-
-                    afterBuildTicks: function (eixo) {
-                        eixo.ticks = meses.map(function (mes, i) { return { value: i }; });
-                    },
-                    ticks: {
-                        font: fonteMono,
-                        color: function (c) { return c.tick.value === new Date().getMonth() ? '#D8125B' : corMudo; },
-                        callback: function (valor) { return meses[valor].rotulo.toUpperCase(); }
-                    }
-                },
-                y: {
-                    min: -0.5,
-                    max: PIXEL_LINHAS - 0.5,
-                    grid: { display: false },
-                    border: { display: false },
-
-                    afterBuildTicks: function (eixo) {
-                        eixo.ticks = [-0.5, PIXEL_LINHAS / 2 - 0.5, PIXEL_LINHAS - 0.5].map(function (v) {
-                            return { value: v };
-                        });
-                    },
-                    ticks: {
-                        font: fonteMono,
-                        color: corMudo,
-                        callback: function (valor) { return (valor + 0.5) * PIXEL_COLUNAS; }
-                    }
-                }
+                x: Object.assign({}, EIXO_X, {
+                    // O mês atual fica em fúcsia.
+                    ticks: { color: function (c) { return c.index === new Date().getMonth() ? '#D8125B' : '#6E6F7C'; } }
+                }),
+                y: EIXO_Y
             }
         }
     });
-
-    graficoMes.$resumo = dados.resumo;
 }
 
-function legenda(id, series) {
-    document.getElementById(id).innerHTML = series.map(function (s) {
-        return '<span><i style="background:' + s.cor + '"></i>' + seguro(s.nome) + '</span>';
-    }).join('');
+// DASHBOARD POR PAÍS: gráfico de barras com a quantidade de avaliações por estrela.
+// valores = 5 números: quantas avaliações de 1★, 2★, 3★, 4★ e 5★.
+var graficoEstrelas = null;
+
+function desenharGraficoEstrelas(canvasId, valores) {
+    // Ao trocar de país o gráfico já existe: só troca os valores para animar.
+    if (graficoEstrelas) {
+        graficoEstrelas.data.datasets[0].data = valores;
+        graficoEstrelas.update();
+        return;
+    }
+
+    graficoEstrelas = new Chart(document.getElementById(canvasId), {
+        type: 'bar',
+        data: {
+            labels: ['1★', '2★', '3★', '4★', '5★'],
+            datasets: [{
+                data: valores,
+                // Cada barra com a cor da sua nota (cinza para 1★ até fúcsia para 5★).
+                backgroundColor: [CORES_NOTAS[1], CORES_NOTAS[2], CORES_NOTAS[3], CORES_NOTAS[4], CORES_NOTAS[5]],
+                borderRadius: 4,
+                maxBarThickness: 56
+            }]
+        },
+        options: {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function (itens) {
+                            return itens[0].label.replace('★', ' estrela' + (itens[0].dataIndex == 0 ? '' : 's'));
+                        },
+                        label: function (item) { return textoAvaliacoes(item.raw); }
+                    }
+                }
+            },
+            scales: {
+                x: Object.assign({}, EIXO_X, { ticks: { font: { size: 13 } } }),
+                y: EIXO_Y
+            }
+        }
+    });
 }
 
 function barrasNota(id, itens) {
@@ -235,12 +181,13 @@ function barrasNota(id, itens) {
         html += '<div class="col-nota' + (i == 0 ? ' lider' : '') + '">'
             + '<span class="col-valor">' + decimal(item.media) + '</span>'
             + '<span class="col-trilho"><span class="col-barra" data-altura="' + (item.media / 5) * 100 + '"></span></span>'
-            + '<span class="col-rotulo" title="' + seguro(item.nome) + '">' + seguro(item.curto) + '</span>'
+            + '<span class="col-rotulo" title="' + seguro(item.nome) + '">' + seguro(item.nome) + '</span>'
             + '</div>';
     });
     document.getElementById(id).innerHTML = html;
 }
 
+// Dois frames: o primeiro desenha as barras com altura 0, o segundo aplica a altura e a transição do CSS anima.
 function animarBarras() {
     requestAnimationFrame(function () {
         requestAnimationFrame(function () {

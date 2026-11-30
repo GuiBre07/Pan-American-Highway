@@ -350,7 +350,7 @@ body.sb a:focus-visible {
   padding-right: 0;
 }
 
-.sb-declaracao .mo-wh__text {
+.sb-declaracao .sb-declaracao-texto {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-size: var(--t-h2);

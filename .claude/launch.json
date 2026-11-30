@@ -6,8 +6,7 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "site-projeto", "start"],
       "port": 3333
-    },
-    {
+    },    {
       "name": "apresentacao",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "5510", "--directory", "apresentacao"],

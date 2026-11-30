@@ -102,10 +102,9 @@
                     <div class="bloco-corpo">
                         <div class="resumo">
                             <p class="resumo-num" style="margin:0"><span id="resumoMesRotulo"></span><b id="resumoMesValor"></b></p>
-                            <div class="legenda" id="legendaMes"></div>
                         </div>
                         <div class="grafico-mes">
-                            <canvas id="graficoMes" role="img" aria-label="Gráfico de quadradinhos por mês: cada quadrado é 1 avaliação"></canvas>
+                            <canvas id="graficoMes" role="img" aria-label="Gráfico de linhas com a quantidade de avaliações feitas em cada mês"></canvas>
                         </div>
                     </div>
                 </section>
@@ -148,88 +147,33 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="./js/painel.js"></script>
     <script>
-        
-        var idUsuario = sessionStorage.ID_USUARIO;
         var dados = null;
-
-        
-        function buscar(rota) {
-            return fetch(rota + idUsuario, { cache: 'no-store' }).then(function (resposta) {
-                if (resposta.status == 204) return [];
-                if (!resposta.ok) throw new Error('Erro ' + resposta.status + ' em ' + rota);
-                return resposta.json();
-            });
-        }
 
         function carregarDoBanco() {
             return Promise.all([
                 buscar('/dashboard/kpis/'),
                 buscar('/destinos/listar/'),
-                buscar('/dashboard/distribuicao-notas/'),
                 buscar('/dashboard/avaliacoes-mes-pais/'),
                 buscar('/dashboard/top-pontos/'),
                 buscar('/dashboard/nota-pais/')
             ]).then(function (r) {
-                var kpis = r[0];
-                var chaves = mesesDoAno().map(function (m) { return m.chave; });
-
-                var distribuicao = [0, 0, 0, 0, 0];
-                r[2].forEach(function (linha) {
-                    distribuicao[limitarEstrela(linha.estrelas) - 1] += Number(linha.quantidade);
-                });
-
-                var avaliacoesMes = [];
-                r[3].forEach(function (linha) {
-                    var indice = chaves.indexOf(linha.mes);
-                    if (indice < 0) return;
-                    avaliacoesMes.push({
-                        mes: indice,
-                        pais: linha.pais,
-                        estrelas: limitarEstrela(linha.estrelas),
-                        quantidade: Number(linha.quantidade)
-                    });
-                });
-
-                return {
-                    kpis: {
-                        destinos: Number(kpis.destinos),
-                        paises: Number(kpis.paises),
-                        dias: Number(kpis.dias),
-                        notaMedia: kpis.notaMedia == null ? null : Number(kpis.notaMedia),
-                        avaliacoes: Number(kpis.avaliacoes)
-                    },
-                    destinos: r[1].map(function (d) {
-                        return { pais: d.pais, sigla: d.sigla, cidade: d.cidade, dias: Number(d.tempoEstadia) || 0 };
-                    }),
-                    distribuicao: distribuicao,
-                    avaliacoesMes: avaliacoesMes,
-                    top: r[4].map(function (t) {
-                        return { ponto: t.pontoTuristico || 'Avaliação em ' + t.cidade, cidade: t.cidade, pais: t.pais, nota: Number(t.nota) };
-                    }),
-                    notaPais: r[5].map(function (n) {
-                        return { pais: n.pais, media: Number(n.media), avaliacoes: Number(n.avaliacoes) };
-                    })
-                };
+                return { kpis: r[0], destinos: r[1], avaliacoesMes: r[2], top: r[3], notaPais: r[4] };
             });
         }
 
-
-        function limitarEstrela(valor) {
-            return Math.min(5, Math.max(1, Math.round(Number(valor))));
-        }
-
-        
+        // Agrupa os destinos por país, juntando as cidades e somando os dias.
         function paisesDosDestinos() {
             var mapa = {};
             dados.destinos.forEach(function (d) {
-                if (!mapa[d.pais]) mapa[d.pais] = { pais: d.pais, sigla: d.sigla, cidades: [], dias: 0 };
+                if (!mapa[d.pais]) {
+                    mapa[d.pais] = { pais: d.pais, sigla: d.sigla, cidades: [], dias: 0 };
+                }
                 mapa[d.pais].cidades.push(d.cidade);
-                mapa[d.pais].dias += d.dias;
+                mapa[d.pais].dias += Number(d.tempoEstadia) || 0;
             });
             return Object.keys(mapa).map(function (k) { return mapa[k]; });
         }
 
-        
         function exibirKpis() {
             var k = dados.kpis;
             document.getElementById('periodo').textContent = textoPeriodo();
@@ -239,44 +183,28 @@
             document.getElementById('kpiNota').textContent = k.notaMedia == null ? '–' : decimal(k.notaMedia);
         }
 
-        
         function exibirGraficoMes() {
-
-            var series = [5, 4, 3, 2, 1].map(function (estrela) {
-                var valores = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-                dados.avaliacoesMes.forEach(function (a) { if (a.estrelas == estrela) valores[a.mes] += a.quantidade; });
-                return { nome: estrela + '★', cor: CORES_NOTAS[estrela], valores: valores };
-            });
-
-            var total = somar(dados.avaliacoesMes.map(function (a) { return a.quantidade; }));
-            document.getElementById('resumoMesRotulo').textContent = 'Avaliações em ' + new Date().getFullYear();
-            document.getElementById('resumoMesValor').textContent = total;
-
-            legenda('legendaMes', series);
-            desenharGraficoMes('graficoMes', series, 'avaliações');
-        }
-
-
-        function ajustarLinhasDoGrafico() {
+            // O SQL devolve o mês como número (1 a 12): jan = posição 0 ... dez = posição 11.
             var porMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-            dados.avaliacoesMes.forEach(function (a) { porMes[a.mes] += a.quantidade; });
-            var maior = Math.max.apply(null, porMes);
-            PIXEL_LINHAS = Math.max(14, Math.ceil(maior / PIXEL_COLUNAS));
+            dados.avaliacoesMes.forEach(function (linha) {
+                porMes[linha.mes - 1] = Number(linha.quantidade);
+            });
+
+            document.getElementById('resumoMesRotulo').textContent = 'Avaliações em ' + new Date().getFullYear();
+            document.getElementById('resumoMesValor').textContent = somar(porMes);
+
+            desenharGraficoLinhaMes('graficoMes', porMes);
         }
 
-        
-
+        // Todo país avaliado tem destino cadastrado, então basta partir dos destinos
+        // e buscar a nota de cada um. Ordena pela maior nota.
         function linhasDaTabela() {
-            var paises = paisesDosDestinos();
-            var linhas = dados.notaPais.map(function (n, i) {
-                var p = paises.find(function (x) { return x.pais == n.pais; }) || { sigla: "", cidades: [], dias: 0 };
-                return { pais: n.pais, sigla: p.sigla, cidades: p.cidades, dias: p.dias, avaliacoes: n.avaliacoes, media: n.media, posicao: i };
-            });
-            paises.forEach(function (p) {
-                var jaTem = linhas.some(function (l) { return l.pais == p.pais; });
-                if (!jaTem) linhas.push({ pais: p.pais, sigla: p.sigla, cidades: p.cidades, dias: p.dias, avaliacoes: 0, media: null, posicao: null });
-            });
-            return linhas;
+            return paisesDosDestinos().map(function (p) {
+                var n = dados.notaPais.find(function (x) { return x.pais == p.pais; });
+                p.avaliacoes = n ? n.avaliacoes : 0;
+                p.media = n ? Number(n.media) : null;
+                return p;
+            }).sort(function (a, b) { return (b.media || 0) - (a.media || 0); });
         }
 
         function linkDoPais(pais) {
@@ -299,7 +227,6 @@
                     ? '–'
                     : '<span class="estrela-nota" aria-hidden="true">★</span> ' + decimal(l.media);
 
-
                 html += '<tr class="clicavel" data-link="' + link + '">'
                     + '<td class="num" style="text-align:left">' + (i + 1) + '</td>'
                     + '<td class="nome encolhe" title="' + seguro(l.cidades.join(', ')) + '"><span class="sigla">' + seguro(l.sigla) + '</span><a href="' + link + '">' + seguro(l.pais) + '</a></td>'
@@ -312,13 +239,14 @@
             corpo.innerHTML = html;
             corpo.querySelectorAll('tr.clicavel').forEach(function (tr) {
                 tr.addEventListener('click', function (e) {
-                    if (e.target.closest('a')) return;
+                    if (e.target.closest('a')) {
+                        return;
+                    }
                     window.location = tr.dataset.link;
                 });
             });
         }
 
-        
         function exibirTop() {
             var lista = document.getElementById('listaTop');
             if (dados.top.length == 0) {
@@ -328,9 +256,10 @@
 
             var html = '';
             dados.top.forEach(function (a, i) {
+                var ponto = a.pontoTuristico || 'Avaliação em ' + a.cidade;
                 html += '<li class="top-item">'
                     + '<span class="top-pos">' + (i + 1) + '</span>'
-                    + '<div><h3>' + seguro(a.ponto) + '</h3><p>' + seguro(a.cidade + ', ' + a.pais) + '</p></div>'
+                    + '<div><h3>' + seguro(ponto) + '</h3><p>' + seguro(a.cidade + ', ' + a.pais) + '</p></div>'
                     + estrelas(a.nota)
                     + '</li>';
             });
@@ -348,7 +277,6 @@
 
         var selo = document.getElementById('selo');
 
-
         carregarDoBanco()
             .then(function (resultado) {
                 dados = resultado;
@@ -356,7 +284,6 @@
 
                 exibirKpis();
                 exibirCarimbos();
-                ajustarLinhasDoGrafico();
                 exibirGraficoMes();
                 exibirTabela();
                 exibirTop();

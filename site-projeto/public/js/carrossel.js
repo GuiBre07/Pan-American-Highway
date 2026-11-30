@@ -91,7 +91,9 @@ function mostrarTexto(indice) {
 
 function avancar() {
   reiniciarBarra();
-  if (animando) return;
+  if (animando) {
+    return;
+  }
   animando = true;
 
   const antigo = cards[ordem[0]];
@@ -111,7 +113,9 @@ function avancar() {
 
 function voltar() {
   reiniciarBarra();
-  if (animando) return;
+  if (animando) {
+    return;
+  }
   animando = true;
 
   ordem.unshift(ordem.pop());

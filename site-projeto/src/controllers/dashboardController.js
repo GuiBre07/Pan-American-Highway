@@ -23,29 +23,6 @@ function buscarKpis(req, res) {
     });
 }
 
-function buscarDistribuicaoNotas(req, res) {
-    var idUsuario = Number(req.params.idUsuario);
-
-    if (!idValido(idUsuario)) {
-        res.status(400).send("Usuário inválido!");
-        return;
-    }
-
-    console.log(`Recuperando a distribuição de notas do usuário ${idUsuario}`);
-
-    dashboardModel.buscarDistribuicaoNotas(idUsuario).then(function (resultado) {
-        if (resultado.length > 0) {
-            res.status(200).json(resultado);
-        } else {
-            res.status(204).send("Nenhum resultado encontrado!");
-        }
-    }).catch(function (erro) {
-        console.log(erro);
-        console.log("Houve um erro ao buscar a distribuição de notas.", erro.sqlMessage);
-        res.status(500).json(erro.sqlMessage);
-    });
-}
-
 function buscarAvaliacoesMesPais(req, res) {
     var idUsuario = Number(req.params.idUsuario);
 
@@ -92,6 +69,29 @@ function buscarTopPontos(req, res) {
     });
 }
 
+function buscarPontosOrdenados(req, res) {
+    var idUsuario = Number(req.params.idUsuario);
+
+    if (!idValido(idUsuario)) {
+        res.status(400).send("Usuário inválido!");
+        return;
+    }
+
+    console.log(`Recuperando as avaliações ordenadas por nota do usuário ${idUsuario}`);
+
+    dashboardModel.buscarPontosOrdenados(idUsuario).then(function (resultado) {
+        if (resultado.length > 0) {
+            res.status(200).json(resultado);
+        } else {
+            res.status(204).send("Nenhum resultado encontrado!");
+        }
+    }).catch(function (erro) {
+        console.log(erro);
+        console.log("Houve um erro ao buscar as avaliações ordenadas.", erro.sqlMessage);
+        res.status(500).json(erro.sqlMessage);
+    });
+}
+
 function buscarNotaPorPais(req, res) {
     var idUsuario = Number(req.params.idUsuario);
 
@@ -117,8 +117,8 @@ function buscarNotaPorPais(req, res) {
 
 module.exports = {
     buscarKpis,
-    buscarDistribuicaoNotas,
     buscarAvaliacoesMesPais,
     buscarTopPontos,
+    buscarPontosOrdenados,
     buscarNotaPorPais
 };
