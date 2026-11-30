@@ -70,7 +70,7 @@
         <div class="dst-canhoto">
           <span class="etiqueta">Novo carimbo</span>
           <h2 id="titulo_form">Novo destino</h2>
-          <span class="dst-canhoto-num">4 campos · 1 minuto</span>
+          <span class="dst-canhoto-num">3 campos · 1 minuto</span>
           <span class="dst-codigo" aria-hidden="true"></span>
         </div>
 
@@ -82,15 +82,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             </div>
             <div id="erroPais" class="dst-erro"></div>
-          </div>
-
-          <div class="dst-campo dst-campo-sigla">
-            <label for="ipt_sigla">Sigla</label>
-            <div class="dst-entrada">
-              <input id="ipt_sigla" type="text" placeholder="PER" autocomplete="off"
-                     autocapitalize="characters" spellcheck="false" aria-describedby="erroSigla" />
-            </div>
-            <div id="erroSigla" class="dst-erro" aria-live="polite"></div>
           </div>
 
           <div class="dst-campo">
@@ -130,7 +121,7 @@
 
           <div class="dst-busca">
             <label for="ipt_busca" class="dst-so-leitor">Buscar destino</label>
-            <input id="ipt_busca" type="search" placeholder="Buscar país ou cidade" oninput="filtrarDestinos()" />
+            <input id="ipt_busca" type="search" placeholder="Buscar país ou cidade" oninput="mostrarDestinos()" />
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           </div>
         </div>
@@ -165,573 +156,479 @@
         <div id="lista_avaliacoes"></div>
       </div>
     </div>
+    <script>
+      let listaDestinos = [];
+      let listaAvaliacoes = [];
+      let destinoAberto = null;
+      let idEditando = null;
+      let notaEscolhida = 0;
+      let timerMensagem = null;
+
+      let iconeCalendario = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+
+      document.addEventListener("keydown", function (evento) {
+        if (evento.key == "Escape" && destinoAberto != null) {
+          fecharDestino();
+        }
+      });
+
+      function iniciarPagina() {
+        validarSessao();
+        carregarAvaliacoes().then(listarDestinos);
+      }
+
+
+      function buscarJson(url) {
+        return fetch(url).then(function (resposta) {
+          if (!resposta.ok) {
+            throw "status " + resposta.status;
+          }
+          return resposta.json();
+        });
+      }
+
+      function carregarAvaliacoes() {
+        return buscarJson(`/avaliacoes/listar/${sessionStorage.ID_USUARIO}`)
+          .then(function (avaliacoes) {
+            listaAvaliacoes = avaliacoes;
+          })
+          .catch(function (erro) {
+            console.log(`#ERRO ao carregar avaliações: ${erro}`);
+            listaAvaliacoes = [];
+          });
+      }
+
+      function listarDestinos() {
+        buscarJson(`/destinos/listar/${sessionStorage.ID_USUARIO}`)
+          .then(function (destinos) {
+            listaDestinos = destinos;
+            mostrarResumo();
+            mostrarDestinos();
+          })
+          .catch(function (erro) {
+            console.log(`#ERRO: ${erro}`);
+            lista_destinos.innerHTML = "";
+            estado_lista.style.display = "block";
+            estado_lista.innerHTML = "Não foi possível carregar os destinos.";
+          });
+      }
+
+
+      function avaliacoesDoDestino(idDestino) {
+        let resultado = [];
+        for (let i = 0; i < listaAvaliacoes.length; i++) {
+          if (listaAvaliacoes[i].fkDestino == idDestino) {
+            resultado.push(listaAvaliacoes[i]);
+          }
+        }
+        return resultado;
+      }
+
+      function mediaDoDestino(avaliacoes) {
+        let soma = 0;
+        for (let i = 0; i < avaliacoes.length; i++) {
+          soma += Number(avaliacoes[i].nota);
+        }
+        return soma / avaliacoes.length;
+      }
+
+      function textoResumo(avaliacoes) {
+        if (avaliacoes.length == 0) {
+          return "Sem avaliações";
+        }
+
+        let media = mediaDoDestino(avaliacoes).toFixed(1).replace(".", ",");
+        let palavra = "avaliações";
+        if (avaliacoes.length == 1) {
+          palavra = "avaliação";
+        }
+        return `★ ${media} · ${avaliacoes.length} ${palavra}`;
+      }
+
+      function textoEstadia(destino) {
+        if (!destino.tempoEstadia) {
+          return "Estadia não informada";
+        } else if (destino.tempoEstadia == 1) {
+          return "1 dia";
+        } else {
+          return destino.tempoEstadia + " dias";
+        }
+      }
+
+
+      function mostrarResumo() {
+        let dias = 0;
+        for (let i = 0; i < listaDestinos.length; i++) {
+          dias += Number(listaDestinos[i].tempoEstadia) || 0;
+        }
+
+        qtd_destinos.innerHTML = listaDestinos.length;
+        qtd_avaliacoes.innerHTML = listaAvaliacoes.length;
+        qtd_dias.innerHTML = dias;
+      }
+
+      function mostrarDestinos() {
+        if (listaDestinos.length == 0) {
+          lista_destinos.innerHTML = "";
+          estado_lista.style.display = "block";
+          estado_lista.innerHTML = `<p class="manuscrito">o passaporte está vazio</p>Cadastre o primeiro destino na passagem acima.`;
+          return;
+        }
+
+        let busca = ipt_busca.value.trim().toLowerCase();
+        let html = "";
+
+        for (let i = 0; i < listaDestinos.length; i++) {
+          let destino = listaDestinos[i];
+          let texto = (destino.pais + " " + destino.cidade).toLowerCase();
+
+          if (busca != "" && !texto.includes(busca)) {
+            continue;
+          }
+
+          let avaliacoes = avaliacoesDoDestino(destino.idDestino);
+          let classeSelo = "dst-selo";
+          if (avaliacoes.length == 0) {
+            classeSelo = "dst-selo vazio";
+          }
+
+          html += `
+            <li>
+              <button type="button" class="dst-carimbo vidro" onclick="abrirDestino(${i})">
+                <div class="dst-carimbo-topo">
+                  <span class="dst-pais">${destino.pais}</span>
+                  <span class="dst-num" aria-hidden="true"></span>
+                </div>
+                <p class="dst-cidade">${destino.cidade}</p>
+                <div class="dst-rota" aria-hidden="true"><i></i></div>
+                <div class="dst-rodape-carimbo">
+                  <span class="dst-dias">${iconeCalendario}${textoEstadia(destino)}</span>
+                  <span class="${classeSelo}">${textoResumo(avaliacoes)}</span>
+                </div>
+              </button>
+            </li>`;
+        }
+
+        lista_destinos.innerHTML = html;
+
+        if (html == "") {
+          estado_lista.style.display = "block";
+          estado_lista.innerHTML = "Nenhum destino encontrado para essa busca.";
+        } else {
+          estado_lista.style.display = "none";
+        }
+      }
+
+
+      function abrirDestino(indice) {
+        destinoAberto = listaDestinos[indice];
+        idEditando = null;
+
+        modal_pais.innerHTML = destinoAberto.pais;
+        modal_cidade.innerHTML = destinoAberto.cidade;
+        modal_estadia.innerHTML = textoEstadia(destinoAberto);
+
+        mostrarAvaliacoes();
+
+        modal_destino.classList.add("aberto");
+        document.body.style.overflow = "hidden";
+      }
+
+      function fecharDestino() {
+        destinoAberto = null;
+        idEditando = null;
+        modal_destino.classList.remove("aberto");
+        document.body.style.overflow = "";
+      }
+
+      function fecharAoClicarFora(evento) {
+        if (evento.target == modal_destino) {
+          fecharDestino();
+        }
+      }
+
+      function mostrarAvaliacoes() {
+        let avaliacoes = avaliacoesDoDestino(destinoAberto.idDestino);
+        let avaliacaoEditada = null;
+        let html = "";
+
+        modal_media.innerHTML = textoResumo(avaliacoes);
+        modal_media.className = "dst-selo";
+        if (avaliacoes.length == 0) {
+          modal_media.className = "dst-selo vazio";
+        }
+
+        for (let i = 0; i < avaliacoes.length; i++) {
+          if (avaliacoes[i].idComentario == idEditando) {
+            html += htmlFormulario(true);
+            avaliacaoEditada = avaliacoes[i];
+          } else {
+            html += htmlAvaliada(avaliacoes[i]);
+          }
+        }
+
+        if (idEditando == null) {
+          html += htmlFormulario(false);
+        }
+
+        lista_avaliacoes.innerHTML = html;
+
+        notaEscolhida = 0;
+        if (avaliacaoEditada != null) {
+          ipt_ponto.value = avaliacaoEditada.pontoTuristico;
+          txt_comentario.value = avaliacaoEditada.comentario || "";
+          notaEscolhida = Number(avaliacaoEditada.nota);
+        }
+
+        pintarEstrelas();
+      }
+
+      function htmlAvaliada(avaliacao) {
+        let nota = Number(avaliacao.nota);
+        let comentario = avaliacao.comentario || "Sem comentário.";
+
+        let estrelas = "";
+        for (let i = 1; i <= 5; i++) {
+          if (i <= nota) {
+            estrelas += `<span class="ativa">★</span>`;
+          } else {
+            estrelas += `<span>★</span>`;
+          }
+        }
+
+        return `
+          <div class="dst-avaliacao">
+            <div>
+              <span class="dst-mini-rotulo">Ponto turístico</span>
+              <p class="dst-ponto">${avaliacao.pontoTuristico}</p>
+              <p class="dst-data">${avaliacao.data}</p>
+            </div>
+            <div>
+              <div class="dst-linha-nota">
+                <span class="dst-mini-rotulo" style="margin:0">Nota</span>
+                <span class="dst-estrelas-fixas" aria-label="${nota} de 5 estrelas">${estrelas}</span>
+              </div>
+              <p class="dst-comentario">${comentario}</p>
+            </div>
+            <div class="dst-acoes-avaliacao">
+              <button type="button" class="botao botao-contorno" onclick="editarAvaliacao(${avaliacao.idComentario})">Editar</button>
+            </div>
+          </div>`;
+      }
+
+      function htmlFormulario(editando) {
+        let classe = "dst-avaliacao";
+        let rotulo = "Novo ponto turístico";
+        if (editando) {
+          classe = "dst-avaliacao editando";
+          rotulo = "Ponto turístico";
+        }
+
+        let estrelas = "";
+        for (let i = 1; i <= 5; i++) {
+          estrelas += `<button type="button" id="estrela_${i}" class="dst-estrela" onclick="escolherNota(${i})" aria-label="${i} de 5 estrelas">★</button>`;
+        }
+
+        return `
+          <div id="div_formulario" class="${classe}" oninput="ativarFormulario()">
+            <div>
+              <label for="ipt_ponto" class="dst-mini-rotulo">${rotulo}</label>
+              <input id="ipt_ponto" class="dst-ipt-ponto" type="text" maxlength="80" placeholder="Ex.: Machu Picchu" />
+            </div>
+            <div>
+              <div class="dst-linha-nota">
+                <span class="dst-mini-rotulo" style="margin:0">Nota</span>
+                <span>${estrelas}</span>
+              </div>
+              <label for="txt_comentario" class="dst-mini-rotulo">Comentário</label>
+              <textarea id="txt_comentario" class="dst-txt-comentario" maxlength="500"
+                        placeholder="Conte como foi sua experiência neste lugar..."></textarea>
+            </div>
+            <div class="dst-acoes-avaliacao">
+              <button type="button" class="botao" onclick="salvarAvaliacao()">Salvar</button>
+              <button type="button" class="botao botao-contorno" onclick="descartarEdicao()">Descartar</button>
+            </div>
+          </div>`;
+      }
+
+      function editarAvaliacao(idComentario) {
+        idEditando = idComentario;
+        mostrarAvaliacoes();
+      }
+
+      function descartarEdicao() {
+        idEditando = null;
+        mostrarAvaliacoes();
+      }
+
+      function escolherNota(nota) {
+        notaEscolhida = nota;
+        ativarFormulario();
+        pintarEstrelas();
+      }
+
+      function pintarEstrelas() {
+        for (let i = 1; i <= 5; i++) {
+          document.getElementById("estrela_" + i).classList.toggle("ativa", i <= notaEscolhida);
+        }
+      }
+
+      function ativarFormulario() {
+        div_formulario.classList.add("editando");
+      }
+
+      function salvarAvaliacao() {
+        if (!verificarLogin()) {
+          return;
+        }
+
+        let ponto = ipt_ponto.value.trim();
+        let comentario = txt_comentario.value.trim();
+
+        if (notaEscolhida < 1) {
+          mostrarMensagem("Escolha uma nota de 1 a 5 estrelas.");
+          return;
+        }
+
+        if (ponto == "") {
+          mostrarMensagem("Informe o nome do ponto turístico.");
+          return;
+        }
+
+        let url = "/avaliacoes/cadastrar";
+        let metodo = "POST";
+        if (idEditando != null) {
+          url = "/avaliacoes/editar/" + idEditando;
+          metodo = "PUT";
+        }
+
+        fetch(url, {
+          method: metodo,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            idUsuarioServer: sessionStorage.ID_USUARIO,
+            idDestinoServer: destinoAberto.idDestino,
+            notaServer: notaEscolhida,
+            pontoTuristicoServer: ponto,
+            comentarioServer: comentario,
+          }),
+        })
+          .then(function (resposta) {
+            if (resposta.ok) {
+              mostrarMensagem("Avaliação de " + ponto + " salva!");
+              idEditando = null;
+
+              carregarAvaliacoes().then(function () {
+                mostrarAvaliacoes();
+                listarDestinos();
+              });
+            } else {
+              tratarFalha(resposta, "Erro ao salvar: ");
+            }
+          })
+          .catch(function (erro) {
+            console.log(`#ERRO: ${erro}`);
+            mostrarMensagem("Não foi possível conectar ao servidor.");
+          });
+      }
+
+
+      function marcarErro(campo, divErro, mensagem) {
+        divErro.className = "dst-erro";
+        divErro.innerHTML = mensagem;
+        if (mensagem == "") {
+          campo.removeAttribute("aria-invalid");
+        } else {
+          campo.setAttribute("aria-invalid", "true");
+        }
+      }
+
+      function cadastrarDestino() {
+        if (!verificarLogin()) {
+          return;
+        }
+
+        let pais = ipt_pais.value.trim();
+        let cidade = ipt_cidade.value.trim();
+        let estadia = ipt_estadia.value.trim();
+
+        let erroDoPais = "";
+        let erroDaCidade = "";
+        let erroDaEstadia = "";
+
+        if (pais == "") {
+          erroDoPais = "Informe o país";
+        }
+
+        if (cidade == "") {
+          erroDaCidade = "Informe a cidade";
+        }
+
+        if (estadia == "") {
+          erroDaEstadia = "Informe quantos dias ficou";
+        } else if (!Number.isInteger(Number(estadia)) || Number(estadia) < 1) {
+          erroDaEstadia = "Use um número inteiro maior que 0";
+        }
+
+        marcarErro(ipt_pais, erroPais, erroDoPais);
+        marcarErro(ipt_cidade, erroCidade, erroDaCidade);
+        marcarErro(ipt_estadia, erroEstadia, erroDaEstadia);
+        if (erroDoPais != "" || erroDaCidade != "" || erroDaEstadia != "") {
+          return;
+        }
+
+        aguardar();
+
+        fetch("/destinos/cadastrar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paisServer: pais,
+            cidadeServer: cidade,
+            tempoEstadiaServer: Number(estadia),
+            idUsuarioServer: sessionStorage.ID_USUARIO,
+          }),
+        })
+          .then(function (resposta) {
+            finalizarAguardar();
+
+            if (resposta.ok) {
+              mostrarMensagem("Destino cadastrado com sucesso!");
+              ipt_pais.value = "";
+              ipt_cidade.value = "";
+              ipt_estadia.value = "";
+              listarDestinos();
+            } else {
+              tratarFalha(resposta, "Erro ao cadastrar destino: ");
+            }
+          })
+          .catch(function (erro) {
+            console.log(`#ERRO: ${erro}`);
+            finalizarAguardar();
+            mostrarMensagem("Não foi possível conectar ao servidor.");
+          });
+      }
+
+
+      function tratarFalha(resposta, inicioDaMensagem) {
+        if (resposta.status == 401) {
+          sessionStorage.clear();
+          window.location.replace("/login.html");
+        } else {
+          resposta.text().then(function (texto) {
+            mostrarMensagem(inicioDaMensagem + texto);
+          });
+        }
+      }
+
+      function mostrarMensagem(texto) {
+        cardErro.style.display = "flex";
+        mensagem_erro.innerHTML = texto;
+        clearTimeout(timerMensagem);
+        timerMensagem = setTimeout(function () {
+          cardErro.style.display = "none";
+        }, 3000);
+      }
+    </script>
   </body>
 </html>
-
-<script>
-  var listaDestinos = [];
-  var listaAvaliacoes = [];
-  var destinoAberto = null;
-  var idEditando = null;
-  var notaEscolhida = 0;
-
-  var iconeCalendario = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
-
-  function iniciarPagina() {
-    validarSessao();
-    carregarAvaliacoes().then(listarDestinos);
-  }
-
-  document.addEventListener("keydown", function (evento) {
-    if (evento.key == "Escape" && destinoAberto != null) {
-      fecharDestino();
-    }
-  });
-
-  function carregarAvaliacoes() {
-    return fetch(`/avaliacoes/listar/${sessionStorage.ID_USUARIO}`)
-      .then(function (resposta) {
-        if (resposta.ok) {
-          return resposta.json();
-        } else {
-          throw "status " + resposta.status;
-        }
-      })
-      .then(function (avaliacoes) {
-        listaAvaliacoes = avaliacoes;
-      })
-      .catch(function (erro) {
-        console.log(`#ERRO ao carregar avaliações: ${erro}`);
-        listaAvaliacoes = [];
-      });
-  }
-
-  function listarDestinos() {
-    fetch(`/destinos/listar/${sessionStorage.ID_USUARIO}`)
-      .then(function (resposta) {
-        if (resposta.ok) {
-          return resposta.json();
-        } else {
-          throw "status " + resposta.status;
-        }
-      })
-      .then(function (destinos) {
-        listaDestinos = destinos;
-        atualizarResumo();
-        filtrarDestinos();
-      })
-      .catch(function (erro) {
-        console.log(`#ERRO: ${erro}`);
-        lista_destinos.innerHTML = "";
-        estado_lista.style.display = "block";
-        estado_lista.innerHTML = "Não foi possível carregar os destinos.";
-      });
-  }
-
-  function avaliacoesDoDestino(idDestino) {
-    var resultado = [];
-
-    for (var i = 0; i < listaAvaliacoes.length; i++) {
-      if (listaAvaliacoes[i].fkDestino == idDestino) {
-        resultado.push(listaAvaliacoes[i]);
-      }
-    }
-
-    return resultado;
-  }
-
-  function mediaDoDestino(avaliacoes) {
-    if (avaliacoes.length == 0) {
-      return 0;
-    }
-
-    var soma = 0;
-    for (var i = 0; i < avaliacoes.length; i++) {
-      soma += Number(avaliacoes[i].nota);
-    }
-
-    return soma / avaliacoes.length;
-  }
-
-  function textoResumo(avaliacoes) {
-    if (avaliacoes.length == 0) {
-      return "Sem avaliações";
-    }
-
-    var media = mediaDoDestino(avaliacoes).toFixed(1).replace(".", ",");
-    var palavra = avaliacoes.length == 1 ? "avaliação" : "avaliações";
-    return `★ ${media} · ${avaliacoes.length} ${palavra}`;
-  }
-
-  function textoEstadia(destino) {
-    if (!destino.tempoEstadia) {
-      return "Estadia não informada";
-    } else if (destino.tempoEstadia == 1) {
-      return "1 dia";
-    } else {
-      return destino.tempoEstadia + " dias";
-    }
-  }
-
-  function atualizarResumo() {
-    var dias = 0;
-    for (var i = 0; i < listaDestinos.length; i++) {
-      dias += Number(listaDestinos[i].tempoEstadia) || 0;
-    }
-
-    qtd_destinos.innerHTML = listaDestinos.length;
-    qtd_avaliacoes.innerHTML = listaAvaliacoes.length;
-    qtd_dias.innerHTML = dias;
-  }
-
-  function filtrarDestinos() {
-    var termo = ipt_busca.value.trim().toLowerCase();
-    renderizarDestinos(termo);
-  }
-
-  function renderizarDestinos(termo) {
-    if (listaDestinos.length == 0) {
-      lista_destinos.innerHTML = "";
-      estado_lista.style.display = "block";
-      estado_lista.innerHTML = `<p class="manuscrito">o passaporte está vazio</p>Cadastre o primeiro destino na passagem acima.`;
-      return;
-    }
-
-    var html = "";
-
-    for (var i = 0; i < listaDestinos.length; i++) {
-      var destino = listaDestinos[i];
-      var texto = (destino.pais + " " + destino.cidade).toLowerCase();
-
-      if (termo && texto.indexOf(termo) == -1) {
-        continue;
-      }
-
-      var avaliacoes = avaliacoesDoDestino(destino.idDestino);
-      var classeSelo = avaliacoes.length == 0 ? "dst-selo vazio" : "dst-selo";
-
-      html += `
-        <li>
-          <button type="button" class="dst-carimbo vidro" onclick="abrirDestino(${i})">
-            <div class="dst-carimbo-topo">
-              <span class="dst-pais">${destino.pais}</span>
-              <span class="dst-num" aria-hidden="true"></span>
-            </div>
-            <p class="dst-cidade">${destino.cidade}</p>
-            <div class="dst-rota" aria-hidden="true"><i></i></div>
-            <div class="dst-rodape-carimbo">
-              <span class="dst-dias">${iconeCalendario}${textoEstadia(destino)}</span>
-              <span class="${classeSelo}">${textoResumo(avaliacoes)}</span>
-            </div>
-          </button>
-        </li>
-      `;
-    }
-
-    lista_destinos.innerHTML = html;
-
-    if (html == "") {
-      estado_lista.style.display = "block";
-      estado_lista.innerHTML = "Nenhum destino encontrado para essa busca.";
-    } else {
-      estado_lista.style.display = "none";
-    }
-  }
-
-  function abrirDestino(indice) {
-    destinoAberto = listaDestinos[indice];
-    idEditando = null;
-
-    modal_pais.innerHTML = destinoAberto.pais;
-    modal_cidade.innerHTML = destinoAberto.cidade;
-    modal_estadia.innerHTML = textoEstadia(destinoAberto);
-
-    renderizarAvaliacoes();
-
-    modal_destino.classList.add("aberto");
-    document.body.style.overflow = "hidden";
-  }
-
-  function fecharDestino() {
-    destinoAberto = null;
-    idEditando = null;
-    modal_destino.classList.remove("aberto");
-    document.body.style.overflow = "";
-  }
-
-  function fecharAoClicarFora(evento) {
-    if (evento.target == modal_destino) {
-      fecharDestino();
-    }
-  }
-
-  function renderizarAvaliacoes() {
-    var avaliacoes = avaliacoesDoDestino(destinoAberto.idDestino);
-    var avaliacaoEditada = null;
-    var html = "";
-
-    modal_media.innerHTML = textoResumo(avaliacoes);
-    modal_media.className = avaliacoes.length == 0 ? "dst-selo vazio" : "dst-selo";
-
-    for (var i = 0; i < avaliacoes.length; i++) {
-      if (avaliacoes[i].idComentario == idEditando) {
-        html += htmlFormulario(true);
-        avaliacaoEditada = avaliacoes[i];
-      } else {
-        html += htmlAvaliada(avaliacoes[i]);
-      }
-    }
-
-    if (idEditando == null) {
-      html += htmlFormulario(false);
-    }
-
-    lista_avaliacoes.innerHTML = html;
-
-    if (avaliacaoEditada != null) {
-      ipt_ponto.value = avaliacaoEditada.pontoTuristico;
-      txt_comentario.value = avaliacaoEditada.comentario || "";
-      notaEscolhida = Number(avaliacaoEditada.nota);
-    } else {
-      notaEscolhida = 0;
-    }
-
-    pintarEstrelas();
-  }
-
-  function htmlEstrelas(nota) {
-    var html = "";
-
-    for (var i = 1; i <= 5; i++) {
-      if (i <= nota) {
-        html += `<span class="ativa">★</span>`;
-      } else {
-        html += `<span>★</span>`;
-      }
-    }
-
-    return html;
-  }
-
-  function htmlAvaliada(avaliacao) {
-    var nota = Number(avaliacao.nota);
-    var comentario = avaliacao.comentario || "Sem comentário.";
-
-    return `
-      <div class="dst-avaliacao">
-        <div>
-          <span class="dst-mini-rotulo">Ponto turístico</span>
-          <p class="dst-ponto">${avaliacao.pontoTuristico}</p>
-          <p class="dst-data">${avaliacao.data}</p>
-        </div>
-        <div>
-          <div class="dst-linha-nota">
-            <span class="dst-mini-rotulo" style="margin:0">Nota</span>
-            <span class="dst-estrelas-fixas" aria-label="${nota} de 5 estrelas">${htmlEstrelas(nota)}</span>
-          </div>
-          <p class="dst-comentario">${comentario}</p>
-        </div>
-        <div class="dst-acoes-avaliacao">
-          <button type="button" class="botao botao-contorno" onclick="editarAvaliacao(${avaliacao.idComentario})">Editar</button>
-        </div>
-      </div>
-    `;
-  }
-
-  function htmlFormulario(editando) {
-    var classe = "dst-avaliacao";
-    var rotulo = "Novo ponto turístico";
-
-    if (editando) {
-      classe = "dst-avaliacao editando";
-      rotulo = "Ponto turístico";
-    }
-
-    var estrelas = "";
-    for (var i = 1; i <= 5; i++) {
-      estrelas += `<button type="button" id="estrela_${i}" class="dst-estrela" onclick="escolherNota(${i})" aria-label="${i} de 5 estrelas">★</button>`;
-    }
-
-    return `
-      <div id="div_formulario" class="${classe}" oninput="ativarFormulario()">
-        <div>
-          <label for="ipt_ponto" class="dst-mini-rotulo">${rotulo}</label>
-          <input id="ipt_ponto" class="dst-ipt-ponto" type="text" maxlength="80" placeholder="Ex.: Machu Picchu" />
-        </div>
-        <div>
-          <div class="dst-linha-nota">
-            <span class="dst-mini-rotulo" style="margin:0">Nota</span>
-            <span>${estrelas}</span>
-          </div>
-          <label for="txt_comentario" class="dst-mini-rotulo">Comentário</label>
-          <textarea id="txt_comentario" class="dst-txt-comentario" maxlength="500"
-                    placeholder="Conte como foi sua experiência neste lugar..."></textarea>
-        </div>
-        <div class="dst-acoes-avaliacao">
-          <button type="button" class="botao" onclick="salvarAvaliacao()">Salvar</button>
-          <button type="button" class="botao botao-contorno" onclick="descartarEdicao()">Descartar</button>
-        </div>
-      </div>
-    `;
-  }
-
-  function editarAvaliacao(idComentario) {
-    idEditando = idComentario;
-    renderizarAvaliacoes();
-  }
-
-  function descartarEdicao() {
-    idEditando = null;
-    renderizarAvaliacoes();
-  }
-
-  function escolherNota(nota) {
-    notaEscolhida = nota;
-    ativarFormulario();
-    pintarEstrelas();
-  }
-
-  function pintarEstrelas() {
-    for (var i = 1; i <= 5; i++) {
-      var estrela = document.getElementById("estrela_" + i);
-
-      if (i <= notaEscolhida) {
-        estrela.classList.add("ativa");
-      } else {
-        estrela.classList.remove("ativa");
-      }
-    }
-  }
-
-  function ativarFormulario() {
-    div_formulario.classList.add("editando");
-  }
-
-  function salvarAvaliacao() {
-    if (!verificarLogin()) {
-      return false;
-    }
-
-    var pontoVar = ipt_ponto.value.trim();
-    var comentarioVar = txt_comentario.value.trim();
-    var idUsuarioVar = sessionStorage.ID_USUARIO;
-
-    if (notaEscolhida < 1) {
-      mostrarMensagem("Escolha uma nota de 1 a 5 estrelas.");
-      return false;
-    }
-
-    if (pontoVar == "") {
-      mostrarMensagem("Informe o nome do ponto turístico.");
-      return false;
-    }
-
-    var url = "/avaliacoes/cadastrar";
-    var metodo = "POST";
-
-    if (idEditando != null) {
-      url = "/avaliacoes/editar/" + idEditando;
-      metodo = "PUT";
-    }
-
-    fetch(url, {
-      method: metodo,
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        idUsuarioServer: idUsuarioVar,
-        idDestinoServer: destinoAberto.idDestino,
-        notaServer: notaEscolhida,
-        pontoTuristicoServer: pontoVar,
-        comentarioServer: comentarioVar,
-      }),
-    })
-      .then(function (resposta) {
-        if (resposta.ok) {
-          mostrarMensagem("Avaliação de " + pontoVar + " salva!");
-          idEditando = null;
-
-          carregarAvaliacoes().then(function () {
-            renderizarAvaliacoes();
-            listarDestinos();
-          });
-        } else if (resposta.status == 401) {
-          sessionStorage.clear();
-          window.location.replace("/login.html");
-        } else {
-          resposta.text().then(function (texto) {
-            mostrarMensagem("Erro ao salvar: " + texto);
-          });
-        }
-      })
-      .catch(function (erro) {
-        console.log(`#ERRO: ${erro}`);
-        mostrarMensagem("Não foi possível conectar ao servidor.");
-      });
-
-    return false;
-  }
-
-
-  function chavePais(nome) {
-    return String(nome).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
-  }
-
-  function siglaJaCadastrada(pais) {
-    var chave = chavePais(pais);
-    for (var i = 0; i < listaDestinos.length; i++) {
-      if (chavePais(listaDestinos[i].pais) == chave && listaDestinos[i].sigla) {
-        return listaDestinos[i].sigla;
-      }
-    }
-    return null;
-  }
-
-  function atualizarSigla() {
-    var sigla = siglaJaCadastrada(ipt_pais.value);
-
-    if (sigla != null) {
-      ipt_sigla.value = sigla;
-      ipt_sigla.readOnly = true;
-      ipt_sigla.dataset.auto = "true";
-      erroSigla.className = "dst-erro dst-dica";
-      erroSigla.innerHTML = "Já registrada";
-      ipt_sigla.removeAttribute("aria-invalid");
-    } else if (ipt_sigla.dataset.auto == "true") {
-      ipt_sigla.value = "";
-      ipt_sigla.readOnly = false;
-      delete ipt_sigla.dataset.auto;
-      erroSigla.className = "dst-erro";
-      erroSigla.innerHTML = "";
-    }
-  }
-
-  function formatarSigla() {
-    ipt_sigla.value = ipt_sigla.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3);
-  }
-
-  ipt_pais.addEventListener("input", atualizarSigla);
-  ipt_sigla.addEventListener("input", formatarSigla);
-
-  function limparSigla() {
-    ipt_sigla.value = "";
-    ipt_sigla.readOnly = false;
-    delete ipt_sigla.dataset.auto;
-    erroSigla.className = "dst-erro";
-    erroSigla.innerHTML = "";
-  }
-
-  function marcarErro(campo, divErro, mensagem) {
-    divErro.className = "dst-erro";
-    divErro.innerHTML = mensagem;
-    if (mensagem == "") {
-      campo.removeAttribute("aria-invalid");
-    } else {
-      campo.setAttribute("aria-invalid", "true");
-    }
-  }
-
-  function cadastrarDestino() {
-    if (!verificarLogin()) {
-      return false;
-    }
-
-    var paisVar = ipt_pais.value.trim();
-    var siglaVar = ipt_sigla.value.trim().toUpperCase();
-    var cidadeVar = ipt_cidade.value.trim();
-    var estadiaVar = ipt_estadia.value.trim();
-    var idUsuarioVar = sessionStorage.ID_USUARIO;
-    var flagError = false;
-
-    if (paisVar == "") {
-      marcarErro(ipt_pais, erroPais, "Informe o país");
-      flagError = true;
-    } else {
-      marcarErro(ipt_pais, erroPais, "");
-    }
-
-    if (!/^[A-Z]{3}$/.test(siglaVar)) {
-      marcarErro(ipt_sigla, erroSigla, "Use 3 letras");
-      flagError = true;
-    } else if (ipt_sigla.dataset.auto != "true") {
-      marcarErro(ipt_sigla, erroSigla, "");
-    }
-
-    if (cidadeVar == "") {
-      marcarErro(ipt_cidade, erroCidade, "Informe a cidade");
-      flagError = true;
-    } else {
-      marcarErro(ipt_cidade, erroCidade, "");
-    }
-
-    if (estadiaVar == "") {
-      marcarErro(ipt_estadia, erroEstadia, "Informe quantos dias ficou");
-      flagError = true;
-    } else if (!Number.isInteger(Number(estadiaVar)) || Number(estadiaVar) < 1) {
-      marcarErro(ipt_estadia, erroEstadia, "Use um número inteiro maior que 0");
-      flagError = true;
-    } else {
-      marcarErro(ipt_estadia, erroEstadia, "");
-    }
-
-    if (flagError) {
-      return false;
-    }
-
-    aguardar();
-
-    fetch("/destinos/cadastrar", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        paisServer: paisVar,
-        siglaServer: siglaVar,
-        cidadeServer: cidadeVar,
-        tempoEstadiaServer: Number(estadiaVar),
-        idUsuarioServer: idUsuarioVar,
-      }),
-    })
-      .then(function (resposta) {
-        finalizarAguardar();
-
-        if (resposta.ok) {
-          mostrarMensagem("Destino cadastrado com sucesso!");
-          ipt_pais.value = "";
-          limparSigla();
-          ipt_cidade.value = "";
-          ipt_estadia.value = "";
-          listarDestinos();
-        } else if (resposta.status == 401) {
-          sessionStorage.clear();
-          window.location.replace("/login.html");
-        } else {
-          resposta.text().then(function (texto) {
-            mostrarMensagem("Erro ao cadastrar destino: " + texto);
-          });
-        }
-      })
-      .catch(function (erro) {
-        console.log(`#ERRO: ${erro}`);
-        finalizarAguardar();
-        mostrarMensagem("Não foi possível conectar ao servidor.");
-      });
-
-    return false;
-  }
-
-  var timerMensagem = null;
-
-  function mostrarMensagem(texto) {
-    cardErro.style.display = "flex";
-    mensagem_erro.innerHTML = texto;
-    clearTimeout(timerMensagem);
-    timerMensagem = setTimeout(sumirMensagem, 3000);
-  }
-
-  function sumirMensagem() {
-    cardErro.style.display = "none";
-  }
-</script>

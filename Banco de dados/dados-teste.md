@@ -1,6 +1,6 @@
 # Dados de teste (ambiente local)
 
-Recriados via API em 29/11/2026 (o banco tinha sido recriado com a coluna `sigla` de 3 letras e estava vazio), com a API rodando em http://localhost:3333.
+Recriados via API em 29/11/2026, com a API rodando em http://localhost:3333.
 
 ## Usuário de teste (tabelas `cadastro` + `login`)
 
@@ -14,20 +14,20 @@ Recriados via API em 29/11/2026 (o banco tinha sido recriado com a coluna `sigla
 
 ## Destinos de teste (tabela `destino`)
 
-| idDestino | País | Sigla | Cidade | Tempo de estadia |
-|-----------|------|-------|--------|------------------|
-| 1 | Peru | PER | Cusco | 5 dias |
-| 2 | Chile | CHL | Santiago | 4 dias |
-| 3 | Japão | JPN | Tóquio | 6 dias |
-| 4 | Japão | JPN | Kyoto | 4 dias |
-| 5 | Itália | ITA | Roma | 5 dias |
-| 6 | Itália | ITA | Florença | 3 dias |
-| 7 | Marrocos | MAR | Marrakech | 4 dias |
-| 8 | Marrocos | MAR | Fez | 2 dias |
-| 9 | Austrália | AUS | Sydney | 7 dias |
-| 10 | Austrália | AUS | Melbourne | 3 dias |
-| 11 | Canadá | CAN | Vancouver | 10 dias |
-| 12 | Canadá | CAN | Toronto | 3 dias |
+| idDestino | País | Cidade | Tempo de estadia |
+|-----------|------|--------|------------------|
+| 1 | Peru | Cusco | 5 dias |
+| 2 | Chile | Santiago | 4 dias |
+| 3 | Japão | Tóquio | 6 dias |
+| 4 | Japão | Kyoto | 4 dias |
+| 5 | Itália | Roma | 5 dias |
+| 6 | Itália | Florença | 3 dias |
+| 7 | Marrocos | Marrakech | 4 dias |
+| 8 | Marrocos | Fez | 2 dias |
+| 9 | Austrália | Sydney | 7 dias |
+| 10 | Austrália | Melbourne | 3 dias |
+| 11 | Canadá | Vancouver | 10 dias |
+| 12 | Canadá | Toronto | 3 dias |
 
 ## Avaliações de teste (tabela `comentario`, criadas pela tela)
 

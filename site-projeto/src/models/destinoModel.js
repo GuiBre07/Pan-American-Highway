@@ -8,17 +8,17 @@ function buscarUsuario(idUsuario) {
     return database.executar(instrucaoSql, "select", [idUsuario]);
 }
 
-function cadastrar(pais, sigla, cidade, tempoEstadia, idUsuario) {
+function cadastrar(pais, cidade, tempoEstadia, idUsuario) {
     var instrucaoSql = `
-        INSERT INTO destino (pais, sigla, cidade, tempoEstadia, fkCadastro) VALUES (?, ?, ?, ?, ?);
+        INSERT INTO destino (pais, cidade, tempoEstadia, fkCadastro) VALUES (?, ?, ?, ?);
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql, "insert", [pais, sigla, cidade, tempoEstadia, idUsuario]);
+    return database.executar(instrucaoSql, "insert", [pais, cidade, tempoEstadia, idUsuario]);
 }
 
 function listar(idUsuario) {
     var instrucaoSql = `
-        SELECT idDestino, pais, sigla, cidade, tempoEstadia FROM destino WHERE fkCadastro = ? ORDER BY pais, cidade;
+        SELECT idDestino, pais, cidade, tempoEstadia FROM destino WHERE fkCadastro = ? ORDER BY pais, cidade;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql, "select", [idUsuario]);

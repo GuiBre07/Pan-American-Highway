@@ -846,27 +846,6 @@ select {
     background-size: 100% 1px;
 }
 
-.sigla {
-    display: inline-grid;
-    place-items: center;
-    width: 42px;
-    height: 22px;
-    margin-right: 10px;
-    border: 1.5px solid var(--texto-mudo);
-    border-radius: 50%;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--texto);
-    transition: border-color .15s ease, color .15s ease;
-}
-
-.tabela tr:hover .sigla {
-    border-color: var(--fucsia-claro);
-    color: var(--fucsia-claro);
-}
-
 .estrelas {
     font-size: 14px;
     letter-spacing: 1px;
@@ -1053,88 +1032,6 @@ select {
     flex-wrap: wrap;
 }
 
-.carimbos {
-    display: flex;
-    align-items: center;
-    margin: 0 auto 0 18px;
-    padding: 0 0 0 10px;
-    list-style: none;
-}
-
-.carimbos li + li {
-    margin-left: -10px;
-}
-
-.carimbo {
-    --giro: -8deg;
-    --cor: var(--fucsia-claro);
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 54px;
-    height: 54px;
-    padding: 0;
-    border: 2px solid var(--cor);
-    border-radius: 50%;
-    background: rgba(44, 46, 57, 0.85);
-    box-shadow: inset 0 0 0 3px rgba(44, 46, 57, 0.85), inset 0 0 0 4.5px var(--cor);
-    color: var(--cor);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0;
-    transform: rotate(var(--giro));
-    opacity: 0.88;
-    cursor: pointer;
-    transition: transform .2s var(--suave), opacity .15s ease, background-color .15s ease;
-}
-
-.carimbo::before,
-.carimbo::after {
-    position: absolute;
-    left: 0;
-    right: 0;
-    font-size: 6.5px;
-    letter-spacing: 0.14em;
-    text-align: center;
-}
-
-.carimbo::before {
-    content: "★ ★ ★";
-    top: 9px;
-}
-
-.carimbo::after {
-    content: "entrada";
-    bottom: 9px;
-    text-transform: uppercase;
-}
-
-.carimbos li:nth-child(5n+2) .carimbo { --giro: 7deg; --cor: var(--texto-suave); }
-.carimbos li:nth-child(5n+3) .carimbo { --giro: -3deg; --cor: #F9A8C6; }
-.carimbos li:nth-child(5n+4) .carimbo { --giro: 10deg; --cor: var(--texto-suave); }
-.carimbos li:nth-child(5n+5) .carimbo { --giro: -12deg; --cor: var(--fucsia-claro); }
-
-.carimbo:hover,
-.carimbo:focus-visible {
-    z-index: 2;
-    transform: rotate(0) translateY(-3px) scale(1.08);
-    opacity: 1;
-}
-
-.carimbo:active {
-    transform: rotate(0) scale(0.96);
-}
-
-.carimbo[aria-pressed="true"] {
-    z-index: 1;
-    --cor: #fff;
-    background: var(--fucsia);
-    box-shadow: inset 0 0 0 3px var(--fucsia), inset 0 0 0 4.5px #fff;
-    opacity: 1;
-}
-
 .entra {
     animation: entrar .6s var(--suave) both;
     animation-delay: calc(var(--i, 0) * 60ms);
@@ -1212,10 +1109,6 @@ select {
         height: 28px;
     }
 
-    .sigla {
-        height: 19px;
-    }
-
     .estrelas {
         font-size: 12.5px;
     }
@@ -1233,10 +1126,6 @@ select {
         height: 18px;
     }
 
-    .carimbo {
-        width: 48px;
-        height: 48px;
-    }
 }
 
 @media (max-height: 640px) {

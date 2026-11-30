@@ -244,7 +244,7 @@ body.dst {
 
 .dst-passagem-campos {
   display: grid;
-  grid-template-columns: 1fr 120px 1fr minmax(150px, 0.75fr) auto;
+  grid-template-columns: 1fr 1fr minmax(150px, 0.75fr) auto;
   align-items: start;
   align-content: center;
   column-gap: 0;
@@ -340,30 +340,6 @@ body.dst {
   font-size: 13px;
   font-weight: 600;
   color: #ff9db6;
-}
-
-.dst-campo-sigla .dst-entrada input {
-  padding-left: 4px;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 24px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.dst-campo-sigla .dst-entrada input::placeholder {
-  letter-spacing: 0.12em;
-}
-
-.dst-campo-sigla .dst-entrada input[readonly] {
-  color: var(--fucsia-claro);
-  border-bottom-style: solid;
-  border-bottom-color: rgba(240, 88, 142, 0.6);
-  cursor: default;
-}
-
-.dst-erro.dst-dica {
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: 500;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
