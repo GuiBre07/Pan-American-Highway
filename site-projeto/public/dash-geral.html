@@ -161,7 +161,6 @@
             });
         }
 
-        // Agrupa os destinos por país, juntando as cidades e somando os dias.
         function paisesDosDestinos() {
             var mapa = {};
             dados.destinos.forEach(function (d) {
@@ -184,7 +183,6 @@
         }
 
         function exibirGraficoMes() {
-            // O SQL devolve o mês como número (1 a 12): jan = posição 0 ... dez = posição 11.
             var porMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
             dados.avaliacoesMes.forEach(function (linha) {
                 porMes[linha.mes - 1] = Number(linha.quantidade);
@@ -196,8 +194,6 @@
             desenharGraficoLinhaMes('graficoMes', porMes);
         }
 
-        // Todo país avaliado tem destino cadastrado, então basta partir dos destinos
-        // e buscar a nota de cada um. Ordena pela maior nota.
         function linhasDaTabela() {
             return paisesDosDestinos().map(function (p) {
                 var n = dados.notaPais.find(function (x) { return x.pais == p.pais; });

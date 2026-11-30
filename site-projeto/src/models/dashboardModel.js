@@ -44,8 +44,6 @@ function buscarTopPontos(idUsuario) {
     return database.executar(instrucaoSql, "select", [idUsuario]);
 }
 
-// Todas as avaliações do usuário, da maior nota para a menor.
-// Em caso de empate, a avaliação mais recente vem primeiro.
 function buscarPontosOrdenados(idUsuario) {
     var instrucaoSql = `
         SELECT c.nota,

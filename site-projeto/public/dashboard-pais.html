@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="./css/painel.css">
     
     <style>
-        /* A tabela de pontos ocupa a linha de baixo inteira */
         .grade .bloco-pontos {
             grid-column: 1 / -1;
         }
@@ -161,7 +160,6 @@
         var paises = [];
         var paisAtual = null;
 
-        // Agrupa os destinos por país e coloca cada avaliação dentro do seu país.
         function carregarDoBanco() {
             return Promise.all([
                 buscar('/destinos/listar/'),
@@ -178,12 +176,10 @@
                     porPais[d.pais].cidades.push({ nome: d.cidade, dias: Number(d.tempoEstadia) || 0 });
                 });
 
-                // O SQL já devolve a cidade, o país e a data formatada (mm/aaaa).
                 r[1].forEach(function (a) {
                     porPais[a.pais].avaliacoes.push({
                         ponto: a.pontoTuristico || 'Avaliação em ' + a.cidade,
                         cidade: a.cidade,
-                        // A nota é decimal no banco: arredonda para cair numa barra de 1★ a 5★.
                         nota: Math.max(1, Math.round(Number(a.nota))),
                         quando: a.data
                     });
@@ -193,7 +189,6 @@
             });
         }
 
-        // Países com maior média primeiro; os sem avaliação vão para o fim.
         function ordenarPaises(lista) {
             paises = lista.sort(function (a, b) {
                 return (mediaNotas(b.avaliacoes) || 0) - (mediaNotas(a.avaliacoes) || 0);
@@ -260,7 +255,6 @@
         }
 
         function exibirGraficoEstrelas() {
-            // Conta as avaliações de cada estrela (posição 0 = 1★ ... posição 4 = 5★).
             var porEstrela = [0, 0, 0, 0, 0];
             paisAtual.avaliacoes.forEach(function (a) {
                 porEstrela[a.nota - 1]++;
