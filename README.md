@@ -114,22 +114,10 @@ Se for mexer no código, use `npm run dev`: o servidor reinicia sozinho a cada a
 
 ## Documentos do projeto
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <a href="https://trello.com/b/uRYfn4g6/pan-american-highway"><b>Quadro de tarefas</b></a><br>
-      <sub>Trello</sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://bandteccom-my.sharepoint.com/:w:/g/personal/guilherme_rosa_sptech_school/cQpe088RKvF0S7VkCGethIbpEgUBYzztrIFlHV_gej-WGycmfQ"><b>Documentação</b></a><br>
-      <sub>Word</sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://bandteccom-my.sharepoint.com/:w:/g/personal/guilherme_rosa_sptech_school/cQpc6D7UZdObRYrIs9NN9P3REgUBykrBomfbd42vHUprkSjCpw"><b>Diário de prompts</b></a><br>
-      <sub>Word</sub>
-    </td>
-  </tr>
-</table>
+| Documento | Link |
+| --- | --- |
+| Trello | [Trello](https://trello.com/b/uRYfn4g6/pan-american-highway) |
+| Documentação | [Word](https://bandteccom-my.sharepoint.com/:w:/g/personal/guilherme_rosa_sptech_school/cQpe088RKvF0S7VkCGethIbpEgUBYzztrIFlHV_gej-WGycmfQ) |
 
 <br>
 
