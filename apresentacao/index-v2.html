@@ -321,17 +321,18 @@
         /* ===========================================
            05 · ODS — selos postais
            =========================================== */
-        .ods-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; }
-        .ods { display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: start; }
-        .selo { width: 300px; height: 380px; padding: 16px; background: var(--papel); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+        .ods-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; margin-top: 50px; }
+        .ods { display: grid; grid-template-columns: 1fr; gap: 34px; align-items: start; }
+        .selo { width: 260px; height: 320px; padding: 14px; background: var(--papel); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
             -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 9px at center, #0000 98%, #000) -12px -12px / 24px 24px round;
                     mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 9px at center, #0000 98%, #000) -12px -12px / 24px 24px round; }
         .selo-cor { height: 100%; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
-        .selo-cor b { font: 900 190px/0.8 var(--font-titulo); }
-        .selo-cor span { font: 800 28px/1.02 var(--font-titulo); text-transform: uppercase; }
+        .selo-cor { padding: 20px; }
+        .selo-cor b { font: 900 140px/0.8 var(--font-titulo); }
+        .selo-cor span { font: 800 19px/1.05 var(--font-titulo); text-transform: uppercase; }
         .ods-texto small { font: 700 19px/1 var(--font-texto); letter-spacing: 0.22em; text-transform: uppercase; color: var(--fucsia-claro); }
-        .ods-texto h3 { font: 700 36px/1.2 var(--font-texto); margin: 18px 0 22px; }
-        .ods-texto p { font-size: 26px; line-height: 1.45; color: var(--texto-secundario); }
+        .ods-texto h3 { font: 700 30px/1.25 var(--font-texto); margin: 16px 0 18px; }
+        .ods-texto p { font-size: 24px; line-height: 1.45; color: var(--texto-secundario); }
         .ods-texto p b { color: var(--texto); }
 
         /* ===========================================
@@ -739,16 +740,24 @@
 
                     <div class="ods-grade">
                         <article class="ods">
-                            <div class="selo pop d3" style="--r:-4deg"><div class="selo-cor" style="background:#A21942;"><b>8</b><span>Trabalho decente e crescimento econômico</span></div></div>
+                            <div class="selo pop d3" style="--r:-3deg"><div class="selo-cor" style="background:#4C9F38;"><b>3</b><span>Saúde e<br>bem-estar</span></div></div>
                             <div class="ods-texto reveal d4">
+                                <small>Meta 3.4</small>
+                                <h3>Promover a saúde mental e o bem-estar.</h3>
+                                <p>Viajar faz bem: descansa a mente, tira da rotina e cria <b>memórias felizes</b>. O diário ajuda a reviver esses momentos.</p>
+                            </div>
+                        </article>
+                        <article class="ods">
+                            <div class="selo pop d5" style="--r:4deg"><div class="selo-cor" style="background:#A21942;"><b>8</b><span>Trabalho decente e crescimento econômico</span></div></div>
+                            <div class="ods-texto reveal d6">
                                 <small>Meta 8.9</small>
                                 <h3>Promover o turismo sustentável, que valoriza a cultura e os produtos locais.</h3>
                                 <p>As avaliações guardam a experiência <b>local</b> de cada destino: pontos turísticos, cultura e o que vale viver ali.</p>
                             </div>
                         </article>
                         <article class="ods">
-                            <div class="selo pop d5" style="--r:3deg"><div class="selo-cor" style="background:#FD9D24;"><b>11</b><span>Cidades e comunidades sustentáveis</span></div></div>
-                            <div class="ods-texto reveal d6">
+                            <div class="selo pop d7" style="--r:-2deg"><div class="selo-cor" style="background:#FD9D24;"><b>11</b><span>Cidades e comunidades sustentáveis</span></div></div>
+                            <div class="ods-texto reveal d8">
                                 <small>Meta 11.4</small>
                                 <h3>Proteger e salvaguardar o patrimônio cultural e natural do mundo.</h3>
                                 <p>Registrar lugares como o Cerro Catedral e o Stanley Park ajuda a <b>valorizar e lembrar</b> esse patrimônio.</p>
