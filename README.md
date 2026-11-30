@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".docs/.assets/readme/capa.png" alt="Pan-American Highway. Toda estrada tem uma história para contar. Rota: Bariloche, Vancouver, Boston e Nova York." width="100%">
+  <img src=".docs/.assets/readme/capa.svg" alt="Pan-American Highway. Toda estrada tem uma história para contar. Um avião percorre a rota Bariloche, Vancouver, Boston e Nova York." width="100%">
 </p>
 
 <p align="center">
@@ -48,24 +48,11 @@
 
 <p align="center"><img src=".docs/.assets/readme/faixa.png" alt="" width="100%"></p>
 
-## Telas
-
-<p align="center">
-  <img src=".docs/.assets/readme/galeria.png" alt="Telas do Pan-American Highway: início, sobre, login e agradecimentos" width="100%">
-</p>
-
-<p align="center"><img src=".docs/.assets/readme/faixa.png" alt="" width="100%"></p>
-
 ## Como executar
 
-Antes de embarcar, instale o [Node.js](https://nodejs.org/) e o [MySQL](https://dev.mysql.com/downloads/).
+Você vai precisar do [Node.js](https://nodejs.org/) e do [MySQL](https://dev.mysql.com/downloads/) com o MySQL Workbench.
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="96"><br><b>Parada<br>1</b></td>
-    <td>
-
-**Clonar o repositório e instalar as dependências**
+### 1. Baixe o projeto
 
 ```bash
 git clone https://github.com/GuiBre07/Pan-American-Highway.git
@@ -73,60 +60,47 @@ cd Pan-American-Highway/site-projeto
 npm install
 ```
 
-</td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><br><b>Parada<br>2</b></td>
-    <td>
+### 2. Crie o banco de dados
 
-**Criar o banco de dados**
+Abra o arquivo [`Banco de dados/PanAmerican.sql`](Banco%20de%20dados/PanAmerican.sql) no MySQL Workbench e execute o script inteiro. Ele cria o banco `PanAmerican`, as quatro tabelas e dois usuários de acesso: `PanAmerican_insert`, para gravar, e `PanAmerican_select`, para consultar.
 
-Execute o script [`Banco de dados/PanAmerican.sql`](Banco%20de%20dados/PanAmerican.sql) no MySQL Workbench. Ele cria o banco `PanAmerican`, as tabelas e os dois usuários de acesso.
+> **Atenção:** o script começa com `DROP DATABASE IF EXISTS PanAmerican`. Se o banco já existir, todas as contas, destinos e avaliações serão apagados.
 
-> **Atenção:** o script executa `DROP DATABASE IF EXISTS PanAmerican`. Se o banco já existir, todas as contas, destinos e avaliações serão apagados.
+### 3. Conecte o site ao banco
 
-</td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><br><b>Parada<br>3</b></td>
-    <td>
+O arquivo `site-projeto/.env.dev` já vem no repositório. Abra e troque só o que for diferente no seu computador:
 
-**Configurar as variáveis de ambiente**
+| Variável | O que colocar |
+| --- | --- |
+| `DB_USER` e `DB_PASSWORD` | Um usuário que possa gravar, como o `PanAmerican_insert`, e a senha dele |
+| `DB_USER_SELECT` e `DB_PASSWORD_SELECT` | Um usuário que possa consultar, como o `PanAmerican_select`, e a senha dele |
+| `DB_PORT` | A porta do seu MySQL, geralmente `3306` |
+| `APP_PORT` | A porta em que o site vai abrir. O padrão é `3333` |
 
-Dentro de `site-projeto`, preencha o arquivo `.env.dev` com as credenciais do seu MySQL:
+Deixe `AMBIENTE_PROCESSO=desenvolvimento` como está.
 
-```ini
-AMBIENTE_PROCESSO=desenvolvimento
-
-DB_HOST=localhost
-DB_DATABASE=PanAmerican
-DB_USER=usuario_de_escrita
-DB_PASSWORD=senha_de_escrita
-DB_USER_SELECT=usuario_de_leitura
-DB_PASSWORD_SELECT=senha_de_leitura
-DB_PORT=3306
-
-APP_PORT=3333
-APP_HOST=localhost
-```
-
-</td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><br><b>Parada<br>4</b></td>
-    <td>
-
-**Iniciar o servidor**
+### 4. Ligue o servidor
 
 ```bash
 npm start
 ```
 
-O site abre no endereço exibido no terminal. Com a configuração acima, é `http://localhost:3333`.
+Quando o letreiro do Pan-American aparecer no terminal, abra [`http://localhost:3333`](http://localhost:3333) no navegador.
 
-</td>
-  </tr>
-</table>
+Se for mexer no código, use `npm run dev`: o servidor reinicia sozinho a cada arquivo salvo.
+
+<details>
+<summary><b>Deu erro? Veja o que pode ser</b></summary>
+<br>
+
+| Mensagem no terminal | O que fazer |
+| --- | --- |
+| `ECONNREFUSED` | O MySQL não está rodando ou a `DB_PORT` está errada. Ligue o MySQL e confira a porta. |
+| `Access denied for user` | O usuário ou a senha do `.env.dev` não batem com os do MySQL. |
+| `AMBIENTE NÃO CONFIGURADO EM .env` | Confira se o `.env.dev` tem `AMBIENTE_PROCESSO=desenvolvimento`. |
+| `Unknown database 'PanAmerican'` | O script do passo 2 ainda não foi executado. |
+
+</details>
 
 <p align="center"><img src=".docs/.assets/readme/faixa.png" alt="" width="100%"></p>
 
