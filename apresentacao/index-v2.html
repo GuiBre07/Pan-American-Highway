@@ -370,7 +370,7 @@
         .gestao-legenda p { font-size: 24px; line-height: 1.4; color: var(--texto-secundario); }
 
         /* ===========================================
-           07 · BANCO DE DADOS — prancheta quadriculada
+           08 · BANCO DE DADOS — prancheta quadriculada
            =========================================== */
         .bd { display: grid; grid-template-columns: 400px 1fr; gap: 44px; height: 100%; }
         .bd-lista { list-style: none; margin-top: 40px; display: flex; flex-direction: column; gap: 22px; counter-reset: n; }
@@ -420,7 +420,7 @@
         @keyframes faixa { to { transform: translateX(-100px); } }
 
         /* ===========================================
-           09 · O SITE — placa de saída clicável
+           07 · O SITE — placa de saída clicável
            =========================================== */
         .saida-fundo { position: absolute !important; inset: 0; }
         .saida-fundo img { width: 100%; height: 100%; object-fit: cover; max-height: none; filter: grayscale(1) blur(6px) brightness(0.45); transform: scale(1.1); }
@@ -838,7 +838,31 @@
                 </div>
             </section>
 
-            <!-- ================= 07 · BANCO DE DADOS ================= -->
+            <!-- ================= 07 · O SITE =================
+                 A placa inteira é o botão: abre o site em outra aba.
+                 Se o site rodar em outra porta, troque o href. -->
+            <section class="slide" data-secao="O site">
+                <div class="saida-fundo" aria-hidden="true"><img src="assets/timesSquare.jpg" alt=""></div>
+                <div class="saida">
+                    <div class="saida-aba pop d2">Saída 07</div>
+                    <a class="saida-placa pop d1" href="http://localhost:3333" target="_blank" rel="noopener">
+                        <div>
+                            <div>
+                                <small>Hora de pegar a estrada</small>
+                                <b>Conhecer o site</b>
+                            </div>
+                            <svg class="seta-placa" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
+                        </div>
+                    </a>
+                    <div class="saida-postes" aria-hidden="true"><i></i><i></i></div>
+                </div>
+                <div class="saida-rodape reveal d4">
+                    <p class="mao">do cadastro à dashboard, com as minhas viagens</p>
+                    <code>localhost:3333</code>
+                </div>
+            </section>
+
+            <!-- ================= 08 · BANCO DE DADOS ================= -->
             <section class="slide" data-secao="Banco de dados">
                 <div class="conteudo">
                     <div class="bd">
@@ -988,7 +1012,7 @@
                 </div>
             </section>
 
-            <!-- ================= 08 · ARQUITETURA + VM LINUX ================= -->
+            <!-- ================= 09 · ARQUITETURA + VM LINUX ================= -->
             <section class="slide" data-secao="Arquitetura">
                 <div class="conteudo">
                     <h2 class="titulo reveal d2">Do clique ao <em>banco</em></h2>
@@ -1018,30 +1042,6 @@
                             <div class="postes"><i></i><i></i></div>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            <!-- ================= 09 · O SITE =================
-                 A placa inteira é o botão: abre o site em outra aba.
-                 Se o site rodar em outra porta, troque o href. -->
-            <section class="slide" data-secao="O site">
-                <div class="saida-fundo" aria-hidden="true"><img src="assets/timesSquare.jpg" alt=""></div>
-                <div class="saida">
-                    <div class="saida-aba pop d2">Saída 09</div>
-                    <a class="saida-placa pop d1" href="http://localhost:3333" target="_blank" rel="noopener">
-                        <div>
-                            <div>
-                                <small>Hora de pegar a estrada</small>
-                                <b>Conhecer o site</b>
-                            </div>
-                            <svg class="seta-placa" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-seta"/></svg>
-                        </div>
-                    </a>
-                    <div class="saida-postes" aria-hidden="true"><i></i><i></i></div>
-                </div>
-                <div class="saida-rodape reveal d4">
-                    <p class="mao">do cadastro à dashboard, com as minhas viagens</p>
-                    <code>localhost:3333</code>
                 </div>
             </section>
 
