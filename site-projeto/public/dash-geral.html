@@ -11,7 +11,7 @@
     </script>
     <meta name="description" content="Painel geral das minhas viagens pela Pan-American Highway.">
     <meta name="theme-color" content="#2C2E39">
-    <link rel="icon" href="./assets/icon/favicon2.ico">
+    <link rel="icon" href="./assets/imgs/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,7 +34,6 @@
                     <li><a href="dash-geral.html">Painéis</a></li>
                     <li><span aria-current="page">Visão geral</span></li>
                 </ol>
-                <span class="selo" id="selo">Carregando…</span>
             </div>
 
             <div class="titulo entra">
@@ -151,7 +150,7 @@
         buscarTop();
 
         function erroAoCarregar() {
-            selo.innerHTML = 'Erro ao carregar';
+            console.error('Erro ao carregar os dados do painel');
         }
 
         function buscarKpis() {
@@ -161,8 +160,6 @@
         }
 
         function mostrarKpis(kpis) {
-            selo.innerHTML = 'Dados do banco';
-
             let ano = new Date().getFullYear();
             periodo.innerHTML = `jan ${ano} – dez ${ano}`;
 

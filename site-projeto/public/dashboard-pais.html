@@ -11,7 +11,7 @@
     </script>
     <meta name="description" content="Painel por país das minhas viagens pela Pan-American Highway.">
     <meta name="theme-color" content="#2C2E39">
-    <link rel="icon" href="./assets/icon/favicon2.ico">
+    <link rel="icon" href="./assets/imgs/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,7 +40,6 @@
                     <li><a href="dashboard-pais.html">Por país</a></li>
                     <li><span aria-current="page" id="trilhaPais"></span></li>
                 </ol>
-                <span class="selo" id="selo">Carregando…</span>
             </div>
 
             <div class="titulo entra">
@@ -162,7 +161,6 @@
         buscarPaises();
 
         function erroAoCarregar() {
-            selo.innerHTML = 'Erro ao carregar';
             tabelaPontos.innerHTML = '<tr><td colspan="5" class="sub">Não foi possível buscar os dados. Veja se a API está rodando.</td></tr>';
         }
 
@@ -199,8 +197,6 @@
         }
 
         function montarPaises(destinos, pontos) {
-            selo.innerHTML = 'Dados do banco';
-
             for (let i = 0; i < destinos.length; i++) {
                 let posicao = posicaoDoPais(destinos[i].pais);
                 if (posicao == -1) {

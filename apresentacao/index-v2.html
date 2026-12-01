@@ -300,6 +300,22 @@
         .voz-nota { position: absolute !important; right: 30px; top: 735px; font-size: 44px; transform: rotate(-3deg); color: var(--texto); z-index: 2; }
 
         /* ===========================================
+           VALORES PESSOAIS — bilhetes de diário
+           =========================================== */
+        .val-card { position: absolute !important; z-index: 2; border-radius: 10px; }
+        .val-card small { display: block; font: 700 17px/1 var(--font-texto); letter-spacing: 0.24em; text-transform: uppercase; }
+        .val-card.resiliencia { left: 880px; top: 20px; width: 720px; padding: 44px 48px 38px; }
+        .val-card.resiliencia small { color: var(--fucsia); margin-bottom: 22px; }
+        .val-linha + .val-linha { margin-top: 22px; padding-top: 22px; border-top: 2px dashed rgba(44, 46, 57, 0.2); }
+        .val-linha b { display: block; font: 800 40px/1 var(--font-titulo); text-transform: uppercase; }
+        .val-linha p { margin-top: 8px; font: 500 24px/1.38 var(--font-texto); color: var(--tinta); opacity: 0.85; }
+        .val-card.expor { left: 940px; top: 420px; width: 700px; padding: 36px 44px 40px; background: var(--fucsia); color: #fff; box-shadow: 0 30px 60px rgba(216, 18, 91, 0.35), 0 24px 50px rgba(0, 0, 0, 0.4); }
+        .val-card.expor small { color: rgba(255, 255, 255, 0.8); margin-bottom: 14px; }
+        .val-card.expor h3 { font: 800 84px/0.95 var(--font-titulo); text-transform: uppercase; }
+        .val-card.expor p { margin-top: 14px; font: 500 25px/1.4 var(--font-texto); }
+        .val-nota { position: absolute !important; left: 0; top: 700px; font-size: 44px; transform: rotate(-2deg); color: var(--texto); }
+
+        /* ===========================================
            04 · OBJETIVO — carimbos no passaporte
            =========================================== */
         .obj { display: grid; grid-template-columns: 560px 1fr; gap: 70px; height: 100%; }
@@ -321,7 +337,7 @@
         /* ===========================================
            05 · ODS — selos postais
            =========================================== */
-        .ods-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; margin-top: 50px; }
+        .ods-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 96px; margin-top: 50px; }
         .ods { display: grid; grid-template-columns: 1fr; gap: 34px; align-items: start; }
         .selo { width: 260px; height: 320px; padding: 14px; background: var(--papel); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
             -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 9px at center, #0000 98%, #000) -12px -12px / 24px 24px round;
@@ -382,10 +398,10 @@
         /* ===========================================
            08 · ARQUITETURA — placas de estrada
            =========================================== */
-        .placas { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 150px; }
+        .placas { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 60px; }
         .placa-estrada { position: relative; z-index: 2; }
         .placa-quadro { border-radius: 18px; padding: 10px; background: var(--fundo-profundo); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
-        .placa-quadro > div { border: 3px solid rgba(244, 241, 234, 0.85); border-radius: 12px; padding: 30px 32px; min-height: 280px; display: flex; flex-direction: column; gap: 14px; }
+        .placa-quadro > div { border: 3px solid rgba(244, 241, 234, 0.85); border-radius: 12px; padding: 30px 32px; min-height: 380px; display: flex; flex-direction: column; gap: 14px; }
         .placa-estrada.destaque .placa-quadro { background: var(--fucsia); }
         .placa-estrada small { font: 700 17px/1 var(--font-texto); letter-spacing: 0.22em; text-transform: uppercase; color: var(--fucsia-claro); }
         .placa-estrada.destaque small { color: #fff; opacity: 0.85; }
@@ -394,9 +410,12 @@
         .placa-estrada p { font-size: 23px; line-height: 1.4; color: var(--texto-secundario); }
         .placa-estrada.destaque p { color: #fff; }
         .placa-estrada code { font: 400 18px/1.5 var(--font-codigo); }
+        .print-vm { flex: 1; min-height: 130px; border: 2px dashed rgba(244, 241, 234, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.03); display: grid; place-items: center; overflow: hidden; }
+        .print-vm span { font: 700 17px/1 var(--font-texto); letter-spacing: 0.22em; text-transform: uppercase; color: var(--texto-secundario); opacity: 0.7; }
+        .print-vm img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .postes { display: flex; justify-content: space-around; height: 70px; }
         .postes i { width: 14px; background: linear-gradient(90deg, #5A5C6B, #8A8C9C, #5A5C6B); }
-        .asfalto { position: absolute; left: -120px; right: -120px; top: 380px; height: 60px; background: #1A1B20; z-index: 1; overflow: hidden; }
+        .asfalto { position: absolute; left: -120px; right: -120px; top: 480px; height: 60px; background: #1A1B20; z-index: 1; overflow: hidden; }
         .asfalto::after { content: ''; position: absolute; left: 0; width: 200%; top: 28px; height: 5px; background: repeating-linear-gradient(90deg, #F5C26B 0 50px, transparent 50px 100px); animation: faixa 3s linear infinite; }
         @keyframes faixa { to { transform: translateX(-100px); } }
 
@@ -618,7 +637,6 @@
             <section class="slide" data-secao="Quem sou eu">
                 <div class="num-fundo" aria-hidden="true">02</div>
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">Quem sou eu</span>
                     <h2 class="titulo reveal d2">Oi, eu sou o <em>Guilherme</em></h2>
                     <p class="texto reveal d3" style="margin-top:20px;">Desde 2025 guardo cada lugar por onde passei. Esta é a estrada que virou projeto.</p>
 
@@ -644,7 +662,6 @@
             <!-- ================= 03 · CONTEXTO ================= -->
             <section class="slide" data-secao="Contexto">
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">Contexto · o problema</span>
                     <p class="ctx-citacao reveal d2">Viajar não é só tirar fotos, é <em>guardar memórias.</em></p>
                     <div class="ctx-lado reveal d3">
                         <p class="texto">Ao trocar de celular, <strong>perdi fotos</strong> e, com elas, lembranças que não estavam em nenhum outro lugar.</p>
@@ -665,39 +682,11 @@
                 </div>
             </section>
 
-            <!-- ================= 04 · DESAFIOS PESSOAIS ================= -->
-            <section class="slide" data-secao="Desafios pessoais">
-                <div class="conteudo">
-                    <div class="voz-texto">
-                        <span class="etiqueta reveal d1">Desafios pessoais</span>
-                        <h2 class="titulo reveal d2">Perder a vergonha de falar <em>inglês</em></h2>
-                        <p class="texto reveal d3" style="margin-top:34px;">No exterior, o inglês deixou de ser matéria e virou necessidade: pedir comida, perguntar o caminho, conversar com quem eu conhecia.</p>
-                        <p class="texto reveal d4" style="margin-top:20px;"><strong>O medo de errar travava mais do que a falta de vocabulário.</strong> Cada conversa tirou um pouco dessa vergonha.</p>
-
-                        <!-- Medidor de volume: a voz ganhando força -->
-                        <div class="volume reveal d5" aria-hidden="true">
-                            <div class="volume-barras">
-                                <i style="--h:10%;--i:0"></i><i style="--h:14%;--i:1"></i><i style="--h:12%;--i:2"></i><i style="--h:22%;--i:3"></i>
-                                <i style="--h:30%;--i:4"></i><i style="--h:26%;--i:5"></i><i style="--h:42%;--i:6"></i><i style="--h:52%;--i:7"></i>
-                                <i style="--h:48%;--i:8"></i><i style="--h:66%;--i:9"></i><i style="--h:80%;--i:10"></i><i style="--h:100%;--i:11"></i>
-                            </div>
-                            <div class="volume-rotulos"><span>sussurro</span><span>em voz alta</span></div>
-                        </div>
-                    </div>
-
-                    <div class="balao b1 pop d4" style="--r:-2deg"><small>antes</small>s-sorry… my english is not very good…</div>
-                    <div class="balao b2 pop d6" style="--r:1.5deg"><small>durante</small>Hi! Could you take a picture of us?</div>
-                    <div class="balao b3 pop d8" style="--r:-1deg"><small>depois</small>Excuse me, which way to the subway?</div>
-                    <p class="mao voz-nota reveal d8">errar faz parte da viagem ↑</p>
-                </div>
-            </section>
-
             <!-- ================= 04 · OBJETIVO ================= -->
             <section class="slide" data-secao="Objetivo">
                 <div class="conteudo">
                     <div class="obj">
                         <div>
-                            <span class="etiqueta reveal d1">Objetivo</span>
                             <h2 class="titulo reveal d2">Um diário de viagem <em>avaliado</em></h2>
                             <p class="texto reveal d3" style="margin-top:30px;">Três coisas que o site faz, como carimbos no passaporte de quem viaja.</p>
                             <div class="obj-nota reveal d4">
@@ -731,11 +720,68 @@
                 </div>
             </section>
 
+            <!-- ================= 04 · DESAFIOS PESSOAIS ================= -->
+            <section class="slide" data-secao="Desafios pessoais">
+                <div class="conteudo">
+                    <div class="voz-texto">
+                        <h2 class="titulo reveal d2">Perder a vergonha de falar <em>inglês</em></h2>
+                        <p class="texto reveal d3" style="margin-top:34px;">No exterior, o inglês deixou de ser matéria e virou necessidade: pedir comida, perguntar o caminho, conversar com quem eu conhecia.</p>
+                        <p class="texto reveal d4" style="margin-top:20px;"><strong>O medo de errar travava mais do que a falta de vocabulário.</strong> Cada conversa tirou um pouco dessa vergonha.</p>
+
+                        <!-- Medidor de volume: a voz ganhando força -->
+                        <div class="volume reveal d5" aria-hidden="true">
+                            <div class="volume-barras">
+                                <i style="--h:10%;--i:0"></i><i style="--h:14%;--i:1"></i><i style="--h:12%;--i:2"></i><i style="--h:22%;--i:3"></i>
+                                <i style="--h:30%;--i:4"></i><i style="--h:26%;--i:5"></i><i style="--h:42%;--i:6"></i><i style="--h:52%;--i:7"></i>
+                                <i style="--h:48%;--i:8"></i><i style="--h:66%;--i:9"></i><i style="--h:80%;--i:10"></i><i style="--h:100%;--i:11"></i>
+                            </div>
+                            <div class="volume-rotulos"><span>sussurro</span><span>em voz alta</span></div>
+                        </div>
+                    </div>
+
+                    <div class="balao b1 pop d4" style="--r:-2deg"><small>antes</small>s-sorry… my english is not very good…</div>
+                    <div class="balao b2 pop d6" style="--r:1.5deg"><small>durante</small>Hi! Could you take a picture of us?</div>
+                    <div class="balao b3 pop d8" style="--r:-1deg"><small>depois</small>Excuse me, which way to the subway?</div>
+                    <p class="mao voz-nota reveal d8">errar faz parte da viagem ↑</p>
+                </div>
+            </section>
+
+            <!-- ================= VALORES PESSOAIS ================= -->
+            <section class="slide" data-secao="Valores pessoais">
+                <div class="conteudo">
+                    <div class="voz-texto">
+                        <h2 class="titulo reveal d2">Resistir e me <em>expor</em></h2>
+                        <p class="texto reveal d3" style="margin-top:34px;">Dois valores me acompanharam do início ao fim: a <strong>resiliência</strong>, e a coragem de me expor.</p>
+                        <p class="texto reveal d4" style="margin-top:20px;">Quando algo não dava certo, eu ajustava e tentava de novo. <strong>Na viagem, o desafio maior foi aparecer do meu jeito</strong>, longe do que eu já conhecia.</p>
+                    </div>
+
+                    <div class="val-card resiliencia papel pop d4" style="--r:-1.5deg">
+                        <div class="fita"></div>
+                        <small>Resiliência</small>
+                        <div class="val-linha">
+                            <b>No projeto</b>
+                            <p>Erro no código, na API ou no gráfico: refazer até funcionar e entregar.</p>
+                        </div>
+                        <div class="val-linha">
+                            <b>Nas viagens</b>
+                            <p>Imprevistos, cansaço, vergonha de falar outra lingua.</p>
+                        </div>
+                    </div>
+
+                    <div class="val-card expor pop d6" style="--r:1.2deg">
+                        <small>O que mais pesou na viagem</small>
+                        <h3>Me expor</h3>
+                        <p>Falar com desconhecidos, pedir ajuda e me mostrar sem ter vergonha de errar.</p>
+                    </div>
+
+                    <p class="mao val-nota reveal d8">sair da zona de conforto faz parte da viagem</p>
+                </div>
+            </section>
+
             <!-- ================= 05 · ODS ================= -->
             <section class="slide" data-secao="ODS · ONU">
                 <div class="num-fundo" aria-hidden="true">06</div>
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">ODS · ONU</span>
                     <h2 class="titulo reveal d2">Onde o projeto <em>se conecta</em></h2>
 
                     <div class="ods-grade">
@@ -755,14 +801,6 @@
                                 <p>As avaliações guardam a experiência <b>local</b> de cada destino: pontos turísticos, cultura e o que vale viver ali.</p>
                             </div>
                         </article>
-                        <article class="ods">
-                            <div class="selo pop d7" style="--r:-2deg"><div class="selo-cor" style="background:#FD9D24;"><b>11</b><span>Cidades e comunidades sustentáveis</span></div></div>
-                            <div class="ods-texto reveal d8">
-                                <small>Meta 11.4</small>
-                                <h3>Proteger e salvaguardar o patrimônio cultural e natural do mundo.</h3>
-                                <p>Registrar lugares como o Cerro Catedral e o Stanley Park ajuda a <b>valorizar e lembrar</b> esse patrimônio.</p>
-                            </div>
-                        </article>
                     </div>
                 </div>
             </section>
@@ -771,7 +809,6 @@
                  Prints: salve em apresentacao/prints/ como trello.png e github.png -->
             <section class="slide" data-secao="Gestão">
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">Tecnologia da Informação</span>
                     <h2 class="titulo reveal d2">Ferramentas de <em>gestão</em></h2>
 
                     <div class="gestao">
@@ -806,7 +843,6 @@
                 <div class="conteudo">
                     <div class="bd">
                         <div>
-                            <span class="etiqueta reveal d1">Banco de Dados</span>
                             <h2 class="titulo reveal d2">Modelagem <em>lógica</em></h2>
                             <ol class="bd-lista">
                                 <li class="reveal d3"><b style="color:var(--texto)">4 tabelas</b> em MySQL, todas ligadas ao usuário por <code>fkCadastro</code>.</li>
@@ -955,7 +991,6 @@
             <!-- ================= 08 · ARQUITETURA + VM LINUX ================= -->
             <section class="slide" data-secao="Arquitetura">
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">Sistemas Operacionais · Arquitetura</span>
                     <h2 class="titulo reveal d2">Do clique ao <em>banco</em></h2>
 
                     <div class="placas">
@@ -970,9 +1005,9 @@
                         </div>
                         <div class="placa-estrada pop d4" style="--r:1deg">
                             <div class="placa-quadro"><div>
-                                <small>Saída 2 · web-data-viz</small>
-                                <h3>API Node.js <span>→</span></h3>
-                                <p>Express no padrão <code>routes → controllers → models</code>.</p>
+                                <!-- Para colocar o print: troque o <span> abaixo por
+                                     <img src="assets/vm.png" alt="Print da máquina virtual"> -->
+                                <div class="print-vm"><span>print da VM</span></div>
                             </div></div>
                             <div class="postes"><i></i><i></i></div>
                         </div>
@@ -1017,7 +1052,6 @@
                 <div class="conteudo">
                     <div class="ia">
                         <div>
-                            <span class="etiqueta reveal d1">Onde e como usei IA</span>
                             <p class="ia-frase reveal d2">Claude como <em>professor</em>, não como atalho.</p>
                             <p class="texto reveal d3" style="margin-top:34px;">Pedi explicações passo a passo e escrevi o código. Cada pergunta está registrada no <strong>Diário de Prompts</strong> da documentação.</p>
                         </div>
@@ -1070,7 +1104,6 @@
                 </svg>
 
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">Socioemocional</span>
                     <h2 class="titulo reveal d2">Desafio e <em>superação</em></h2>
                 </div>
 
@@ -1082,7 +1115,7 @@
                 <div class="marco reveal d4" style="left:700px; top:420px;">
                     <small>Desafio</small>
                     <p>Transformar consultas SQL em <b>gráficos</b> que contam uma história.</p>
-                    <div class="virada"><small>Superação</small><p>Aprendi a <b>perguntar melhor</b> e a entender antes de escrever.</p></div>
+                    <div class="virada"><small>Superação</small><p>Aprendi as <b>formas como</b> a API funciona.</p></div>
                 </div>
                 <div class="marco reveal d5" style="left:1220px; top:230px;">
                     <small>Desafio</small>
@@ -1118,7 +1151,6 @@
             <section class="slide" data-secao="Conclusão">
                 <div class="fim-foto" aria-hidden="true"><img src="assets/timesSquare.jpg" alt=""></div>
                 <div class="conteudo">
-                    <span class="etiqueta reveal d1">Conclusão</span>
                     <h2 class="fim-titulo reveal d2">Toda estrada tem uma <em>história</em></h2>
                     <div class="fim-grade">
                         <div class="fim-bloco reveal d3">
